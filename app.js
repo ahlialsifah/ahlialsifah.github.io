@@ -461,7 +461,7 @@ $("aRefresh").addEventListener("click", async () => { await loadAdmin(); await l
 
 /* ---------- admin: desk ---------- */
 async function addLog(type, target, target_name) {
-  try { await sb.from("activity").insert({ type, target, target_name, by: S.session.user.id, by_name: S.me.name }); } catch (e) {}
+  try { await sb.from("activity").insert({ type, target, target_name, by_user: S.session.user.id, by_name: S.me.name }); } catch (e) {}
 }
 function renderAdmin() {
   $("aLogin").hidden = !ok || !!S.session; $("aNo").hidden = !S.session || S.me.admin; $("aDesk").hidden = !S.session || !S.me.admin;

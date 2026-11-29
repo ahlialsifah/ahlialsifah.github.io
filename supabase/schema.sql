@@ -71,7 +71,7 @@ create table if not exists public.activity (
   type        text not null,
   target      uuid,
   target_name text,
-  by          uuid default auth.uid(),
+  by_user     uuid default auth.uid(),
   by_name     text
 );
 
@@ -106,7 +106,7 @@ create policy "owner publishes contracts" on public.contracts for insert to auth
 drop policy if exists "admins read activity" on public.activity;
 drop policy if exists "admins write activity" on public.activity;
 create policy "admins read activity"  on public.activity for select to authenticated using (public.is_admin());
-create policy "admins write activity" on public.activity for insert to authenticated with check (public.is_admin() and by = auth.uid());
+create policy "admins write activity" on public.activity for insert to authenticated with check (public.is_admin() and by_user = auth.uid());
 
 -- ---------- public squad (approved members only, no private fields) ----------
 create or replace view public.public_squad as
