@@ -75,6 +75,13 @@ create table if not exists public.activity (
   by_name     text
 );
 
+-- (older setups named this column "by")
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'activity' and column_name = 'by') then
+    alter table public.activity rename column "by" to by_user;
+  end if;
+end $$;
+
 -- ---------- row level security ----------
 alter table public.admins    enable row level security;
 alter table public.members   enable row level security;
