@@ -82,6 +82,16 @@ do $$ begin
   end if;
 end $$;
 
+-- ---------- table permissions (row level security below still decides which rows) ----------
+grant usage on schema public to anon, authenticated;
+grant insert on public.members to anon, authenticated;
+grant select, update, delete on public.members to authenticated;
+grant select on public.contracts to anon, authenticated;
+grant insert on public.contracts to authenticated;
+grant select, insert on public.activity to authenticated;
+grant select, insert, delete on public.admins to authenticated;
+grant usage, select on sequence public.contracts_id_seq, public.activity_id_seq to authenticated;
+
 -- ---------- row level security ----------
 alter table public.admins    enable row level security;
 alter table public.members   enable row level security;
