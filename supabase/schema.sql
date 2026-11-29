@@ -1,0 +1,177 @@
+-- =====================================================================
+--  Ahli Al-Sifah Team — Supabase schema
+--  Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
+--  Safe to run again: it only creates what is missing.
+-- =====================================================================
+
+create extension if not exists pgcrypto;
+
+-- ---------- admins ----------
+create table if not exists public.admins (
+  user_id    uuid primary key references auth.users on delete cascade,
+  email      text,
+  name       text,
+  is_owner   boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admins where user_id = auth.uid())
+$$;
+
+create or replace function public.is_owner() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admins where user_id = auth.uid() and is_owner)
+$$;
+
+-- ---------- members (players + management) ----------
+create table if not exists public.members (
+  id                   uuid primary key default gen_random_uuid(),
+  ref                  text unique not null,               -- code the member uses to check their application
+  created_at           timestamptz not null default now(),
+  kind                 text not null check (kind in ('player','staff')),
+  membership           text not null check (membership in ('existing','new','transfer')),
+  previous_team        text,
+  name                 text not null check (char_length(name) between 2 and 80),
+  position             text,
+  role                 text,
+  phone                text check (char_length(phone) <= 20),
+  id_number            text check (char_length(id_number) <= 20),
+  photo_path           text,
+  id_doc_path          text,
+  resignation_doc_path text,
+  signed_name          text,
+  signed_at            timestamptz,
+  terms_version        int,
+  lang                 text,
+  status               text not null default 'pending' check (status in ('pending','approved')),
+  decided_by           uuid references auth.users on delete set null,
+  decided_by_name      text,
+  decided_at           timestamptz,
+  constraint transfer_needs_doc check (membership <> 'transfer' or resignation_doc_path is not null)
+);
+
+-- ---------- contract versions (published by the owner) ----------
+create table if not exists public.contracts (
+  id              bigserial primary key,
+  kind            text not null check (kind in ('player','staff')),
+  version         int  not null,
+  pledge          jsonb,             -- {"en": "...", "ar": "..."}
+  terms           jsonb not null,    -- {"en": [{"t":"heading","b":"text"}], "ar": [...]}
+  created_at      timestamptz not null default now(),
+  created_by_name text,
+  unique (kind, version)
+);
+
+-- ---------- activity log ----------
+create table if not exists public.activity (
+  id          bigserial primary key,
+  at          timestamptz not null default now(),
+  type        text not null,
+  target      uuid,
+  target_name text,
+  by          uuid default auth.uid(),
+  by_name     text
+);
+
+-- ---------- row level security ----------
+alter table public.admins    enable row level security;
+alter table public.members   enable row level security;
+alter table public.contracts enable row level security;
+alter table public.activity  enable row level security;
+
+drop policy if exists "admins see admins"   on public.admins;
+drop policy if exists "owner adds admins"   on public.admins;
+drop policy if exists "owner removes admins" on public.admins;
+create policy "admins see admins"    on public.admins for select to authenticated using (public.is_admin());
+create policy "owner adds admins"    on public.admins for insert to authenticated with check (public.is_owner());
+create policy "owner removes admins" on public.admins for delete to authenticated using (public.is_owner() and not is_owner);
+
+drop policy if exists "anyone can apply" on public.members;
+drop policy if exists "admins read members" on public.members;
+drop policy if exists "admins update members" on public.members;
+drop policy if exists "admins delete members" on public.members;
+create policy "anyone can apply" on public.members for insert to anon, authenticated
+  with check (status = 'pending' and decided_by is null and decided_at is null);
+create policy "admins read members"   on public.members for select to authenticated using (public.is_admin());
+create policy "admins update members" on public.members for update to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admins delete members" on public.members for delete to authenticated using (public.is_admin());
+
+drop policy if exists "everyone reads contracts" on public.contracts;
+drop policy if exists "owner publishes contracts" on public.contracts;
+create policy "everyone reads contracts"  on public.contracts for select to anon, authenticated using (true);
+create policy "owner publishes contracts" on public.contracts for insert to authenticated with check (public.is_owner());
+
+drop policy if exists "admins read activity" on public.activity;
+drop policy if exists "admins write activity" on public.activity;
+create policy "admins read activity"  on public.activity for select to authenticated using (public.is_admin());
+create policy "admins write activity" on public.activity for insert to authenticated with check (public.is_admin() and by = auth.uid());
+
+-- ---------- public squad (approved members only, no private fields) ----------
+create or replace view public.public_squad as
+  select id, kind, name, position, role, photo_path, decided_at
+  from public.members where status = 'approved';
+grant select on public.public_squad to anon, authenticated;
+
+-- ---------- functions the website calls ----------
+-- A member checks their own application with the code they were given.
+create or replace function public.get_application(p_ref text) returns json
+language sql stable security definer set search_path = public as $$
+  select row_to_json(x) from (
+    select id, ref, created_at, kind, membership, previous_team, name, position, role, phone, id_number,
+           photo_path, signed_name, signed_at, terms_version, lang, status, decided_by_name, decided_at
+    from public.members where ref = upper(trim(p_ref))
+  ) x
+$$;
+grant execute on function public.get_application(text) to anon, authenticated;
+
+-- Who am I (for the admin desk)
+create or replace function public.whoami() returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'admin', exists (select 1 from public.admins where user_id = auth.uid()),
+    'owner', exists (select 1 from public.admins where user_id = auth.uid() and is_owner),
+    'name',  (select name from public.admins where user_id = auth.uid()),
+    'pending', case when public.is_admin() then (select count(*) from public.members where status = 'pending') else null end)
+$$;
+grant execute on function public.whoami() to anon, authenticated;
+
+-- The owner makes someone an admin by email (they must have created an admin account first).
+create or replace function public.add_admin(p_email text, p_name text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare uid uuid;
+begin
+  if not public.is_owner() then raise exception 'Only the owner can add admins'; end if;
+  select id into uid from auth.users where lower(email) = lower(trim(p_email));
+  if uid is null then return false; end if;
+  insert into public.admins (user_id, email, name) values (uid, lower(trim(p_email)), nullif(trim(p_name), ''))
+  on conflict (user_id) do update set name = coalesce(excluded.name, public.admins.name);
+  return true;
+end $$;
+grant execute on function public.add_admin(text, text) to authenticated;
+
+-- ---------- file storage ----------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
+  ('photos',    'photos',    true,  5242880,  array['image/jpeg','image/png','image/webp']),
+  ('documents', 'documents', false, 10485760, array['image/jpeg','image/png','image/webp','application/pdf'])
+on conflict (id) do nothing;
+
+drop policy if exists "anyone uploads member files" on storage.objects;
+drop policy if exists "admins read documents" on storage.objects;
+drop policy if exists "admins delete member files" on storage.objects;
+create policy "anyone uploads member files" on storage.objects for insert to anon, authenticated
+  with check (bucket_id in ('photos','documents'));
+create policy "admins read documents" on storage.objects for select to authenticated
+  using (bucket_id = 'documents' and public.is_admin());
+create policy "admins delete member files" on storage.objects for delete to authenticated
+  using (bucket_id in ('photos','documents') and public.is_admin());
+
+-- =====================================================================
+--  AFTER you create your own admin account on the website (Admin → Create account),
+--  run this ONE line with your email to become the owner:
+--
+--  insert into public.admins (user_id, email, name, is_owner)
+--  select id, email, 'Saleh Aljabri', true from auth.users where email = 'YOUR_EMAIL_HERE'
+--  on conflict (user_id) do update set is_owner = true;
+-- =====================================================================

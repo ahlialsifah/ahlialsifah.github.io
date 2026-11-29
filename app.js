@@ -1,0 +1,737 @@
+/* Ahli Al-Sifah Team — membership website
+   Static site (GitHub Pages) + Supabase (database, file storage, admin login).
+   Members sign up without an account; only admins sign in. */
+(() => {
+"use strict";
+const CFG = window.AAS_CONFIG || {};
+const TERMS_V = 2, STAFF_V = 1;
+const PLEDGE={
+en:"I, the player named above, confirm that I have read the terms below and the team's regulations, and I will abide by all of them. If I break any of these terms, I will accept the penalty set out for it.",
+ar:"أتعهد أنا اللاعب المشار إليه أعلاه بأنني قد اطلعت على الشروط المذكورة أدناه واللائحة التنظيمية للفريق وسوف أتقيد بجميع هذه الشروط، وفي حالة ارتكابي لأية مخالفة لهذه الشروط سأتحمل العقوبة المنصوص عليها."};
+const TERMS2={
+en:[
+ ["Attendance at team occasions","If a player fails to attend any occasion called by the team management (pitch maintenance, meetings, celebrations) without an acceptable excuse, they will be subject to a penalty decided by the team management."],
+ ["Taking sides in fights","If a fight occurs between two parties and a player takes one side over the other, they will be subject to a fine or penalty decided by the team management."],
+ ["Disorder and instructions","A player who deliberately causes disorder or does not follow the instructions of the coach or the coach's deputy will be temporarily suspended or penalised as decided by the team management, and permanently suspended if it is repeated."],
+ ["Rough play","Deliberate rough play will result in a penalty decided by the team management."],
+ ["Team property","Failing to look after team property (the pitch, balls, kit…) will make the player subject to a penalty."],
+ ["Subscription","The subscription is collected at the start of each year. Non-payment will result in a penalty."],
+ ["Opinions and complaints","Any player may express an opinion or complaint by informing the technical director or the coaches in a written message."],
+ ["Coaches' authority","The coaches on the pitch act as they see fit during training. Anyone who opposes them will be subject to a penalty decided by the team management."],
+ ["Offensive language","If a player uses language the coach considers offensive, the player will be warned, followed by suspension and a fine as determined by the coaches and the team management."],
+ ["Deputy on other days","On days that are not main training days, the technical director appoints a deputy who holds the coaches' authority."],
+ ["Resignation","A player who wishes to resign submits a request to one of the coaches and the management will consider it. A resignation fee of 10 rials applies if the request is accepted."],
+ ["Absence from training","A player who stops attending training without an acceptable excuse and does not contact the coaches for 2 months will be held accountable and fined, and the team management will take the action it sees fit."]],
+ar:[
+ ["حضور مناسبات الفريق","في حالة تخلف اللاعب عن الحضور عن أي مناسبة تدعو إليها إدارة الفريق (إصلاح الملعب - اجتماعات - احتفالات) بدون أي عذر مقبول سوف يعرض نفسه للعقوبة حسب ما تقرره إدارة الفريق."],
+ ["الانحياز في المشاجرات","في حالة حصول أي مشاجرة بين طرفين وقيام أحد اللاعبين بالانحياز إلى طرف دون آخر سوف يعرض نفسه للغرامة أو العقوبة حسب ما تقرره إدارة الفريق."],
+ ["إثارة الفوضى","اللاعب الذي يقوم بتعمد إثارة الفوضى وعدم تأدية أوامر المدرب أو الشخص الذي ينوب عنه سوف يتعرض للإيقاف المؤقت أو العقوبة حسب ما تقرره إدارة الفريق، وإذا تكرر للإيقاف النهائي."],
+ ["اللعب الخشن","تعمد اللعب الخشن سوف يحمل اللاعب العقوبة حسب ما تقرره إدارة الفريق."],
+ ["ممتلكات الفريق","عدم المحافظة على ممتلكات الفريق (ساحة الملعب، الكور، الملابس ...) سوف يعرض اللاعب للعقوبة."],
+ ["الاشتراك","موعد استلام الاشتراك بداية كل سنة، وفي حالة عدم الدفع سوف يعرض مرتكبه للعقوبة."],
+ ["الرأي والتظلم","يحق لأي لاعب إبداء رأيه أو تظلمه عن طريق إبلاغ المدير الفني أو المدربين برسالة خطية."],
+ ["صلاحية المدربين","المدربون في ساحة الملعب هم الذين يتصرفون بكل ما يرونه مناسبًا أثناء التدريب، ومن يعارضهم يعرض نفسه للعقوبة حسب ما تقرره إدارة الفريق."],
+ ["الألفاظ المشينة","إذا تلفظ اللاعب بلفظ يعده المدرب مشينًا يُنذر اللاعب ثم يعقب بالإيقاف والغرامة حسب ما يحدده المدربون وإدارة الفريق."],
+ ["النائب في الأيام غير الأساسية","في الأيام غير الأساسية للتدريب يعين المدير الفني شخصًا ينوب عنهم وله صلاحية المدربين."],
+ ["الاستقالة","في حالة رغبة اللاعب في الاستقالة من الفريق يقدم طلبه لأحد المدربين وسوف تنظر الإدارة في طلبه، على أن تكون هناك مستحقات للاستقالة تبلغ (10) ريال في حالة تم قبول طلبه."],
+ ["الانقطاع عن التمارين","في حال انقطاع اللاعب عن التمارين بدون عذر مقبول ولم يتواصل مع المدربين لمدة شهرين يعرض نفسه للمساءلة والغرامة، وسوف تتخذ إدارة الفريق ما تراه مناسبًا في حقه."]]
+};
+
+const STAFF_PLEDGE={
+en:"I, the management member named above, confirm that I have read the terms below and the team's regulations. I will carry out the duties assigned to me honestly and faithfully in the interest of the team, and I accept the consequences of breaching these terms.",
+ar:"أتعهد أنا عضو الإدارة المشار إليه أعلاه بأنني قد اطلعت على الشروط المذكورة أدناه واللائحة التنظيمية للفريق، وسأؤدي المهام الموكلة إليّ بأمانة وإخلاص لمصلحة الفريق، وأتحمل ما يترتب على مخالفة هذه الشروط."};
+const STAFF_TERMS={
+en:[
+ ["Duties","I will carry out the duties assigned to me (training, organisation, finance, media or others) and attend management meetings regularly."],
+ ["Fairness","I will treat all players fairly and equally, without favouritism or bias."],
+ ["Role model","I will be a role model in conduct and language, on and off the pitch."],
+ ["Confidentiality","I will keep players' personal data and the team's internal matters confidential and will not share them outside the management."],
+ ["Financial integrity","I will handle team funds and subscriptions transparently, record every income and expense, and present the records to the management whenever asked."],
+ ["Team property","I am responsible for safeguarding the team property and equipment in my custody and returning it when asked."],
+ ["Management decisions","I will abide by decisions taken by the management majority, and raise any disagreement inside meetings, not in public."],
+ ["Applying discipline","I will apply the penalties in the player membership form fairly and in writing, after hearing the player's side."],
+ ["Conflict of interest","I will not take a management or coaching role with another team in the same competition without the management's approval."],
+ ["Absence","I will inform the management in advance of any absence. Missing three consecutive meetings without an acceptable excuse allows the management to review my membership."],
+ ["Resignation","If I wish to resign, I will submit a written request one month in advance and hand over all custody, funds and documents in my care."],
+ ["Term","This membership runs for the current season and may be renewed by the management."]],
+ar:[
+ ["المهام","أؤدي المهام الموكلة إليّ (التدريب، التنظيم، المالية، الإعلام أو غيرها) وأحضر اجتماعات الإدارة بانتظام."],
+ ["العدالة","أتعامل مع جميع اللاعبين بعدل ومساواة دون محاباة أو انحياز."],
+ ["القدوة","ألتزم بأن أكون قدوة حسنة في السلوك والألفاظ داخل الملعب وخارجه."],
+ ["السرية","أحافظ على سرية البيانات الشخصية للاعبين وشؤون الفريق الداخلية، ولا أتداولها خارج الإدارة."],
+ ["النزاهة المالية","أتعامل مع أموال الفريق والاشتراكات بشفافية، وأوثّق كل إيراد ومصروف، وأقدّم السجلات للإدارة متى طُلب مني ذلك."],
+ ["ممتلكات الفريق","أتحمل مسؤولية المحافظة على ممتلكات الفريق وعهده التي في حوزتي، وأعيدها عند الطلب."],
+ ["قرارات الإدارة","ألتزم بالقرارات التي تتخذها الإدارة بالأغلبية، وأبدي أي اعتراض داخل الاجتماعات لا خارجها."],
+ ["تطبيق العقوبات","أطبّق العقوبات الواردة في استمارة انتساب اللاعب بعدل وبشكل موثّق، بعد سماع رأي اللاعب."],
+ ["تعارض المصالح","لا أتولى أي دور إداري أو تدريبي مع فريق آخر في المسابقة نفسها دون موافقة الإدارة."],
+ ["الغياب","أبلغ الإدارة مسبقًا عن أي غياب، ويحق للإدارة مراجعة عضويتي في حال تغيبي عن ثلاثة اجتماعات متتالية دون عذر مقبول."],
+ ["الاستقالة","في حال رغبتي في الاستقالة أقدّم طلبًا خطيًا قبل شهر، وأسلّم جميع العهد والأموال والمستندات التي بحوزتي."],
+ ["المدة","تسري هذه العضوية طوال الموسم الحالي، وتجوز للإدارة تجديدها."]]
+};
+
+const BUILTIN = {
+  player: { v: TERMS_V, pledge: PLEDGE, terms: TERMS2 },
+  staff:  { v: STAFF_V, pledge: STAFF_PLEDGE, terms: STAFF_TERMS }
+};
+const POS = ["Goalkeeper","Defender","Midfielder","Forward"];
+const POSL = {en:{Goalkeeper:["Goalkeeper","Goalkeepers","GK"],Defender:["Defender","Defenders","DEF"],Midfielder:["Midfielder","Midfielders","MID"],Forward:["Forward","Forwards","FWD"]},
+ ar:{Goalkeeper:["حارس مرمى","حراس المرمى","حارس"],Defender:["مدافع","المدافعون","دفاع"],Midfielder:["لاعب وسط","لاعبو الوسط","وسط"],Forward:["مهاجم","المهاجمون","هجوم"]}};
+const ROLES = ["TeamManager","TechnicalDirector","Coach","AssistantCoach","GoalkeeperCoach","Administrator","Treasurer","Media"];
+const ROLEL = {en:{TeamManager:"Team Manager",TechnicalDirector:"Technical Director",Coach:"Coach",AssistantCoach:"Assistant Coach",GoalkeeperCoach:"Goalkeeper Coach",Administrator:"Administrator",Treasurer:"Treasurer",Media:"Media Officer"},
+ ar:{TeamManager:"مدير الفريق",TechnicalDirector:"المدير الفني",Coach:"مدرب",AssistantCoach:"مساعد مدرب",GoalkeeperCoach:"مدرب حراس",Administrator:"إداري",Treasurer:"أمين الصندوق",Media:"مسؤول الإعلام"}};
+const MEM = ["existing","new","transfer"];
+
+const L = {
+en:{club:"Ahli Al-Sifah Team",clubAlt:"فريق أهلي السيفة",since:"Est. 2010 · Sport · Culture · Volunteering · Community",lang:"العربية",
+navSquad:"Squad",navJoin:"Join the team",navCheck:"My application",navAdmin:"Admin",
+kPlayers:"Players",kStaff:"Management",kGroups:"Positions filled",kPending:"Awaiting approval",
+squadTitle:"The squad",squadSub:"Approved players and management of Ahli Al-Sifah Team.",search:"Search by name…",all:"All",mgmt:"Management",
+empty:"No one matches.",emptyAll:"No approved members yet.",pending:"Pending",
+s1:"Membership",s2:"Details",s3:"Documents",s4:"Contract",
+q1:"How are you joining the team?",q1b:"Your membership status",q2:"Your details",q3:"Upload your documents",q4:"Read and sign your contract",
+kPlayer:"Player",kPlayerD:"Signs the player membership form.",kMgmt:"Management",kMgmtD:"Coach, manager or administrator. Signs the management membership form.",
+mExisting:"Existing member",mExistingD:"Already in Ahli Al-Sifah Team.",mNew:"New member",mNewD:"Joining a team for the first time.",mTransfer:"From another team",mTransferD:"Moving from another team — resignation document required.",
+prevTeam:"Previous team name",
+photo:"Your photo",photoHint:"A clear portrait photo of your face. It is resized automatically.",noPhoto:"Add a photo",
+name:"Full name",position:"Playing position",role:"Management role",choose:"Choose…",phone:"Contact number",idNo:"ID card / passport number",
+privHint:"Your contact number, ID number and documents are visible only to the team management.",
+docsHint:"Photo or PDF, up to 10 MB each. Only the team management can open these files.",
+idCopy:"Copy of ID card or passport",idCopyHint:"Front side, with your name and number readable.",
+resDoc:"Resignation / clearance document from your previous team",resDocHint:"The letter or form showing your resignation from your previous team was accepted.",
+sign:"Type your full name as your signature",agreeP:"I have read the player membership form above and pledge to abide by all its terms. If I am under 18, my parent or guardian has agreed on my behalf.",
+agreeS:"I have read the management membership form above and pledge to abide by all its terms.",
+back:"Back",next:"Continue",submit:"Sign & submit",sending:"Uploading and submitting…",
+cTitleP:"Player Membership Form",cTitleS:"Management Membership Form",cSubP:"Ahli Al-Sifah Team — player undertaking",cSubS:"Ahli Al-Sifah Team — management member undertaking",
+termsAddP:"Additional player terms",termsAddS:"Management member terms",ver:"Version",draft:"Draft — to be confirmed by the team management",
+howTitle:"How it works",how1:"Choose Player or Management, and whether you are an existing, new or transferring member.",how2:"Add your photo, name and contact details.",how3:"Upload a copy of your ID — plus your resignation document if you come from another team.",how4:"Sign the contract. The management reviews and approves you.",
+noLogin:"No account or login needed.",
+doneTitle:"Application submitted!",doneSub:"Keep this code to check your status and download your contract later:",copyCode:"Copy code",pdfMine:"Download my contract (PDF)",another:"Submit another application",
+eKind:"Choose Player or Management.",eMem:"Choose your membership status.",ePrev:"Enter the name of your previous team.",eName:"Enter your full name.",ePos:"Choose your playing position.",eRole:"Choose your management role.",ePhone:"Enter a valid contact number.",eId:"Enter your ID card or passport number.",ePhoto:"Add your photo.",eIdDoc:"Upload a copy of your ID card or passport.",eRes:"Upload the resignation document from your previous team.",eBig:"That file is larger than 10 MB.",eType:"Use a photo (JPG/PNG) or a PDF.",eSign:"Type your name as your signature.",eAgree:"Tick the box to agree to the contract.",
+eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That photo couldn't be read. Try a JPG or PNG.",
+chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
+stOk:"Approved",stWait:"Waiting for approval",submittedOn:"Submitted",
+approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
+loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
+lNeed:"Enter your email and a password of at least 8 characters.",lBad:"Wrong email or password.",lCreated:"Account created. If asked, confirm your email, then ask the owner to add you as an admin.",lErr:"Couldn't sign in. Try again.",
+notAdminT:"You're signed in, but not an admin yet",notAdminD:"Ask the team owner to add your email in Admin → Admins.",
+adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",refresh:"Refresh",
+tTotal:"Applications",tPending:"Pending",tPlayers:"Approved players",tStaff:"Approved management",
+fPending:"Pending",fAll:"Everyone",fPlayers:"Players",fStaff:"Management",fTransfer:"Transfers",
+tabReq:"Requests",tabInv:"Invite members",tabTerms:"Contracts",tabAdmins:"Admins",tabLog:"Activity",
+emptyAdmin:"Nobody here yet.",approve:"Approve",unapprove:"Unapprove",contractPdf:"Contract PDF",idDocBtn:"ID copy",resDocBtn:"Resignation doc",remove:"Remove",sure:"Tap again to remove",noNumber:"no number",prevFrom:"from",
+notAllowed:"That change wasn't allowed.",
+invTitle:"Invite members",invSub:"Send this link to your members. They open it on any phone — no account needed — choose Player or Management, upload their documents and sign.",
+invLinkL:"Team link",copyLink:"Copy link",copied:"Copied!",copyFail:"Couldn't copy. Select the text and copy it manually.",invMsgL:"Message (you can edit it)",copyMsg:"Copy message",whatsapp:"Send on WhatsApp",email2:"Send by email",
+invMsg:l=>`Ahli Al-Sifah Team — membership registration\n\nOpen the link, choose Player or Management, fill in your details, upload a copy of your ID (and your resignation document if you come from another team) and sign the membership form:\n${l}\n\nفريق أهلي السيفة — التسجيل في الفريق\nافتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب.`,
+edTitle:"Contract terms",edSub:"Edit the wording members sign. Publishing creates a new version; people who already signed keep the version they agreed to.",
+edHelp:"Write one term per line. Start a line with a short heading and a colon to make it bold, e.g. \"Rough play: Deliberate rough play…\". If one language is left empty, the other is shown instead.",
+edSave:"Publish new version",edReset:"Discard changes",edNeed:"Add at least one term.",edSaved:v=>`Published as version ${v}.`,edOwner:"Only the owner can change the contracts.",
+edCurrent:(v,d)=>`Current version ${v}${d?" · published "+d:" · built-in"}`,
+admTitle:"Admins",admSub:"The person first creates an admin account on this page (Admin → Create admin account). Then add their email here.",admAdd:"Add admin",admNoUser:"No account with that email yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
+log:{approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
+logEmpty:"No activity yet.",cVer:(k,v)=>`${k} contract v${v}`,someone:"An admin",
+footer:"Ahli Al-Sifah Team · since 2010",
+noCfg:"Setup needed: add your Supabase URL and key in config.js (see README).",loadErr:"Couldn't load the team data. Check your connection.",
+preparing:"Preparing PDF…",pdfReady:"PDF downloaded.",pdfLib:"The PDF tool didn't load. Reload the page and try again.",needApproved:"Approve at least one member first.",
+pName:"NAME",pId:"ID / PASSPORT",pPos:"POSITION",pRole:"ROLE",pContact:"CONTACT",pReg:"SUBMITTED",pStatus:"STATUS",pMem:"MEMBERSHIP",pRef:"REFERENCE",pApproved:"Approved by team management",pPending:"Pending approval",
+pSig:"MEMBER SIGNATURE",pSigP:"PLAYER SIGNATURE",pSigned:"Signed electronically on ",pClub:"TEAM MANAGEMENT",pApprovedBy:(n,d)=>`Approved by ${n}, ${d}`,pSigLine:"Signature: ______________",pDateLine:"Date: ______________",
+pRoster:(n,d)=>`Team roster · ${n} members · ${d}`,pMember:"MEMBER",pPosRole:"POSITION / ROLE",pFoot:(n,o)=>`Ahli Al-Sifah Team · since 2010 · page ${n} of ${o}`,pClubName:"AHLI AL-SIFAH TEAM",pMgmtSec:"MANAGEMENT",pPlayersSec:"PLAYERS"},
+ar:{club:"فريق أهلي السيفة",clubAlt:"Ahli Al-Sifah Team",since:"تأسس 2010 · رياضة · ثقافة · تطوع · مجتمع",lang:"English",
+navSquad:"الفريق",navJoin:"انضم للفريق",navCheck:"طلبي",navAdmin:"الإدارة",
+kPlayers:"لاعب",kStaff:"عضو إدارة",kGroups:"مراكز مكتملة",kPending:"بانتظار الاعتماد",
+squadTitle:"تشكيلة الفريق",squadSub:"اللاعبون وأعضاء الإدارة المعتمدون في فريق أهلي السيفة.",search:"ابحث بالاسم…",all:"الكل",mgmt:"الإدارة",
+empty:"لا توجد نتائج مطابقة.",emptyAll:"لا يوجد أعضاء معتمدون بعد.",pending:"قيد المراجعة",
+s1:"العضوية",s2:"البيانات",s3:"المستندات",s4:"العقد",
+q1:"بأي صفة تنضم إلى الفريق؟",q1b:"حالة عضويتك",q2:"بياناتك",q3:"ارفع مستنداتك",q4:"اقرأ عقدك ووقّعه",
+kPlayer:"لاعب",kPlayerD:"يوقّع استمارة انتساب اللاعب.",kMgmt:"عضو إدارة",kMgmtD:"مدرب أو مدير أو إداري، ويوقّع استمارة انتساب الإدارة.",
+mExisting:"عضو حالي",mExistingD:"عضو في فريق أهلي السيفة حاليًا.",mNew:"عضو جديد",mNewD:"ينضم إلى فريق لأول مرة.",mTransfer:"منتقل من فريق آخر",mTransferD:"قادم من فريق آخر — يلزم إرفاق مستند الاستقالة.",
+prevTeam:"اسم الفريق السابق",
+photo:"صورتك",photoHint:"صورة شخصية واضحة للوجه، ويتم تصغيرها تلقائيًا.",noPhoto:"أضف صورة",
+name:"الاسم الكامل",position:"مركز اللعب",role:"المنصب الإداري",choose:"اختر…",phone:"رقم التواصل",idNo:"رقم البطاقة الشخصية / الجواز",
+privHint:"رقم التواصل ورقم البطاقة والمستندات لا يطّلع عليها إلا إدارة الفريق.",
+docsHint:"صورة أو ملف PDF بحجم أقصاه 10 ميجابايت لكل ملف. لا يفتح هذه الملفات إلا إدارة الفريق.",
+idCopy:"نسخة البطاقة الشخصية أو الجواز",idCopyHint:"الوجه الأمامي، بحيث يظهر الاسم والرقم بوضوح.",
+resDoc:"مستند الاستقالة / إخلاء الطرف من الفريق السابق",resDocHint:"الخطاب أو الاستمارة التي تثبت قبول استقالتك من فريقك السابق.",
+sign:"اكتب اسمك الكامل كتوقيع",agreeP:"اطلعت على استمارة انتساب اللاعب أعلاه وأتعهد بالتقيد بجميع شروطها، وإذا كان عمري أقل من 18 عامًا فقد وافق ولي أمري نيابةً عني.",
+agreeS:"اطلعت على استمارة انتساب الإدارة أعلاه وأتعهد بالتقيد بجميع شروطها.",
+back:"رجوع",next:"متابعة",submit:"وقّع وأرسل",sending:"جارٍ رفع الملفات والإرسال…",
+cTitleP:"استمارة انتساب لاعب",cTitleS:"استمارة انتساب عضو إدارة",cSubP:"فريق أهلي السيفة — تعهد اللاعب",cSubS:"فريق أهلي السيفة — تعهد عضو الإدارة",
+termsAddP:"الشروط الإضافية للاعب",termsAddS:"شروط عضو الإدارة",ver:"الإصدار",draft:"مسودة — بانتظار اعتماد إدارة الفريق",
+howTitle:"طريقة التسجيل",how1:"اختر لاعب أو عضو إدارة، وحدد إن كنت عضوًا حاليًا أو جديدًا أو منتقلًا من فريق آخر.",how2:"أضف صورتك واسمك وبيانات التواصل.",how3:"ارفع نسخة من بطاقتك، ومستند الاستقالة إذا كنت قادمًا من فريق آخر.",how4:"وقّع العقد، وتراجع الإدارة طلبك وتعتمده.",
+noLogin:"لا تحتاج إلى حساب أو تسجيل دخول.",
+doneTitle:"تم إرسال طلبك!",doneSub:"احتفظ بهذا الرمز لمتابعة حالة طلبك وتنزيل عقدك لاحقًا:",copyCode:"نسخ الرمز",pdfMine:"تنزيل عقدي (PDF)",another:"تقديم طلب آخر",
+eKind:"اختر لاعب أو عضو إدارة.",eMem:"اختر حالة عضويتك.",ePrev:"أدخل اسم فريقك السابق.",eName:"أدخل اسمك الكامل.",ePos:"اختر مركز لعبك.",eRole:"اختر منصبك الإداري.",ePhone:"أدخل رقم تواصل صحيحًا.",eId:"أدخل رقم البطاقة الشخصية أو الجواز.",ePhoto:"أضف صورتك.",eIdDoc:"ارفع نسخة من البطاقة الشخصية أو الجواز.",eRes:"ارفع مستند الاستقالة من فريقك السابق.",eBig:"حجم الملف أكبر من 10 ميجابايت.",eType:"استخدم صورة (JPG/PNG) أو ملف PDF.",eSign:"اكتب اسمك كتوقيع.",eAgree:"ضع علامة للموافقة على العقد.",
+eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.",photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.",
+chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
+stOk:"معتمد",stWait:"بانتظار الاعتماد",submittedOn:"أُرسل في",
+approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
+loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
+lNeed:"أدخل بريدك الإلكتروني وكلمة مرور من 8 أحرف على الأقل.",lBad:"البريد أو كلمة المرور غير صحيحة.",lCreated:"تم إنشاء الحساب. أكّد بريدك إذا طُلب منك، ثم اطلب من المالك إضافتك كمشرف.",lErr:"تعذّر تسجيل الدخول. حاول مجددًا.",
+notAdminT:"سجّلت الدخول، لكنك لست مشرفًا بعد",notAdminD:"اطلب من مالك الفريق إضافة بريدك من الإدارة ← المشرفون.",
+adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",refresh:"تحديث",
+tTotal:"الطلبات",tPending:"قيد المراجعة",tPlayers:"لاعبون معتمدون",tStaff:"إداريون معتمدون",
+fPending:"قيد المراجعة",fAll:"الجميع",fPlayers:"اللاعبون",fStaff:"الإدارة",fTransfer:"المنتقلون",
+tabReq:"الطلبات",tabInv:"دعوة الأعضاء",tabTerms:"العقود",tabAdmins:"المشرفون",tabLog:"سجل النشاط",
+emptyAdmin:"لا يوجد أحد هنا بعد.",approve:"اعتماد",unapprove:"إلغاء الاعتماد",contractPdf:"العقد PDF",idDocBtn:"نسخة البطاقة",resDocBtn:"مستند الاستقالة",remove:"حذف",sure:"اضغط مجددًا للحذف",noNumber:"لا يوجد رقم",prevFrom:"من",
+notAllowed:"هذا التغيير غير مسموح.",
+invTitle:"دعوة الأعضاء",invSub:"أرسل هذا الرابط إلى الأعضاء. يفتحونه من أي هاتف دون حساب، ويختارون لاعب أو عضو إدارة، ويرفعون مستنداتهم ويوقّعون.",
+invLinkL:"رابط الفريق",copyLink:"نسخ الرابط",copied:"تم النسخ!",copyFail:"تعذّر النسخ. حدّد النص وانسخه يدويًا.",invMsgL:"الرسالة (يمكنك تعديلها)",copyMsg:"نسخ الرسالة",whatsapp:"إرسال عبر واتساب",email2:"إرسال بالبريد",
+invMsg:l=>`فريق أهلي السيفة — التسجيل في الفريق\n\nافتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب:\n${l}\n\nAhli Al-Sifah Team — open the link, choose Player or Management, upload your ID copy and sign the membership form.`,
+edTitle:"بنود العقود",edSub:"عدّل نص العقد الذي يوقّعه الأعضاء. النشر ينشئ إصدارًا جديدًا، ومن وقّع سابقًا يبقى على الإصدار الذي وافق عليه.",
+edHelp:"اكتب كل بند في سطر مستقل. لجعل عنوان البند بخط عريض ابدأ السطر بعنوان قصير ثم نقطتين، مثل: «اللعب الخشن: تعمد اللعب الخشن…». إذا تُركت إحدى اللغتين فارغة تُعرض اللغة الأخرى.",
+edSave:"نشر إصدار جديد",edReset:"تجاهل التعديلات",edNeed:"أضف بندًا واحدًا على الأقل.",edSaved:v=>`تم النشر كإصدار ${v}.`,edOwner:"فقط المالك يمكنه تعديل العقود.",
+edCurrent:(v,d)=>`الإصدار الحالي ${v}${d?" · نُشر "+d:" · الإصدار الأساسي"}`,
+admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حساب مشرف من هذه الصفحة (الإدارة ← إنشاء حساب مشرف)، ثم أضف بريده هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا البريد بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
+log:{approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
+logEmpty:"لا يوجد نشاط بعد.",cVer:(k,v)=>`عقد ${k} الإصدار ${v}`,someone:"أحد المشرفين",
+footer:"فريق أهلي السيفة · منذ 2010",
+noCfg:"يلزم الإعداد: أضف رابط Supabase والمفتاح في ملف config.js (راجع README).",loadErr:"تعذّر تحميل بيانات الفريق. تحقق من الاتصال.",
+preparing:"جارٍ تجهيز ملف PDF…",pdfReady:"تم تنزيل الملف.",pdfLib:"لم تُحمَّل أداة PDF. أعد تحميل الصفحة وحاول مجددًا.",needApproved:"اعتمد عضوًا واحدًا على الأقل أولًا.",
+pName:"الاسم",pId:"البطاقة / الجواز",pPos:"المركز",pRole:"المنصب",pContact:"رقم التواصل",pReg:"تاريخ الطلب",pStatus:"الحالة",pMem:"العضوية",pRef:"رمز الطلب",pApproved:"معتمد من إدارة الفريق",pPending:"بانتظار الاعتماد",
+pSig:"توقيع العضو",pSigP:"توقيع اللاعب",pSigned:"تم التوقيع إلكترونيًا بتاريخ ",pClub:"توقيع إدارة الفريق",pApprovedBy:(n,d)=>`اعتمده ${n} بتاريخ ${d}`,pSigLine:"التوقيع: ______________",pDateLine:"التاريخ: ______________",
+pRoster:(n,d)=>`قائمة الفريق · ${n} عضو · ${d}`,pMember:"العضو",pPosRole:"المركز / المنصب",pFoot:(n,o)=>`فريق أهلي السيفة · منذ 2010 · صفحة ${n} من ${o}`,pClubName:"فريق أهلي السيفة",pMgmtSec:"الإدارة",pPlayersSec:"اللاعبون"}
+};
+
+/* ---------- helpers ---------- */
+let LANG = "en";
+try { LANG = localStorage.getItem("aas-lang") || (/^ar/i.test(navigator.language) ? "ar" : "en"); } catch (e) { LANG = /^ar/i.test(navigator.language || "") ? "ar" : "en"; }
+if (!L[LANG]) LANG = "en";
+const T = k => L[LANG][k] ?? L.en[k];
+const AR = () => LANG === "ar";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini = n => String(n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const fmtD = t => t ? new Date(t).toLocaleDateString(AR() ? "ar-OM" : "en-GB", {day:"numeric",month:"short",year:"numeric"}) : "—";
+const fmtDT = t => t ? new Date(t).toLocaleString(AR() ? "ar-OM" : "en-GB", {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
+const toLatin = s => String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const posName = (p, i = 0) => (POSL[LANG][p] || [p || "", p || "", p || ""])[i];
+const roleName = r => ROLEL[LANG][r] || r || "";
+const isStaff = m => !!m && m.kind === "staff";
+const subOf = m => isStaff(m) ? roleName(m.role) : posName(m.position);
+const memName = m => T({existing:"mExisting",new:"mNew",transfer:"mTransfer"}[m] || "mNew");
+const SITE = () => CFG.SITE_URL || (location.origin + location.pathname);
+
+const ok = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
+const sb = ok ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+const photoUrl = p => p && sb ? sb.storage.from("photos").getPublicUrl(p).data.publicUrl : "";
+const imgTag = m => m && m.photo_path ? `<img alt="" loading="lazy" src="${esc(photoUrl(m.photo_path))}">` : "";
+
+const S = { squad: [], contracts: [], members: [], admins: [], logs: [], session: null, me: {admin:false, owner:false, name:""},
+  f: "all", q: "", af: "pending", aq: "", at: "req", edKind: "player", edKey: "", step: 1,
+  photoBlob: null, idFile: null, resFile: null, done: null, chk: null };
+
+/* ---------- contracts ---------- */
+const latest = k => S.contracts.filter(c => c.kind === k).sort((a, b) => b.version - a.version)[0];
+const curV = k => Math.max(BUILTIN[k].v, latest(k) ? latest(k).version : 0);
+const fromRow = r => ({ v: r.version, at: r.created_at, pledge: r.pledge || null,
+  terms: { en: (r.terms && r.terms.en || []).map(o => [o.t || "", o.b || ""]), ar: (r.terms && r.terms.ar || []).map(o => [o.t || "", o.b || ""]) } });
+function getContract(k, v) {
+  const row = S.contracts.find(c => c.kind === k && c.version === v);
+  if (row) return fromRow(row);
+  return BUILTIN[k];
+}
+const contractOf = m => getContract(isStaff(m) ? "staff" : "player", m.terms_version || BUILTIN[isStaff(m) ? "staff" : "player"].v);
+const termsL = c => (c.terms[LANG] && c.terms[LANG].length) ? c.terms[LANG] : (c.terms[AR() ? "en" : "ar"] || []);
+const pledgeL = c => c.pledge ? (c.pledge[LANG] || c.pledge[AR() ? "en" : "ar"] || "") : "";
+const termLine = (t, i) => `${i + 1}. ${t[0] ? t[0] + ": " : ""}${t[1]}`;
+
+/* ---------- language + routing ---------- */
+function count(el, to) {
+  const from = +el.dataset.v || 0; el.dataset.v = to;
+  if (from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = to; return; }
+  const t0 = performance.now(), d = 700;
+  const tick = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function applyLang() {
+  const h = document.documentElement; h.lang = LANG; h.dir = AR() ? "rtl" : "ltr";
+  document.title = T("club");
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = T(e.dataset.t); });
+  $("lang").textContent = T("lang"); $("lang").lang = AR() ? "en" : "ar";
+  $("q").placeholder = T("search"); $("aq").placeholder = T("search");
+  const cp = $("fPos").value, cr = $("fRole").value;
+  $("fPos").innerHTML = `<option value="">${esc(T("choose"))}</option>` + POS.map(p => `<option value="${p}">${esc(posName(p))}</option>`).join("");
+  $("fRole").innerHTML = `<option value="">${esc(T("choose"))}</option>` + ROLES.map(r => `<option value="${r}">${esc(roleName(r))}</option>`).join("");
+  $("fPos").value = cp; $("fRole").value = cr;
+  if (!$("pv").querySelector("img")) $("pv").textContent = T("noPhoto");
+  $("invMsg").dataset.edited = "";
+  render();
+}
+$("lang").addEventListener("click", () => { LANG = AR() ? "en" : "ar"; try { localStorage.setItem("aas-lang", LANG); } catch (e) {} applyLang(); });
+function show() {
+  let v = (location.hash || "#roster").slice(1);
+  if (!["roster","join","check","admin"].includes(v)) v = "roster";
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+}
+window.addEventListener("hashchange", () => { show(); window.scrollTo({ top: document.querySelector(".tabs").offsetTop, behavior: "smooth" }); });
+let stKey = "";
+function status(k) { stKey = k || ""; const s = $("status"); s.hidden = !k; s.textContent = k ? T(k) : ""; s.classList.toggle("warn", !!k); }
+
+/* ---------- squad ---------- */
+function card(m, i, pending) {
+  const st = isStaff(m), badge = st ? roleName(m.role) : posName(m.position, 2);
+  return `<article class="pc${st ? " staff" : ""}" style="--d:${i}">${imgTag(m) || `<div class="ini">${esc(ini(m.name))}</div>`}<span class="badge">${esc(badge)}</span>${pending ? `<span class="pend">${esc(T("pending"))}</span>` : ""}<div class="cap"><b>${esc(m.name)}</b><span>${esc(subOf(m))}</span></div></article>`;
+}
+function renderHero() {
+  const pl = S.squad.filter(m => !isStaff(m)), sf = S.squad.filter(isStaff);
+  count($("kP"), pl.length); count($("kS"), sf.length); count($("kG"), new Set(pl.map(m => m.position)).size);
+  const pend = S.me.admin ? S.members.filter(m => m.status === "pending").length : 0;
+  $("kPendBox").hidden = !pend; count($("kW"), pend);
+  $("navDot").hidden = !pend; $("navDot").textContent = pend;
+}
+function renderRoster() {
+  const all = S.squad, q = S.q.toLowerCase();
+  const cnt = k => all.filter(m => k === "all" || (k === "staff" ? isStaff(m) : !isStaff(m) && m.position === k)).length;
+  $("chips").innerHTML = ["all","staff",...POS].map(k => `<button type="button" class="chip${S.f === k ? " on" : ""}" data-f="${k}">${esc(k === "all" ? T("all") : k === "staff" ? T("mgmt") : posName(k, 1))}<small>${cnt(k)}</small></button>`).join("");
+  if (!all.length) { $("roster").innerHTML = `<div class="empty">${esc(T("emptyAll"))} <a href="#join">${esc(T("navJoin"))} →</a></div>`; return; }
+  const list = all.filter(m => !q || String(m.name || "").toLowerCase().includes(q));
+  const groups = [["staff", T("mgmt"), list.filter(isStaff)], ...POS.map(p => [p, posName(p, 1), list.filter(m => !isStaff(m) && m.position === p)])]
+    .filter(g => (S.f === "all" || S.f === g[0]) && g[2].length);
+  if (!groups.length) { $("roster").innerHTML = `<div class="empty">${esc(T("empty"))}</div>`; return; }
+  let i = 0;
+  $("roster").innerHTML = groups.map(([, title, ms]) => `<div class="sec"><div class="sech"><h3>${esc(title)}</h3><span class="n">${ms.length}</span></div><div class="grid">${ms.sort((a, b) => String(a.name).localeCompare(b.name)).map(m => card(m, i++)).join("")}</div></div>`).join("");
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.f = b.dataset.f; renderRoster(); });
+$("q").addEventListener("input", e => { S.q = e.target.value.trim(); renderRoster(); });
+
+/* ---------- join wizard ---------- */
+const val = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+function termsHTML(kind) {
+  const st = kind === "staff", v = curV(kind), c = getContract(kind, v), pl = pledgeL(c);
+  return `<h4>${esc(T(st ? "cTitleS" : "cTitleP"))}</h4><div style="color:var(--mute)">${esc(T(st ? "cSubS" : "cSubP"))}</div><span class="ver">${esc(T("ver"))} ${v}${st && v === 1 ? " · " + esc(T("draft")) : ""}</span>${pl ? `<p class="pledge">${esc(pl)}</p>` : ""}<b>${esc(T(st ? "termsAddS" : "termsAddP"))}</b><ol>${termsL(c).map(t => `<li>${t[0] ? `<b>${esc(t[0])}:</b> ` : ""}${esc(t[1])}</li>`).join("")}</ol>`;
+}
+function renderJoin() {
+  $("wizard").hidden = !!S.done; $("done").hidden = !S.done;
+  if (S.done) { $("doneCode").textContent = S.done.ref; return; }
+  const k = val("kind") || "player", mem = val("mem");
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", +s.dataset.s === S.step));
+  document.querySelectorAll(".st").forEach(s => { const n = +s.dataset.s; s.classList.toggle("on", n === S.step); s.classList.toggle("done", n < S.step); });
+  $("posWrap").hidden = k === "staff"; $("roleWrap").hidden = k !== "staff";
+  $("prevWrap").hidden = mem !== "transfer"; $("resBox").hidden = mem !== "transfer";
+  const key = k + LANG + curV(k);
+  if ($("terms").dataset.k !== key) { $("terms").dataset.k = key; $("terms").innerHTML = termsHTML(k); $("terms").scrollTop = 0; }
+  $("agreeT").textContent = T(k === "staff" ? "agreeS" : "agreeP");
+  $("bBack").style.visibility = S.step > 1 ? "visible" : "hidden"; $("bBack").textContent = T("back");
+  $("bNext").textContent = S.step < 4 ? T("next") : T("submit");
+  $("idBox").classList.toggle("has", !!S.idFile); $("resBox").classList.toggle("has", !!S.resFile);
+  $("idName").textContent = S.idFile ? S.idFile.name : ""; $("resName").textContent = S.resFile ? S.resFile.name : "";
+  const off = !ok; [...$("f").elements].forEach(e => { e.disabled = off; });
+}
+document.querySelectorAll("input[name=kind],input[name=mem]").forEach(r => r.addEventListener("change", () => { $("fMsg").textContent = ""; renderJoin(); }));
+function check(step) {
+  const k = val("kind"), mem = val("mem");
+  if (step === 1) { if (!k) return "eKind"; if (!mem) return "eMem"; if (mem === "transfer" && !$("fPrev").value.trim()) return "ePrev"; return ""; }
+  if (step === 2) {
+    if (!S.photoBlob) return "ePhoto";
+    if ($("fName").value.trim().length < 2) return "eName";
+    if (k === "player" && !$("fPos").value) return "ePos";
+    if (k === "staff" && !$("fRole").value) return "eRole";
+    if (!/^[+\d][\d\s-]{6,}$/.test(toLatin($("fPhone").value.trim()))) return "ePhone";
+    if (toLatin($("fId").value.trim()).length < 4) return "eId";
+    return "";
+  }
+  if (step === 3) { if (!S.idFile) return "eIdDoc"; if (mem === "transfer" && !S.resFile) return "eRes"; return ""; }
+  if (!$("fSign").value.trim()) return "eSign";
+  if (!$("fAgree").checked) return "eAgree";
+  return "";
+}
+function pickDoc(input, key) {
+  const f = input.files[0], m = $("fMsg"); m.className = "msg";
+  if (!f) { S[key] = null; renderJoin(); return; }
+  if (f.size > 10 * 1024 * 1024) { m.textContent = T("eBig"); m.classList.add("err"); input.value = ""; S[key] = null; renderJoin(); return; }
+  if (!/^image\/(jpeg|png|webp)$|^application\/pdf$/.test(f.type)) { m.textContent = T("eType"); m.classList.add("err"); input.value = ""; S[key] = null; renderJoin(); return; }
+  m.textContent = ""; S[key] = f; renderJoin();
+}
+$("fIdDoc").addEventListener("change", e => pickDoc(e.target, "idFile"));
+$("fRes").addEventListener("change", e => pickDoc(e.target, "resFile"));
+$("fPhoto").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f);
+    const W = 600, H = 800, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"), r = Math.max(W / bmp.width, H / bmp.height);
+    x.drawImage(bmp, (W - bmp.width * r) / 2, (H - bmp.height * r) / 2, bmp.width * r, bmp.height * r);
+    S.photoBlob = await new Promise(res => c.toBlob(res, "image/jpeg", .85));
+    $("pv").innerHTML = `<img alt="" src="${URL.createObjectURL(S.photoBlob)}">`;
+  } catch (err) { $("fMsg").textContent = T("photoErr"); $("fMsg").className = "msg err"; }
+});
+$("bBack").addEventListener("click", () => { if (S.step > 1) { S.step--; $("fMsg").textContent = ""; renderJoin(); } });
+$("bNext").addEventListener("click", async () => {
+  const m = $("fMsg"); m.className = "msg";
+  const err = check(S.step);
+  if (err) { m.textContent = T(err); m.classList.add("err"); return; }
+  m.textContent = "";
+  if (S.step < 4) { S.step++; renderJoin(); $("f").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  await submit();
+});
+$("f").addEventListener("submit", e => e.preventDefault());
+const extOf = f => f.type === "application/pdf" ? "pdf" : f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg";
+function newRef() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(8)); return "AAS-" + [...b].map(v => A[v % A.length]).join(""); }
+async function submit() {
+  const m = $("fMsg"), btn = $("bNext"); btn.disabled = true; m.textContent = T("sending");
+  try {
+    const id = crypto.randomUUID(), ref = newRef(), k = val("kind"), mem = val("mem"), st = k === "staff";
+    const up = async (bucket, path, body, type) => { const { error } = await sb.storage.from(bucket).upload(path, body, { contentType: type, upsert: false }); if (error) throw error; return path; };
+    const photo_path = await up("photos", `${id}.jpg`, S.photoBlob, "image/jpeg");
+    const id_doc_path = await up("documents", `${id}/id.${extOf(S.idFile)}`, S.idFile, S.idFile.type);
+    const resignation_doc_path = mem === "transfer" ? await up("documents", `${id}/resignation.${extOf(S.resFile)}`, S.resFile, S.resFile.type) : null;
+    const row = { id, ref, kind: k, membership: mem, previous_team: mem === "transfer" ? $("fPrev").value.trim() : null,
+      name: $("fName").value.trim(), position: st ? null : $("fPos").value, role: st ? $("fRole").value : null,
+      phone: toLatin($("fPhone").value.trim()), id_number: toLatin($("fId").value.trim()),
+      photo_path, id_doc_path, resignation_doc_path, signed_name: $("fSign").value.trim(), signed_at: new Date().toISOString(),
+      terms_version: curV(k), lang: LANG };
+    const { error } = await sb.from("members").insert(row);
+    if (error) throw error;
+    S.done = { ...row, status: "pending", created_at: row.signed_at };
+    try { localStorage.setItem("aas-ref", ref); } catch (e) {}
+    m.textContent = "";
+    renderJoin(); window.scrollTo({ top: document.querySelector(".tabs").offsetTop, behavior: "smooth" });
+  } catch (e) { console.error(e); m.textContent = T("eSubmit"); m.classList.add("err"); }
+  btn.disabled = false;
+}
+async function copy(text, btn, msgEl) {
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = T("copied"); }
+  catch (e) { if (msgEl) { msgEl.textContent = T("copyFail"); msgEl.className = "msg err"; } }
+  setTimeout(() => { btn.textContent = old; }, 1600);
+}
+$("doneCopy").addEventListener("click", e => copy(S.done.ref, e.currentTarget, $("doneMsg")));
+$("donePdf").addEventListener("click", () => contractPdf(S.done, $("doneMsg")));
+$("doneNew").addEventListener("click", () => {
+  S.done = null; S.step = 1; S.photoBlob = null; S.idFile = null; S.resFile = null;
+  $("f").reset(); $("pv").textContent = T("noPhoto"); $("terms").dataset.k = ""; renderJoin();
+});
+
+/* ---------- check application ---------- */
+async function lookup(code) {
+  const m = $("chkMsg"); m.className = "msg"; m.textContent = "…"; S.chk = null; renderCheck();
+  const { data, error } = await sb.rpc("get_application", { p_ref: code });
+  if (error || !data) { m.textContent = T("chkNone"); m.classList.add("err"); return; }
+  m.textContent = ""; S.chk = data; renderCheck();
+}
+function renderCheck() {
+  const a = S.chk;
+  if (!a) { $("chkRes").innerHTML = ""; return; }
+  const okd = a.status === "approved";
+  $("chkRes").innerHTML = `<div class="result">${card(a, 0, !okd)}<div><h3>${esc(a.name)}</h3><p class="hint" style="margin:4px 0">${esc(subOf(a))} · ${esc(memName(a.membership))}</p>
+  <div class="state ${okd ? "ok" : "wait"}">${esc(okd ? T("stOk") : T("stWait"))}</div>
+  <p class="hint">${esc(T("submittedOn"))} ${esc(fmtD(a.created_at))}${okd && a.decided_by_name ? `<br><span class="by">${esc(T("approvedBy")(a.decided_by_name, fmtD(a.decided_at)))}</span>` : ""}</p>
+  <button type="button" class="ghost" id="chkPdf">${esc(T("pdfMine"))}</button></div></div>`;
+}
+$("chkForm").addEventListener("submit", e => { e.preventDefault(); const c = $("chkCode").value.trim(); if (c && ok) lookup(c); });
+$("chkRes").addEventListener("click", e => { if (e.target.id === "chkPdf") contractPdf(S.chk, $("chkMsg")); });
+
+/* ---------- admin: auth ---------- */
+async function refreshMe() {
+  if (!S.session) { S.me = { admin: false, owner: false, name: "" }; return; }
+  const { data } = await sb.rpc("whoami");
+  S.me = { admin: !!(data && data.admin), owner: !!(data && data.owner), name: (data && data.name) || S.session.user.email };
+}
+async function loadAdmin() {
+  if (!S.me.admin) { S.members = []; S.logs = []; S.admins = []; return; }
+  const [m, l, a] = await Promise.all([
+    sb.from("members").select("*").order("created_at", { ascending: false }),
+    sb.from("activity").select("*").order("at", { ascending: false }).limit(100),
+    sb.from("admins").select("*").order("created_at")
+  ]);
+  S.members = m.data || []; S.logs = l.data || []; S.admins = a.data || [];
+}
+async function onAuth(session) {
+  S.session = session; await refreshMe(); await loadAdmin(); render();
+}
+function loginMsg(k, err) { const m = $("lMsg"); m.textContent = T(k); m.className = "msg" + (err ? " err" : " ok"); }
+$("lIn").addEventListener("click", async () => {
+  const email = $("lEmail").value.trim(), password = $("lPass").value;
+  if (!email || password.length < 8) return loginMsg("lNeed", 1);
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) return loginMsg(/invalid/i.test(error.message) ? "lBad" : "lErr", 1);
+  $("lMsg").textContent = "";
+});
+$("lUp").addEventListener("click", async () => {
+  const email = $("lEmail").value.trim(), password = $("lPass").value;
+  if (!email || password.length < 8) return loginMsg("lNeed", 1);
+  const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: SITE() + "#admin" } });
+  if (error) return loginMsg("lErr", 1);
+  loginMsg("lCreated");
+});
+const signOut = async () => { await sb.auth.signOut(); };
+$("lOut").addEventListener("click", signOut); $("lOut2").addEventListener("click", signOut);
+$("aRefresh").addEventListener("click", async () => { await loadAdmin(); await loadPublic(); render(); });
+
+/* ---------- admin: desk ---------- */
+async function addLog(type, target, target_name) {
+  try { await sb.from("activity").insert({ type, target, target_name, by: S.session.user.id, by_name: S.me.name }); } catch (e) {}
+}
+function renderAdmin() {
+  $("aLogin").hidden = !ok || !!S.session; $("aNo").hidden = !S.session || S.me.admin; $("aDesk").hidden = !S.session || !S.me.admin;
+  if (S.session && !S.me.admin) $("aNoWho").textContent = S.session.user.email;
+  if (!S.me.admin) return;
+  $("aWho").textContent = T("signedInAs")(S.me.name, S.me.owner);
+  const all = S.members, ap = all.filter(m => m.status === "approved"), pend = all.length - ap.length;
+  $("tiles").innerHTML = [["tTotal", all.length, ""], ["tPending", pend, pend ? "hl" : ""], ["tPlayers", ap.filter(m => !isStaff(m)).length, ""], ["tStaff", ap.filter(isStaff).length, ""]]
+    .map(([k, v, c]) => `<div class="tile ${c}"><b>${v}</b><span>${esc(T(k))}</span></div>`).join("");
+  const tabs = [["req", "tabReq"], ["inv", "tabInv"], ...(S.me.owner ? [["terms", "tabTerms"], ["admins", "tabAdmins"]] : []), ["log", "tabLog"]];
+  if (!tabs.some(t => t[0] === S.at)) S.at = "req";
+  $("aTabs").innerHTML = tabs.map(([k, l]) => `<button type="button" data-at="${k}" class="${S.at === k ? "on" : ""}">${esc(T(l))}${k === "req" && pend ? ` (${pend})` : ""}</button>`).join("");
+  document.querySelectorAll(".apane").forEach(p => p.classList.toggle("on", p.id === "ap-" + S.at));
+  renderReq(); renderInvite(); renderEditor(); renderAdmins(); renderLog();
+}
+$("aTabs").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (!b) return; S.at = b.dataset.at; $("aMsg").textContent = ""; renderAdmin(); });
+function renderReq() {
+  const all = S.members;
+  const fk = [["pending", "fPending", m => m.status === "pending"], ["all", "fAll", () => true], ["player", "fPlayers", m => !isStaff(m)], ["staff", "fStaff", isStaff], ["transfer", "fTransfer", m => m.membership === "transfer"]];
+  $("aChips").innerHTML = fk.map(([k, t, f]) => `<button type="button" class="chip${S.af === k ? " on" : ""}" data-f="${k}">${esc(T(t))}<small>${all.filter(f).length}</small></button>`).join("");
+  const flt = (fk.find(x => x[0] === S.af) || fk[0])[2], q = S.aq.toLowerCase();
+  const list = all.filter(flt).filter(m => !q || String(m.name).toLowerCase().includes(q))
+    .sort((a, b) => ((a.status === "approved") - (b.status === "approved")) || String(b.created_at).localeCompare(a.created_at));
+  if (!list.length) { $("aRows").innerHTML = `<div class="empty">${esc(T("emptyAdmin"))}</div>`; return; }
+  $("aRows").innerHTML = list.map((m, i) => {
+    const okd = m.status === "approved", st = isStaff(m), old = (m.terms_version || 0) < curV(st ? "staff" : "player");
+    return `<div class="row${okd ? "" : " pendrow"}" style="--d:${i}"><div class="av">${imgTag(m) || esc(ini(m.name))}</div>
+    <div><b>${esc(m.name)}</b>${st ? `<span class="tag s">${esc(T("mgmt"))}</span>` : ""}<span class="tag${m.membership === "transfer" ? " p" : ""}">${esc(memName(m.membership))}</span>${okd ? `<span class="tag">${esc(T("stOk"))}</span>` : `<span class="tag p">${esc(T("pending"))}</span>`}
+    <div class="meta">${esc(subOf(m))}${m.previous_team ? ` · ${esc(T("prevFrom"))} ${esc(m.previous_team)}` : ""} · ${m.phone ? `<span class="ltr">${esc(m.phone)}</span>` : esc(T("noNumber"))}${m.id_number ? ` · <span class="ltr">${esc(m.id_number)}</span>` : ""} · <span class="ltr">${esc(m.ref)}</span> · ${esc(T("submittedOn"))} ${esc(fmtD(m.created_at))}${old ? ` · ${esc(T("ver"))} ${m.terms_version}` : ""}</div>
+    ${okd && m.decided_by_name ? `<div class="meta by">${esc(T("approvedBy")(m.decided_by_name, fmtD(m.decided_at)))}</div>` : ""}</div>
+    <div class="acts">
+      <button data-a="ap" data-id="${esc(m.id)}" class="${okd ? "ghost" : ""}">${esc(okd ? T("unapprove") : T("approve"))}</button>
+      ${m.id_doc_path ? `<button data-a="doc" data-p="${esc(m.id_doc_path)}" class="ghost">${esc(T("idDocBtn"))}</button>` : ""}
+      ${m.resignation_doc_path ? `<button data-a="doc" data-p="${esc(m.resignation_doc_path)}" class="ghost">${esc(T("resDocBtn"))}</button>` : ""}
+      <button data-a="pdf" data-id="${esc(m.id)}" class="ghost">${esc(T("contractPdf"))}</button>
+      <button data-a="rm" data-id="${esc(m.id)}" class="dan">${esc(T("remove"))}</button>
+    </div></div>`;
+  }).join("");
+}
+$("aChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.af = b.dataset.f; renderReq(); });
+$("aq").addEventListener("input", e => { S.aq = e.target.value.trim(); renderReq(); });
+$("aRows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const a = b.dataset.a, msg = $("aMsg"); msg.className = "msg"; msg.textContent = "";
+  if (a === "doc") {
+    const w = window.open("", "_blank");
+    const { data, error } = await sb.storage.from("documents").createSignedUrl(b.dataset.p, 300);
+    if (error || !data) { if (w) w.close(); msg.textContent = T("notAllowed"); msg.classList.add("err"); return; }
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+    return;
+  }
+  const m = S.members.find(x => x.id === b.dataset.id); if (!m) return;
+  if (a === "pdf") return contractPdf(m, msg);
+  if (a === "rm" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure"); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = T("remove"); } }, 4000); return; }
+  b.disabled = true;
+  try {
+    if (a === "ap") {
+      const approve = m.status !== "approved";
+      const patch = approve ? { status: "approved", decided_by: S.session.user.id, decided_by_name: S.me.name, decided_at: new Date().toISOString() } : { status: "pending", decided_by: null, decided_by_name: null, decided_at: null };
+      const { error } = await sb.from("members").update(patch).eq("id", m.id); if (error) throw error;
+      await addLog(approve ? "approve" : "unapprove", m.id, m.name);
+    }
+    if (a === "rm") {
+      const files = [m.id_doc_path, m.resignation_doc_path].filter(Boolean);
+      if (files.length) await sb.storage.from("documents").remove(files);
+      if (m.photo_path) await sb.storage.from("photos").remove([m.photo_path]);
+      const { error } = await sb.from("members").delete().eq("id", m.id); if (error) throw error;
+      await addLog("remove", m.id, m.name);
+    }
+    await loadAdmin(); await loadPublic(); render();
+  } catch (x) { console.error(x); msg.textContent = T("notAllowed"); msg.classList.add("err"); b.disabled = false; }
+});
+$("aRoster").addEventListener("click", () => rosterPdf($("aMsg")));
+
+/* invite */
+function renderInvite() {
+  $("invLink").value = SITE();
+  if (!$("invMsg").dataset.edited) $("invMsg").value = T("invMsg")(SITE());
+  setShare();
+}
+function setShare() {
+  const m = $("invMsg").value;
+  $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(m);
+  $("mailBtn").href = "mailto:?subject=" + encodeURIComponent(T("club")) + "&body=" + encodeURIComponent(m);
+}
+$("invMsg").addEventListener("input", () => { $("invMsg").dataset.edited = "1"; setShare(); });
+$("cpLink").addEventListener("click", e => { $("invLink").select(); copy(SITE(), e.currentTarget, $("aMsg")); });
+$("cpMsg").addEventListener("click", e => copy($("invMsg").value, e.currentTarget, $("aMsg")));
+
+/* contract editor (owner) */
+const toText = arr => (arr || []).map(t => t[0] ? t[0] + ": " + t[1] : t[1]).join("\n");
+const parseTerms = txt => txt.split(/\n+/).map(l => l.replace(/^\s*[\d٠-٩]+\s*[-.)]\s*/, "").trim()).filter(Boolean)
+  .map(l => { const m = l.match(/^([^:：]{1,60})[:：]\s*(.+)$/); return m ? { t: m[1].trim(), b: m[2].trim() } : { t: "", b: l }; });
+function renderEditor(force) {
+  if (!S.me.owner) return;
+  const k = S.edKind, v = curV(k), c = getContract(k, v);
+  $("edKind").innerHTML = [["player", "kPlayer"], ["staff", "kMgmt"]].map(([x, l]) => `<button type="button" data-k="${x}" class="${k === x ? "on" : ""}">${esc(T(l))}</button>`).join("");
+  $("edCur").innerHTML = `<span class="state ok">${esc(T("edCurrent")(v, c.at ? fmtD(c.at) : ""))}</span>`;
+  const key = k + ":" + v;
+  if (force || S.edKey !== key) {
+    S.edKey = key;
+    $("edPEn").value = c.pledge ? (c.pledge.en || "") : ""; $("edPAr").value = c.pledge ? (c.pledge.ar || "") : "";
+    $("edTEn").value = toText(c.terms.en); $("edTAr").value = toText(c.terms.ar);
+  }
+}
+$("edKind").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; S.edKind = b.dataset.k; $("edMsg").textContent = ""; renderEditor(true); });
+$("edReset").addEventListener("click", () => { $("edMsg").textContent = ""; renderEditor(true); });
+$("edSave").addEventListener("click", async () => {
+  const m = $("edMsg"); m.className = "msg";
+  if (!S.me.owner) { m.textContent = T("edOwner"); m.classList.add("err"); return; }
+  const en = parseTerms($("edTEn").value), ar = parseTerms($("edTAr").value);
+  if (!en.length && !ar.length) { m.textContent = T("edNeed"); m.classList.add("err"); return; }
+  const k = S.edKind, v = curV(k) + 1, b = $("edSave"); b.disabled = true;
+  try {
+    const { error } = await sb.from("contracts").insert({ kind: k, version: v, pledge: { en: $("edPEn").value.trim(), ar: $("edPAr").value.trim() }, terms: { en, ar }, created_by_name: S.me.name });
+    if (error) throw error;
+    await addLog("terms", null, `${k}:${v}`);
+    await loadPublic(); await loadAdmin(); S.edKey = "";
+    m.textContent = T("edSaved")(v); m.classList.add("ok"); render();
+  } catch (e) { console.error(e); m.textContent = T("edOwner"); m.classList.add("err"); }
+  b.disabled = false;
+});
+
+/* admins (owner) */
+function renderAdmins() {
+  if (!S.me.owner) return;
+  $("admRows").innerHTML = S.admins.map(a => `<div class="row"><div class="av">${esc(ini(a.name || a.email))}</div><div><b>${esc(a.name || a.email)}</b>${a.is_owner ? `<span class="tag">${esc(T("owner"))}</span>` : ""}<div class="meta ltr">${esc(a.email || "")}</div></div><div class="acts">${a.is_owner ? "" : `<button class="dan" data-u="${esc(a.user_id)}" data-n="${esc(a.name || a.email)}">${esc(T("remove"))}</button>`}</div></div>`).join("");
+}
+$("nAdd").addEventListener("click", async () => {
+  const m = $("nMsg"); m.className = "msg";
+  const email = $("nEmail").value.trim(), name = $("nName").value.trim();
+  if (!email) { m.textContent = T("lNeed"); m.classList.add("err"); return; }
+  const { data, error } = await sb.rpc("add_admin", { p_email: email, p_name: name });
+  if (error) { m.textContent = T("notAllowed"); m.classList.add("err"); return; }
+  if (!data) { m.textContent = T("admNoUser"); m.classList.add("err"); return; }
+  await addLog("addAdmin", null, name || email);
+  $("nEmail").value = ""; $("nName").value = ""; m.textContent = T("admAdded"); m.classList.add("ok");
+  await loadAdmin(); render();
+});
+$("admRows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-u]"); if (!b) return;
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure"); return; }
+  const { error } = await sb.from("admins").delete().eq("user_id", b.dataset.u);
+  if (error) { $("nMsg").textContent = T("notAllowed"); $("nMsg").className = "msg err"; return; }
+  await addLog("rmAdmin", null, b.dataset.n); await loadAdmin(); render();
+});
+
+/* activity */
+function renderLog() {
+  if (!S.logs.length) { $("logRows").innerHTML = `<div class="empty">${esc(T("logEmpty"))}</div>`; return; }
+  const ic = { approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
+  $("logRows").innerHTML = S.logs.map(l => {
+    const f = T("log")[l.type]; if (!f) return "";
+    let tgt = l.target_name || "—";
+    if (l.type === "terms") { const [k, v] = String(l.target_name || "").split(":"); tgt = T("cVer")(T(k === "staff" ? "kMgmt" : "kPlayer"), v); }
+    const [g, c] = ic[l.type] || ["•", ""];
+    return `<div class="lg"><div class="ic ${c}">${g}</div><div>${esc(f(l.by_name || T("someone"), tgt))}</div><time>${esc(fmtDT(l.at))}</time></div>`;
+  }).join("");
+}
+
+function render() { renderHero(); renderRoster(); renderJoin(); renderCheck(); renderAdmin(); if (stKey) status(stKey); show(); }
+
+/* ---------- PDF (drawn on canvas so Arabic renders correctly; mirrors for Arabic) ---------- */
+const PW = 1240, PH = 1754, M = 90;
+const FB = () => AR() ? "Tajawal,Barlow,sans-serif" : "Barlow,Tajawal,sans-serif";
+const FH = () => AR() ? "Tajawal,sans-serif" : "'Barlow Condensed',Tajawal,sans-serif";
+const X = (x, w = 0) => AR() ? PW - x - w : x;
+let LOGO = null;
+async function loadLogo() { if (LOGO) return LOGO; try { LOGO = await createImageBitmap(await (await fetch("logo.png")).blob()); } catch (e) { LOGO = null; } return LOGO; }
+async function photoBM(m) { if (!m || !m.photo_path) return null; try { return await createImageBitmap(await (await fetch(photoUrl(m.photo_path))).blob()); } catch (e) { return null; } }
+function page() { const c = document.createElement("canvas"); c.width = PW; c.height = PH; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH); x.textBaseline = "alphabetic"; return { c, x }; }
+function txt(x, t, lx, Y, font, col, ltr) {
+  t = String(t); x.font = font; x.fillStyle = col || "#0a1c11";
+  x.direction = !ltr && (AR() || /[؀-ۿ]/.test(t)) ? "rtl" : "ltr";
+  if (AR()) { x.textAlign = "right"; x.fillText(t, PW - lx, Y); } else { x.textAlign = "left"; x.fillText(t, lx, Y); }
+  x.direction = "ltr"; x.textAlign = "left";
+}
+function lines(x, t, w, font) { x.font = font; const out = []; let line = ""; for (const wd of t.split(" ")) { const tt = line ? line + " " + wd : wd; if (x.measureText(tt).width > w && line) { out.push(line); line = wd; } else line = tt; } if (line) out.push(line); return out; }
+function head(x, title) {
+  const g = x.createLinearGradient(0, 0, PW, 240); g.addColorStop(0, "#0b7a3e"); g.addColorStop(1, "#03170c"); x.fillStyle = g; x.fillRect(0, 0, PW, 240);
+  x.strokeStyle = "rgba(255,255,255,.08)"; x.lineWidth = 3; x.beginPath(); x.arc(PW / 2, 120, 90, 0, Math.PI * 2); x.moveTo(PW / 2, 0); x.lineTo(PW / 2, 240); x.stroke();
+  x.fillStyle = "#ffcf3a"; x.fillRect(0, 240, PW, 8);
+  if (LOGO) { const h = 200, w = h * LOGO.width / LOGO.height; x.drawImage(LOGO, X(PW - M - w, w), 20, w, h); }
+  txt(x, T("pClubName"), M, 118, `800 ${AR() ? 54 : 58}px ${FH()}`, "#fff");
+  txt(x, title, M, 178, `500 30px ${FB()}`, "#d9f0e0");
+}
+function foot(x, n, of) { x.fillStyle = "#e3ece5"; x.fillRect(M, PH - 90, PW - 2 * M, 2); txt(x, T("pFoot")(n, of), M, PH - 50, `400 20px ${FB()}`, "#6b8574"); }
+function cover(x, bm, lx, Y, W, H) { const px = X(lx, W); if (!bm) { x.fillStyle = "#0b7a3e"; x.fillRect(px, Y, W, H); return; } const r = Math.max(W / bm.width, H / bm.height); x.save(); x.beginPath(); x.rect(px, Y, W, H); x.clip(); x.drawImage(bm, px + (W - bm.width * r) / 2, Y + (H - bm.height * r) / 2, bm.width * r, bm.height * r); x.restore(); }
+function toPdf(pages, filename, m) {
+  if (!window.jspdf) { m.textContent = T("pdfLib"); m.className = "msg err"; return; }
+  const d = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
+  pages.forEach((p, i) => { if (i) d.addPage(); d.addImage(p.c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 595.28, 841.89); });
+  d.save(filename); m.textContent = T("pdfReady"); m.className = "msg ok";
+}
+async function contractPdf(mb, m) {
+  if (!mb) return;
+  m.textContent = T("preparing"); m.className = "msg";
+  await document.fonts.ready; await loadLogo();
+  const st = isStaff(mb), C = contractOf(mb), plT = pledgeL(C), tl = termsL(C), title = T(st ? "cTitleS" : "cTitleP");
+  const bm = await photoBM(mb), pages = []; let P = page(), x = P.x; pages.push(P);
+  head(x, title);
+  cover(x, bm, M, 300, 240, 300); x.strokeStyle = "#ffcf3a"; x.lineWidth = 6; x.strokeRect(X(M, 240), 300, 240, 300);
+  const okd = mb.status === "approved";
+  const rows = [["pName", mb.name], [st ? "pRole" : "pPos", subOf(mb)], ["pMem", memName(mb.membership) + (mb.previous_team ? ` (${mb.previous_team})` : "")], ["pContact", mb.phone || "—", 1], ["pId", mb.id_number || "—", 1], ["pReg", fmtD(mb.created_at)], ["pRef", mb.ref || "—", 1]];
+  rows.forEach((r, i) => { const Y = 328 + i * 42; txt(x, T(r[0]), 380, Y, `600 19px ${FB()}`, "#6b8574"); txt(x, r[1] || "—", 600, Y, `600 25px ${FB()}`, null, r[2]); });
+  const BF = `400 22px ${FB()}`, LH = AR() ? 34 : 30, W = PW - 2 * M, BOT = PH - 105;
+  let y = 650;
+  const need = h => { if (y + h > BOT) { P = page(); x = P.x; pages.push(P); head(x, title); y = 310; } };
+  if (plT) {
+    const pl = lines(x, plT, W - 40, `500 22px ${FB()}`);
+    x.fillStyle = "#eef6f0"; x.fillRect(M, y - 34, W, pl.length * LH + 30); x.fillStyle = "#0b7a3e"; x.fillRect(X(M, 6), y - 34, 6, pl.length * LH + 30);
+    pl.forEach((l, i) => txt(x, l, M + 24, y + i * LH, `500 22px ${FB()}`, "#04301a")); y += pl.length * LH + 36;
+  }
+  need(60); txt(x, T(st ? "termsAddS" : "termsAddP"), M, y, `800 34px ${FH()}`, "#0b7a3e"); y += 46;
+  tl.forEach((t, i) => { const ls = lines(x, termLine(t, i), W, BF); need(ls.length * LH + 8); ls.forEach(l => { txt(x, l, M, y, BF); y += LH; }); y += 8; });
+  y += 14; need(205);
+  x.fillStyle = "#f3f7f2"; x.fillRect(M, y, W, 195);
+  txt(x, T(st ? "pSig" : "pSigP"), M + 30, y + 45, `600 20px ${FB()}`, "#6b8574");
+  txt(x, mb.signed_name || "", M + 30, y + 100, `italic 600 42px ${FB()}`, "#04301a");
+  txt(x, T("pSigned") + fmtD(mb.signed_at), M + 30, y + 150, `400 22px ${FB()}`);
+  txt(x, T("pClub"), PW / 2 + 40, y + 45, `600 20px ${FB()}`, "#6b8574");
+  txt(x, okd && mb.decided_by_name ? T("pApprovedBy")(mb.decided_by_name, fmtD(mb.decided_at)) : T("pSigLine"), PW / 2 + 40, y + 100, `600 ${okd ? 22 : 28}px ${FB()}`, "#04301a");
+  txt(x, T("pDateLine"), PW / 2 + 40, y + 150, `400 22px ${FB()}`);
+  pages.forEach((Q, i) => foot(Q.x, i + 1, pages.length));
+  toPdf(pages, `Ahli-Al-Sifah-${st ? "management" : "player"}-contract${AR() ? "-AR" : ""}-${String(mb.name || "member").replace(/[^\w؀-ۿ]+/g, "-")}.pdf`, m);
+}
+async function rosterPdf(m) {
+  const list = S.members.filter(x => x.status === "approved");
+  if (!list.length) { m.textContent = T("needApproved"); m.className = "msg err"; return; }
+  m.textContent = T("preparing"); m.className = "msg"; await document.fonts.ready; await loadLogo();
+  const by = f => list.filter(f).sort((a, b) => (POS.indexOf(a.position) - POS.indexOf(b.position)) || String(a.name).localeCompare(b.name));
+  const seq = [["pMgmtSec", by(isStaff)], ["pPlayersSec", by(x => !isStaff(x))]].filter(s => s[1].length);
+  const pages = [], title = T("pRoster")(list.length, fmtD(Date.now()));
+  let P = null, x = null, y = 0;
+  const np = () => { P = page(); x = P.x; pages.push(P); head(x, title); y = 310; const lab = `600 20px ${FB()}`; txt(x, T("pMember"), M + 130, y, lab, "#6b8574"); txt(x, T("pPosRole"), 640, y, lab, "#6b8574"); txt(x, T("pContact"), 920, y, lab, "#6b8574"); y += 24; };
+  np();
+  for (const [sec, ms] of seq) {
+    if (y + 190 > PH - 120) np();
+    txt(x, T(sec), M, y + 40, `800 30px ${FH()}`, "#0b7a3e"); y += 60;
+    for (const mb of ms) {
+      if (y + 132 > PH - 120) np();
+      cover(x, await photoBM(mb), M, y, 96, 120);
+      txt(x, mb.name || "", M + 130, y + 70, `600 30px ${FB()}`);
+      txt(x, subOf(mb), 640, y + 70, `500 26px ${FB()}`);
+      txt(x, mb.phone || "—", 920, y + 70, `500 26px ${FB()}`, null, 1);
+      y += 132; x.fillStyle = "#dce7df"; x.fillRect(M, y - 6, PW - 2 * M, 2);
+    }
+  }
+  pages.forEach((Q, i) => foot(Q.x, i + 1, pages.length));
+  toPdf(pages, `Ahli-Al-Sifah-team-roster${AR() ? "-AR" : ""}.pdf`, m);
+}
+
+/* ---------- data ---------- */
+async function loadPublic() {
+  const [sq, ct] = await Promise.all([
+    sb.from("public_squad").select("*"),
+    sb.from("contracts").select("*").order("version")
+  ]);
+  if (sq.error) { status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
+  S.contracts = ct.data || [];
+}
+async function init() {
+  applyLang();
+  if (!ok) { status("noCfg"); render(); return; }
+  try { const r = localStorage.getItem("aas-ref"); if (r) $("chkCode").value = r; } catch (e) {}
+  await loadPublic(); render();
+  const { data } = await sb.auth.getSession();
+  await onAuth(data.session);
+  sb.auth.onAuthStateChange((_e, session) => { if ((session && session.access_token) !== (S.session && S.session.access_token)) onAuth(session); });
+  if (location.hash === "#check" && $("chkCode").value) lookup($("chkCode").value);
+}
+init();
+})();

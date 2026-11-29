@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahli Al-Sifah Team</title>
+<meta name="description" content="Ahli Al-Sifah Team — squad and membership registration. فريق أهلي السيفة — التسجيل في الفريق.">
+<meta property="og:title" content="Ahli Al-Sifah Team · فريق أهلي السيفة">
+<meta property="og:description" content="Join the team: choose Player or Management, add your details and sign the membership form.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#04301a">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: a professional club's official portal — confident, clean, alive.
+   IDEA: the club's matchday programme + registration office: a stadium-lit hero, then team sheets and signing desk.
+   PICTURE: floodlit pitch hero with the real crest and live squad counters; player cards styled like matchday programme portraits.
+   COLOUR and TYPE: pitch green dominant, near-black green support, gold accent, silver from the crest; Barlow Condensed / Tajawal headings, Barlow / Tajawal body.
+   LAYOUT: hero band → sticky tab bar → working view (squad grid with filters / step-by-step signing / admin desk); mirrors for Arabic. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f5f1,#06110b);--card:light-dark(#ffffff,#0e1f15);--card2:light-dark(#f7faf6,#11271a);--ink:light-dark(#0a1c11,#e9f3ec);--mute:light-dark(#53695a,#93b09c);
+--line:light-dark(#dce7df,#1d3a28);--g:#0b7a3e;--g2:#0f9a4f;--gd:#04301a;--night:#03170c;--gold:#ffcf3a;--red:light-dark(#b3261e,#ff8a80);--sh:0 1px 2px rgba(4,48,26,.06),0 8px 24px rgba(4,48,26,.08);
+--fb:Barlow,Tajawal,system-ui,sans-serif;--fh:"Barlow Condensed",Tajawal,Barlow,sans-serif}
+:root[lang=ar]{--fb:Tajawal,Barlow,system-ui,sans-serif;--fh:Tajawal,"Barlow Condensed",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.08;margin:0;text-wrap:balance}
+:root[lang=ar] :is(h1,h2,h3){font-weight:800;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 80% -10%,#1cbf66 0%,transparent 45%),linear-gradient(165deg,var(--g) 0%,var(--gd) 60%,var(--night) 100%)}
+.hero .pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.hero .glow{position:absolute;inset-inline-end:-10%;top:-30%;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 60%);animation:sweep 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+.hin{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,44px)}
+.crest{width:clamp(96px,15vw,168px);height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(255,207,58,.25)}
+.hero h1{font-size:clamp(36px,6.4vw,64px);font-weight:800;margin-top:12px}
+.hero .alt{opacity:.85;font-size:clamp(16px,2vw,20px)}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.kpi{min-width:120px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.kpi b{display:block;font:800 clamp(28px,4vw,38px)/1 var(--fh);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;opacity:.85}
+.kpi.warn b{color:var(--gold)}
+/* tab bar */
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;flex-wrap:wrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{position:relative;color:var(--mute);text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:var(--card2)}
+nav a.on{color:var(--g)}
+:root[data-theme=dark] nav a.on{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a.on{color:var(--gold)}}
+nav a.on::after{content:"";position:absolute;inset-inline:14px;bottom:2px;height:3px;border-radius:3px;background:currentColor}
+nav .dot{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;display:inline-grid;place-items:center}
+#lang{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.choice:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-block:clamp(24px,4vw,44px)}
+.view{display:none}.view.on{display:block;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.bar h2{font-size:clamp(28px,3.6vw,38px)}
+.bar p{margin:4px 0 0;color:var(--mute)}
+/* toolbar */
+.tool{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.search{flex:1 1 220px;max-width:340px;position:relative}
+.search input{padding-inline-start:40px}
+.search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--fb);cursor:pointer;transition:all .2s}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip small{opacity:.7;margin-inline-start:4px}
+/* sections + cards */
+.sec{margin-top:30px}.sec:first-child{margin-top:0}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sech h3{font-size:22px}
+.sech .n{font:700 13px var(--fb);color:var(--mute);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.sech::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.pc{position:relative;border-radius:18px;overflow:hidden;background:var(--gd);box-shadow:var(--sh);aspect-ratio:3/4;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:up .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*45ms)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(4,48,26,.25)}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.pc:hover img{transform:scale(1.04)}
+.pc .ini{position:absolute;inset:0;display:grid;place-items:center;font:800 64px var(--fh);color:rgba(255,255,255,.9);z-index:-2;background:radial-gradient(circle at 30% 20%,var(--g2),var(--gd))}
+.pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(3,23,12,.92) 100%)}
+.pc .cap{position:absolute;inset-inline:0;bottom:0;padding:14px 16px;color:#fff}
+.pc .cap b{display:block;font:700 21px/1.15 var(--fh)}
+.pc .cap span{font-size:14px;opacity:.85}
+.pc .badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--gold);color:var(--gd);font:800 13px var(--fh);padding:4px 10px;border-radius:8px;letter-spacing:.3px}
+.pc .pend{position:absolute;top:12px;inset-inline-end:12px;background:#fff;color:#b3261e;font:700 12px var(--fb);padding:4px 9px;border-radius:8px}
+.pc.staff{outline:2px solid var(--gold);outline-offset:-2px}
+.pc.staff .badge{background:#fff;color:var(--gd)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;color:var(--mute);text-align:center}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--mute)}
+.note.warn{border-color:var(--gold);color:var(--ink)}
+/* wizard */
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--sh)}
+.steps{display:flex;gap:8px;margin-bottom:24px}
+.st{flex:1;display:grid;gap:8px;font:600 13px var(--fb);color:var(--mute)}
+.st i{display:block;height:5px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}
+.st i::after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+:root[dir=rtl] .st i::after{transform-origin:right}
+.st.done i::after,.st.on i::after{transform:scaleX(1)}
+.st.on{color:var(--ink)}
+.step{display:none}.step.on{display:grid;gap:18px;animation:fade .35s ease both}
+.step h3{font-size:26px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.choice{position:relative;display:grid;gap:6px;padding:20px;border:2px solid var(--line);border-radius:16px;cursor:pointer;background:var(--card2);transition:border-color .2s,transform .2s}
+.choice:hover{transform:translateY(-2px)}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--card))}
+.choice svg{width:40px;height:40px;color:var(--g)}
+.choice b{font:700 22px var(--fh)}
+.choice span{color:var(--mute);font-size:14px;font-weight:400}
+label{font-weight:600;display:grid;gap:6px}
+.hint{font-weight:400;color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+input,select{font:16px var(--fb);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent);outline:none}
+input[type=tel],#fId{direction:ltr;text-align:start}
+:root[lang=ar] :is(input[type=tel],#fId){text-align:end}
+.photo{display:flex;gap:18px;align-items:center}
+.pv{width:120px;aspect-ratio:3/4;border-radius:14px;background:var(--card2);border:2px dashed var(--line);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:6px}
+.pv:has(img){padding:0;border-style:solid}
+.pv img{width:100%;height:100%;object-fit:cover}
+.terms{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;max-height:380px;overflow:auto}
+.terms h4{font:800 22px var(--fh);margin:0}
+.terms .ver{display:inline-block;font-size:12px;font-weight:700;background:var(--gold);color:var(--gd);border-radius:6px;padding:1px 8px;margin-top:6px}
+.pledge{background:color-mix(in srgb,var(--g) 10%,var(--card));border-inline-start:4px solid var(--g);border-radius:10px;padding:12px 14px;margin:12px 0}
+.terms ol{padding-inline-start:22px;margin:8px 0}.terms li{margin:8px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--g)}
+.nav2{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+button{font:700 16px var(--fb);min-height:46px;padding:10px 20px;border-radius:12px;border:0;cursor:pointer;background:var(--g);color:#fff;transition:transform .15s,background .2s,box-shadow .2s}
+button:hover{background:var(--g2)}button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{background:var(--card2)}
+button.dan{background:transparent;color:var(--red);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+.msg{min-height:1.4em;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--g)}
+.side{display:grid;gap:14px;position:sticky;top:84px}
+.mine{text-align:center}
+.mine .pc{max-width:220px;margin:0 auto 12px;animation:none}
+.state{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.state.ok{color:var(--g);border-color:var(--g)}.state.wait{color:#9a6b00;border-color:var(--gold)}
+/* admin */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
+.tile b{display:block;font:800 34px/1 var(--fh);font-variant-numeric:tabular-nums}
+.tile span{color:var(--mute);font-size:14px}
+.tile.hl{background:linear-gradient(150deg,var(--g),var(--gd));color:#fff;border:0}.tile.hl span{color:#d6efdd}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:up .35s ease both;animation-delay:calc(var(--d,0)*30ms)}
+.row.pendrow{border-inline-start:4px solid var(--gold)}
+.av{width:56px;height:70px;border-radius:10px;overflow:hidden;background:var(--g);color:#fff;display:grid;place-items:center;font:800 22px var(--fh)}
+.av img{width:100%;height:100%;object-fit:cover}
+.meta{font-size:14px;color:var(--mute)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{min-height:40px;padding:8px 12px;font-size:14px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--gold);color:var(--gd);margin-inline-start:6px;white-space:nowrap}
+.tag.p{background:transparent;border:1px solid var(--red);color:var(--red)}
+.tag.s{background:var(--gd);color:#fff}
+footer{color:var(--mute);font-size:14px;padding-block:28px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);flex-wrap:wrap;margin-bottom:18px}
+.seg button{background:transparent;color:var(--mute);min-height:40px;padding:8px 16px;font-size:15px}
+.seg button:hover{background:var(--card);color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.apane{display:none}.apane.on{display:block;animation:fade .3s ease both}
+textarea{font:15px/1.6 var(--fb);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;resize:vertical}
+textarea:focus{border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent);outline:none}
+.pane{display:grid;gap:16px}
+.linkbox{display:flex;gap:8px}.linkbox input{direction:ltr;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;gap:8px;font:700 16px var(--fb);min-height:46px;padding:10px 20px;border-radius:12px;background:#1f9d55;color:#fff;text-decoration:none}
+a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.edgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edgrid h4{font:800 20px var(--fh);margin:0 0 8px}
+.edcur{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.by{color:var(--g);font-weight:600}
+:root[data-theme=dark] .by{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .by{color:var(--gold)}}
+.lg{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.lg .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--g)}
+.lg .ic.x{background:#b3261e}.lg .ic.a{background:#9a6b00}.lg .ic.t{background:#04301a}
+.lg time{color:var(--mute);font-size:13px;white-space:nowrap}
+@media(max-width:700px){.edgrid{grid-template-columns:minmax(0,1fr)}.lg{grid-template-columns:40px minmax(0,1fr)}.lg time{grid-column:2}}
+@media(max-width:900px){.wiz{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.mine .pc{max-width:160px}}
+@media(max-width:600px){.hin{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.kpis{justify-content:center}.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:56px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}.steps .st span{display:none}.photo{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.choices.sm{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.choices.sm .choice{padding:14px 16px}.choices.sm .choice b{font-size:18px}
+.sublabel{font:700 18px var(--fh);margin-top:6px}
+.file{display:grid;gap:8px;padding:16px;border:2px dashed var(--line);border-radius:14px;background:var(--card2)}
+.file.has{border-style:solid;border-color:var(--g)}
+.file .fn{font-size:14px;color:var(--g);font-weight:600;overflow-wrap:anywhere}
+.file input{background:var(--card)}
+.req{color:var(--red)}
+.finish{text-align:center;display:grid;gap:14px;justify-items:center}
+.finish .tick{width:72px;height:72px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:38px;animation:rise .5s ease both}
+.code{font:800 clamp(26px,5vw,36px)/1 var(--fh);letter-spacing:2px;direction:ltr;padding:14px 22px;border-radius:14px;background:var(--card2);border:2px dashed var(--gold)}
+.howto{display:grid;gap:12px;counter-reset:h}
+.howto div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.howto div::before{counter-increment:h;content:counter(h);width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.login{max-width:440px;margin:0 auto;display:grid;gap:14px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.chk2{max-width:560px;margin:0 auto}
+.result{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:center;margin-top:18px}
+.result .pc{animation:none}
+@media(max-width:600px){.result{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="pitch" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3">
+    <rect x="40" y="30" width="1120" height="440" rx="4"/><line x1="600" y1="30" x2="600" y2="470"/><circle cx="600" cy="250" r="80"/><circle cx="600" cy="250" r="5" fill="#fff"/>
+    <rect x="40" y="130" width="160" height="240"/><rect x="40" y="195" width="60" height="110"/><path d="M200 200a70 70 0 0 1 0 100"/>
+    <rect x="1000" y="130" width="160" height="240"/><rect x="1100" y="195" width="60" height="110"/><path d="M1000 200a70 70 0 0 0 0 100"/>
+  </svg>
+  <div class="glow"></div>
+  <div class="wrap hin">
+    <img class="crest" src="logo.png" alt="">
+    <div>
+      <span class="eyebrow"><i></i><span data-t="since"></span></span>
+      <h1 data-t="club"></h1>
+      <div class="alt" data-t="clubAlt"></div>
+      <div class="kpis">
+        <div class="kpi"><b id="kP">0</b><span data-t="kPlayers"></span></div>
+        <div class="kpi"><b id="kS">0</b><span data-t="kStaff"></span></div>
+        <div class="kpi"><b id="kG">0</b><span data-t="kGroups"></span></div>
+        <div class="kpi warn" id="kPendBox" hidden><b id="kW">0</b><span data-t="kPending"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="tabs"><div class="wrap">
+  <nav id="nav">
+    <a href="#roster" data-v="roster"><span data-t="navSquad"></span></a>
+    <a href="#join" data-v="join"><span data-t="navJoin"></span></a>
+    <a href="#check" data-v="check"><span data-t="navCheck"></span></a>
+    <a href="#admin" data-v="admin"><span data-t="navAdmin"></span><span class="dot" id="navDot" hidden></span></a>
+  </nav>
+  <button id="lang" type="button"></button>
+</div></div>
+
+<main><div class="wrap">
+  <div id="status" class="note" hidden style="margin-bottom:18px"></div>
+
+  <!-- SQUAD -->
+  <section id="v-roster" class="view">
+    <div class="bar"><div><h2 data-t="squadTitle"></h2><p data-t="squadSub"></p></div></div>
+    <div class="tool">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="roster"></div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="v-join" class="view">
+    <div class="wiz">
+      <div class="panel">
+        <div id="wizard">
+          <div class="steps">
+            <div class="st" data-s="1"><i></i><span data-t="s1"></span></div>
+            <div class="st" data-s="2"><i></i><span data-t="s2"></span></div>
+            <div class="st" data-s="3"><i></i><span data-t="s3"></span></div>
+            <div class="st" data-s="4"><i></i><span data-t="s4"></span></div>
+          </div>
+          <form id="f" novalidate>
+            <div class="step" data-s="1">
+              <h3 data-t="q1"></h3>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="kind" value="player">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M3.5 9.5 8 10M20.5 9.5 16 10M7 19.5l2.5-5M17 19.5l-2.5-5"/></svg>
+                  <b data-t="kPlayer"></b><span data-t="kPlayerD"></span></label>
+                <label class="choice"><input type="radio" name="kind" value="staff">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 11h8M8 15h5"/></svg>
+                  <b data-t="kMgmt"></b><span data-t="kMgmtD"></span></label>
+              </div>
+              <div class="sublabel" data-t="q1b"></div>
+              <div class="choices sm">
+                <label class="choice"><input type="radio" name="mem" value="existing"><b data-t="mExisting"></b><span data-t="mExistingD"></span></label>
+                <label class="choice"><input type="radio" name="mem" value="new"><b data-t="mNew"></b><span data-t="mNewD"></span></label>
+                <label class="choice"><input type="radio" name="mem" value="transfer"><b data-t="mTransfer"></b><span data-t="mTransferD"></span></label>
+              </div>
+              <label id="prevWrap" hidden><span data-t="prevTeam"></span><input id="fPrev" maxlength="80"></label>
+            </div>
+            <div class="step" data-s="2">
+              <h3 data-t="q2"></h3>
+              <div class="photo">
+                <div class="pv" id="pv"></div>
+                <label style="flex:1"><span data-t="photo"></span>
+                  <input type="file" id="fPhoto" accept="image/*">
+                  <span class="hint" data-t="photoHint"></span></label>
+              </div>
+              <label><span data-t="name"></span><input id="fName" autocomplete="name" maxlength="80"></label>
+              <label id="posWrap"><span data-t="position"></span><select id="fPos"></select></label>
+              <label id="roleWrap" hidden><span data-t="role"></span><select id="fRole"></select></label>
+              <div class="two">
+                <label><span data-t="phone"></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+968 9xxx xxxx" maxlength="20"></label>
+                <label><span data-t="idNo"></span><input id="fId" autocomplete="off" maxlength="20"></label>
+              </div>
+              <span class="hint" data-t="privHint"></span>
+            </div>
+            <div class="step" data-s="3">
+              <h3 data-t="q3"></h3>
+              <p class="hint" style="margin:0" data-t="docsHint"></p>
+              <div class="file" id="idBox">
+                <label><span><span data-t="idCopy"></span> <span class="req">*</span></span>
+                  <input type="file" id="fIdDoc" accept="image/*,application/pdf"></label>
+                <span class="hint" data-t="idCopyHint"></span><span class="fn" id="idName"></span>
+              </div>
+              <div class="file" id="resBox" hidden>
+                <label><span><span data-t="resDoc"></span> <span class="req">*</span></span>
+                  <input type="file" id="fRes" accept="image/*,application/pdf"></label>
+                <span class="hint" data-t="resDocHint"></span><span class="fn" id="resName"></span>
+              </div>
+            </div>
+            <div class="step" data-s="4">
+              <h3 data-t="q4"></h3>
+              <div class="terms" id="terms"></div>
+              <label><span data-t="sign"></span><input id="fSign" maxlength="80"></label>
+              <label class="chk"><input type="checkbox" id="fAgree"> <span id="agreeT"></span></label>
+            </div>
+            <div class="msg" id="fMsg" role="status"></div>
+            <div class="nav2">
+              <button type="button" class="ghost" id="bBack"></button>
+              <button type="button" id="bNext"></button>
+            </div>
+          </form>
+        </div>
+        <div class="finish" id="done" hidden>
+          <div class="tick">✓</div>
+          <h3 data-t="doneTitle"></h3>
+          <p class="hint" data-t="doneSub"></p>
+          <div class="code" id="doneCode"></div>
+          <div class="btns" style="justify-content:center">
+            <button type="button" id="doneCopy" data-t="copyCode"></button>
+            <button type="button" class="ghost" id="donePdf" data-t="pdfMine"></button>
+            <button type="button" class="ghost" id="doneNew" data-t="another"></button>
+          </div>
+          <div class="msg" id="doneMsg" role="status"></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3 data-t="howTitle" style="margin-bottom:14px"></h3>
+          <div class="howto"><div data-t="how1"></div><div data-t="how2"></div><div data-t="how3"></div><div data-t="how4"></div></div>
+          <p class="hint" data-t="noLogin" style="margin-bottom:0"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CHECK APPLICATION -->
+  <section id="v-check" class="view">
+    <div class="panel chk2">
+      <h2 data-t="chkTitle" style="font-size:30px"></h2>
+      <p class="hint" data-t="chkSub"></p>
+      <form id="chkForm" class="linkbox" novalidate><input id="chkCode" autocomplete="off" placeholder="AAS-XXXXXXXX" style="direction:ltr;text-transform:uppercase"><button data-t="chkBtn"></button></form>
+      <div class="msg" id="chkMsg" role="status"></div>
+      <div id="chkRes"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" class="view">
+    <div id="aLogin" class="panel login" hidden>
+      <h2 data-t="loginTitle" style="font-size:30px"></h2>
+      <p class="hint" style="margin:0" data-t="loginSub"></p>
+      <label><span data-t="email"></span><input id="lEmail" type="email" autocomplete="email" style="direction:ltr"></label>
+      <label><span data-t="password"></span><input id="lPass" type="password" autocomplete="current-password" style="direction:ltr"></label>
+      <div class="btns"><button type="button" id="lIn" data-t="signInBtn"></button><button type="button" class="ghost" id="lUp" data-t="signUpBtn"></button></div>
+      <div class="msg" id="lMsg" role="status"></div>
+    </div>
+    <div id="aNo" class="panel login" hidden>
+      <h3 data-t="notAdminT"></h3><p class="hint" data-t="notAdminD"></p>
+      <div class="who" id="aNoWho"></div>
+      <button type="button" class="ghost" id="lOut2" data-t="signOut"></button>
+    </div>
+    <div id="aDesk" hidden>
+      <div class="bar"><div><h2 data-t="adminTitle"></h2><p class="who" id="aWho"></p></div>
+        <div class="btns"><button id="aRoster" data-t="rosterPdf"></button><button type="button" class="ghost" id="aRefresh" data-t="refresh"></button><button type="button" class="ghost" id="lOut" data-t="signOut"></button></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="seg" id="aTabs"></div>
+      <div class="msg" id="aMsg" role="status"></div>
+      <div class="apane" id="ap-req">
+        <div class="tool">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="aq" type="search" autocomplete="off"></div>
+          <div class="chips" id="aChips"></div>
+        </div>
+        <div class="rows" id="aRows"></div>
+      </div>
+      <div class="apane" id="ap-inv">
+        <div class="panel pane">
+          <div><h3 data-t="invTitle"></h3><p class="hint" data-t="invSub"></p></div>
+          <label><span data-t="invLinkL"></span><div class="linkbox"><input id="invLink" readonly><button type="button" id="cpLink" data-t="copyLink"></button></div></label>
+          <label><span data-t="invMsgL"></span><textarea id="invMsg" rows="6"></textarea></label>
+          <div class="btns">
+            <a id="waBtn" class="btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="whatsapp"></span></a>
+            <button type="button" class="ghost" id="cpMsg" data-t="copyMsg"></button>
+            <a id="mailBtn" class="btn ghost" data-t="email2"></a>
+          </div>
+        </div>
+      </div>
+      <div class="apane" id="ap-terms">
+        <div class="panel pane">
+          <div class="bar" style="margin:0"><div><h3 data-t="edTitle"></h3><p class="hint" data-t="edSub"></p></div><div class="seg" id="edKind" style="margin:0"></div></div>
+          <div class="edcur" id="edCur"></div>
+          <div class="edgrid">
+            <div lang="en" dir="ltr"><h4>English</h4>
+              <label><span>Pledge (opening paragraph)</span><textarea id="edPEn" rows="4"></textarea></label>
+              <label style="margin-top:12px"><span>Terms — one per line</span><textarea id="edTEn" rows="16"></textarea></label></div>
+            <div lang="ar" dir="rtl"><h4>العربية</h4>
+              <label><span>التعهد (الفقرة الافتتاحية)</span><textarea id="edPAr" rows="4"></textarea></label>
+              <label style="margin-top:12px"><span>البنود — بند في كل سطر</span><textarea id="edTAr" rows="16"></textarea></label></div>
+          </div>
+          <p class="hint" data-t="edHelp"></p>
+          <div class="btns"><button type="button" id="edSave" data-t="edSave"></button><button type="button" class="ghost" id="edReset" data-t="edReset"></button></div>
+          <div class="msg" id="edMsg" role="status"></div>
+        </div>
+      </div>
+      <div class="apane" id="ap-admins">
+        <div class="panel pane">
+          <div><h3 data-t="admTitle"></h3><p class="hint" data-t="admSub"></p></div>
+          <div class="two"><label><span data-t="email"></span><input id="nEmail" type="email" style="direction:ltr"></label><label><span data-t="name"></span><input id="nName" maxlength="80"></label></div>
+          <div class="btns"><button type="button" id="nAdd" data-t="admAdd"></button></div>
+          <div class="msg" id="nMsg" role="status"></div>
+          <div class="rows" id="admRows"></div>
+        </div>
+      </div>
+      <div class="apane" id="ap-log"><div class="rows" id="logRows"></div></div>
+    </div>
+  </section>
+</div></main>
+<footer><div class="wrap" data-t="footer"></div></footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
