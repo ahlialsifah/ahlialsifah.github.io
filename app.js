@@ -111,8 +111,8 @@ eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That p
 chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
 stOk:"Approved",stWait:"Waiting for approval",submittedOn:"Submitted",
 approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
-loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
-lNeed:"Enter your email and a password of at least 8 characters.",lBad:"Wrong email or password.",lCreated:"Account created. If asked, confirm your email, then ask the owner to add you as an admin.",lErr:"Couldn't sign in. Try again.",
+loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",username:"Username",userHint:"Letters, numbers, dot, dash or underscore (3–30).",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
+lNeed:"Enter a username (3–30 letters or numbers) and a password of at least 8 characters.",lBad:"Wrong username or password.",lCreated:"Account created. Ask the team owner to add your username as an admin, then sign in.",lTaken:"That username is already taken.",lErr:"Couldn't sign in. Try again.",
 notAdminT:"You're signed in, but not an admin yet",notAdminD:"Ask the team owner to add your email in Admin → Admins.",
 adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",refresh:"Refresh",
 tTotal:"Applications",tPending:"Pending",tPlayers:"Approved players",tStaff:"Approved management",
@@ -120,15 +120,19 @@ fPending:"Pending",fAll:"Everyone",fPlayers:"Players",fStaff:"Management",fTrans
 tabReq:"Requests",tabInv:"Invite members",tabTerms:"Contracts",tabAdmins:"Admins",tabLog:"Activity",
 emptyAdmin:"Nobody here yet.",approve:"Approve",unapprove:"Unapprove",contractPdf:"Contract PDF",idDocBtn:"ID copy",resDocBtn:"Resignation doc",remove:"Remove",sure:"Tap again to remove",noNumber:"no number",prevFrom:"from",
 notAllowed:"That change wasn't allowed.",
-invTitle:"Invite members",invSub:"Send this link to your members. They open it on any phone — no account needed — choose Player or Management, upload their documents and sign.",
+invTitle:"Create an invite link",invSub:"Only people with a valid invite link can register. Choose how long the link works, then send it on WhatsApp.",
+invExp:"Link expires after",invDate:"Expiry date and time",invMax:"Maximum sign-ups (optional)",invNote:"Note (optional, e.g. Players 2026)",invCreate:"Create invite link",invCreated:"Invite link created.",invList:"Invite links",invNone:"No invite links yet.",
+invDays:{1:"1 day",3:"3 days",7:"7 days",14:"14 days",30:"30 days",c:"Choose a date…"},invBadDate:"Choose an expiry date in the future.",
+invActive:"Active",invExpired:"Expired",invRevoked:"Revoked",invFull:"Full",invExpires:d=>`Expires ${d}`,invExpiredOn:d=>`Expired ${d}`,invUses:(u,m)=>m?`${u} of ${m} sign-ups`:`${u} sign-ups`,invRevoke:"Revoke",invShareBtn:"Share",
+lockNoT:"Registration is by invitation",lockNoD:"Open the invite link the team management sent you. If you don't have one, ask the management for a link.",lockExpT:"This invite link has expired",lockExpD:"Ask the team management to send you a new invite link.",inviteOk:d=>`Your invite link is valid until ${d}.`,
 invLinkL:"Team link",copyLink:"Copy link",copied:"Copied!",copyFail:"Couldn't copy. Select the text and copy it manually.",invMsgL:"Message (you can edit it)",copyMsg:"Copy message",whatsapp:"Send on WhatsApp",email2:"Send by email",
-invMsg:l=>`Ahli Al-Sifah Team — membership registration\n\nOpen the link, choose Player or Management, fill in your details, upload a copy of your ID (and your resignation document if you come from another team) and sign the membership form:\n${l}\n\nفريق أهلي السيفة — التسجيل في الفريق\nافتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب.`,
+invMsg:(l,d)=>`Ahli Al-Sifah Team — membership registration\n\nThis link works until ${d}. Open the link, choose Player or Management, fill in your details, upload a copy of your ID (and your resignation document if you come from another team) and sign the membership form:\n${l}\n\nفريق أهلي السيفة — التسجيل في الفريق\nافتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب.`,
 edTitle:"Contract terms",edSub:"Edit the wording members sign. Publishing creates a new version; people who already signed keep the version they agreed to.",
 edHelp:"Write one term per line. Start a line with a short heading and a colon to make it bold, e.g. \"Rough play: Deliberate rough play…\". If one language is left empty, the other is shown instead.",
 edSave:"Publish new version",edReset:"Discard changes",edNeed:"Add at least one term.",edSaved:v=>`Published as version ${v}.`,edOwner:"Only the owner can change the contracts.",
 edCurrent:(v,d)=>`Current version ${v}${d?" · published "+d:" · built-in"}`,
-admTitle:"Admins",admSub:"The person first creates an admin account on this page (Admin → Create admin account). Then add their email here.",admAdd:"Add admin",admNoUser:"No account with that email yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
-log:{approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
+admTitle:"Admins",admSub:"The person first creates an account on this page (Admin → Create admin account) with a username and password. Then add their username here.",admAdd:"Add admin",admNoUser:"No account with that username yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
+log:{invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
 logEmpty:"No activity yet.",cVer:(k,v)=>`${k} contract v${v}`,someone:"An admin",
 footer:"Ahli Al-Sifah Team · since 2010",
 noCfg:"Setup needed: add your Supabase URL and key in config.js (see README).",loadErr:"Couldn't load the team data. Check your connection.",
@@ -165,8 +169,8 @@ eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مج
 chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
 stOk:"معتمد",stWait:"بانتظار الاعتماد",submittedOn:"أُرسل في",
 approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
-loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
-lNeed:"أدخل بريدك الإلكتروني وكلمة مرور من 8 أحرف على الأقل.",lBad:"البريد أو كلمة المرور غير صحيحة.",lCreated:"تم إنشاء الحساب. أكّد بريدك إذا طُلب منك، ثم اطلب من المالك إضافتك كمشرف.",lErr:"تعذّر تسجيل الدخول. حاول مجددًا.",
+loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",username:"اسم المستخدم",userHint:"أحرف إنجليزية أو أرقام أو نقطة أو شرطة (3–30).",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
+lNeed:"أدخل اسم مستخدم (3–30 حرفًا إنجليزيًا أو رقمًا) وكلمة مرور من 8 أحرف على الأقل.",lBad:"اسم المستخدم أو كلمة المرور غير صحيحة.",lTaken:"اسم المستخدم مستخدم مسبقًا.",lCreated:"تم إنشاء الحساب. اطلب من مالك الفريق إضافة اسم المستخدم كمشرف، ثم سجّل الدخول.",lErr:"تعذّر تسجيل الدخول. حاول مجددًا.",
 notAdminT:"سجّلت الدخول، لكنك لست مشرفًا بعد",notAdminD:"اطلب من مالك الفريق إضافة بريدك من الإدارة ← المشرفون.",
 adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",refresh:"تحديث",
 tTotal:"الطلبات",tPending:"قيد المراجعة",tPlayers:"لاعبون معتمدون",tStaff:"إداريون معتمدون",
@@ -174,15 +178,19 @@ fPending:"قيد المراجعة",fAll:"الجميع",fPlayers:"اللاعبو�
 tabReq:"الطلبات",tabInv:"دعوة الأعضاء",tabTerms:"العقود",tabAdmins:"المشرفون",tabLog:"سجل النشاط",
 emptyAdmin:"لا يوجد أحد هنا بعد.",approve:"اعتماد",unapprove:"إلغاء الاعتماد",contractPdf:"العقد PDF",idDocBtn:"نسخة البطاقة",resDocBtn:"مستند الاستقالة",remove:"حذف",sure:"اضغط مجددًا للحذف",noNumber:"لا يوجد رقم",prevFrom:"من",
 notAllowed:"هذا التغيير غير مسموح.",
-invTitle:"دعوة الأعضاء",invSub:"أرسل هذا الرابط إلى الأعضاء. يفتحونه من أي هاتف دون حساب، ويختارون لاعب أو عضو إدارة، ويرفعون مستنداتهم ويوقّعون.",
+invTitle:"إنشاء رابط دعوة",invSub:"لا يمكن التسجيل إلا عبر رابط دعوة صالح. اختر مدة صلاحية الرابط ثم أرسله عبر واتساب.",
+invExp:"تنتهي صلاحية الرابط بعد",invDate:"تاريخ ووقت الانتهاء",invMax:"الحد الأقصى للتسجيلات (اختياري)",invNote:"ملاحظة (اختياري، مثل لاعبو 2026)",invCreate:"إنشاء رابط دعوة",invCreated:"تم إنشاء رابط الدعوة.",invList:"روابط الدعوة",invNone:"لا توجد روابط دعوة بعد.",
+invDays:{1:"يوم واحد",3:"3 أيام",7:"7 أيام",14:"14 يومًا",30:"30 يومًا",c:"اختر تاريخًا…"},invBadDate:"اختر تاريخ انتهاء في المستقبل.",
+invActive:"فعّال",invExpired:"منتهي",invRevoked:"ملغى",invFull:"مكتمل",invExpires:d=>`ينتهي ${d}`,invExpiredOn:d=>`انتهى ${d}`,invUses:(u,m)=>m?`${u} من ${m} تسجيل`:`${u} تسجيل`,invRevoke:"إلغاء الرابط",invShareBtn:"مشاركة",
+lockNoT:"التسجيل بالدعوة فقط",lockNoD:"افتح رابط الدعوة الذي أرسلته لك إدارة الفريق. إذا لم يكن لديك رابط، اطلبه من الإدارة.",lockExpT:"انتهت صلاحية رابط الدعوة",lockExpD:"اطلب من إدارة الفريق إرسال رابط دعوة جديد.",inviteOk:d=>`رابط الدعوة صالح حتى ${d}.`,
 invLinkL:"رابط الفريق",copyLink:"نسخ الرابط",copied:"تم النسخ!",copyFail:"تعذّر النسخ. حدّد النص وانسخه يدويًا.",invMsgL:"الرسالة (يمكنك تعديلها)",copyMsg:"نسخ الرسالة",whatsapp:"إرسال عبر واتساب",email2:"إرسال بالبريد",
-invMsg:l=>`فريق أهلي السيفة — التسجيل في الفريق\n\nافتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب:\n${l}\n\nAhli Al-Sifah Team — open the link, choose Player or Management, upload your ID copy and sign the membership form.`,
+invMsg:(l,d)=>`فريق أهلي السيفة — التسجيل في الفريق\n\nهذا الرابط صالح حتى ${d}. افتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب:\n${l}\n\nAhli Al-Sifah Team — open the link, choose Player or Management, upload your ID copy and sign the membership form.`,
 edTitle:"بنود العقود",edSub:"عدّل نص العقد الذي يوقّعه الأعضاء. النشر ينشئ إصدارًا جديدًا، ومن وقّع سابقًا يبقى على الإصدار الذي وافق عليه.",
 edHelp:"اكتب كل بند في سطر مستقل. لجعل عنوان البند بخط عريض ابدأ السطر بعنوان قصير ثم نقطتين، مثل: «اللعب الخشن: تعمد اللعب الخشن…». إذا تُركت إحدى اللغتين فارغة تُعرض اللغة الأخرى.",
 edSave:"نشر إصدار جديد",edReset:"تجاهل التعديلات",edNeed:"أضف بندًا واحدًا على الأقل.",edSaved:v=>`تم النشر كإصدار ${v}.`,edOwner:"فقط المالك يمكنه تعديل العقود.",
 edCurrent:(v,d)=>`الإصدار الحالي ${v}${d?" · نُشر "+d:" · الإصدار الأساسي"}`,
-admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حساب مشرف من هذه الصفحة (الإدارة ← إنشاء حساب مشرف)، ثم أضف بريده هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا البريد بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
-log:{approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
+admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حسابًا من هذه الصفحة (الإدارة ← إنشاء حساب مشرف) باسم مستخدم وكلمة مرور، ثم أضف اسم المستخدم هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا الاسم بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
+log:{invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
 logEmpty:"لا يوجد نشاط بعد.",cVer:(k,v)=>`عقد ${k} الإصدار ${v}`,someone:"أحد المشرفين",
 footer:"فريق أهلي السيفة · منذ 2010",
 noCfg:"يلزم الإعداد: أضف رابط Supabase والمفتاح في ملف config.js (راجع README).",loadErr:"تعذّر تحميل بيانات الفريق. تحقق من الاتصال.",
@@ -210,6 +218,11 @@ const isStaff = m => !!m && m.kind === "staff";
 const subOf = m => isStaff(m) ? roleName(m.role) : posName(m.position);
 const memName = m => T({existing:"mExisting",new:"mNew",transfer:"mTransfer"}[m] || "mNew");
 const SITE = () => CFG.SITE_URL || (location.origin + location.pathname);
+const USER_DOMAIN = "users.ahli-alsifah.app";   /* admins log in with a username; Supabase stores it as username@USER_DOMAIN */
+const userOk = u => /^[a-z0-9._-]{3,30}$/.test(u);
+const toLogin = u => { u = String(u || "").trim().toLowerCase(); return u.includes("@") ? u : `${u}@${USER_DOMAIN}`; };
+const shortUser = e => String(e || "").replace("@" + USER_DOMAIN, "");
+const inviteLink = code => `${SITE().replace(/[?#].*$/, "")}?i=${encodeURIComponent(code)}#join`;
 
 const ok = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
 const sb = ok ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
@@ -218,7 +231,7 @@ const imgTag = m => m && m.photo_path ? `<img alt="" loading="lazy" src="${esc(p
 
 const S = { squad: [], contracts: [], members: [], admins: [], logs: [], session: null, me: {admin:false, owner:false, name:""},
   f: "all", q: "", af: "pending", aq: "", at: "req", edKind: "player", edKey: "", step: 1,
-  photoBlob: null, idFile: null, resFile: null, done: null, chk: null };
+  photoBlob: null, idFile: null, resFile: null, done: null, chk: null, invites: [], invSel: null, invite: null, inviteInfo: null };
 
 /* ---------- contracts ---------- */
 const latest = k => S.contracts.filter(c => c.kind === k).sort((a, b) => b.version - a.version)[0];
@@ -302,6 +315,14 @@ function termsHTML(kind) {
   return `<h4>${esc(T(st ? "cTitleS" : "cTitleP"))}</h4><div style="color:var(--mute)">${esc(T(st ? "cSubS" : "cSubP"))}</div><span class="ver">${esc(T("ver"))} ${v}${st && v === 1 ? " · " + esc(T("draft")) : ""}</span>${pl ? `<p class="pledge">${esc(pl)}</p>` : ""}<b>${esc(T(st ? "termsAddS" : "termsAddP"))}</b><ol>${termsL(c).map(t => `<li>${t[0] ? `<b>${esc(t[0])}:</b> ` : ""}${esc(t[1])}</li>`).join("")}</ol>`;
 }
 function renderJoin() {
+  const inv = S.inviteInfo, allowed = !!(inv && inv.valid) || !!S.done;
+  $("locked").hidden = allowed; $("wizWrap").hidden = !allowed;
+  if (!allowed) {
+    const expired = !!(S.invite && inv && !inv.valid);
+    $("lockT").textContent = T(expired ? "lockExpT" : "lockNoT"); $("lockD").textContent = T(expired ? "lockExpD" : "lockNoD");
+    return;
+  }
+  if (inv && inv.valid && !S.done) $("noLoginInv").textContent = T("inviteOk")(fmtDT(inv.expires_at));
   $("wizard").hidden = !!S.done; $("done").hidden = !S.done;
   if (S.done) { $("doneCode").textContent = S.done.ref; return; }
   const k = val("kind") || "player", mem = val("mem");
@@ -380,7 +401,7 @@ async function submit() {
       name: $("fName").value.trim(), position: st ? null : $("fPos").value, role: st ? $("fRole").value : null,
       phone: toLatin($("fPhone").value.trim()), id_number: toLatin($("fId").value.trim()),
       photo_path, id_doc_path, resignation_doc_path, signed_name: $("fSign").value.trim(), signed_at: new Date().toISOString(),
-      terms_version: curV(k), lang: LANG };
+      terms_version: curV(k), lang: LANG, invite_code: S.invite };
     const { error } = await sb.from("members").insert(row);
     if (error) throw error;
     S.done = { ...row, status: "pending", created_at: row.signed_at };
@@ -426,33 +447,35 @@ $("chkRes").addEventListener("click", e => { if (e.target.id === "chkPdf") contr
 async function refreshMe() {
   if (!S.session) { S.me = { admin: false, owner: false, name: "" }; return; }
   const { data } = await sb.rpc("whoami");
-  S.me = { admin: !!(data && data.admin), owner: !!(data && data.owner), name: (data && data.name) || S.session.user.email };
+  S.me = { admin: !!(data && data.admin), owner: !!(data && data.owner), name: (data && data.name) || shortUser(S.session.user.email) };
 }
 async function loadAdmin() {
-  if (!S.me.admin) { S.members = []; S.logs = []; S.admins = []; return; }
-  const [m, l, a] = await Promise.all([
+  if (!S.me.admin) { S.members = []; S.logs = []; S.admins = []; S.invites = []; return; }
+  const [m, l, a, inv] = await Promise.all([
     sb.from("members").select("*").order("created_at", { ascending: false }),
     sb.from("activity").select("*").order("at", { ascending: false }).limit(100),
-    sb.from("admins").select("*").order("created_at")
+    sb.from("admins").select("*").order("created_at"),
+    sb.from("invites").select("*").order("created_at", { ascending: false })
   ]);
-  S.members = m.data || []; S.logs = l.data || []; S.admins = a.data || [];
+  S.members = m.data || []; S.logs = l.data || []; S.admins = a.data || []; S.invites = inv.data || [];
 }
 async function onAuth(session) {
   S.session = session; await refreshMe(); await loadAdmin(); render();
 }
 function loginMsg(k, err) { const m = $("lMsg"); m.textContent = T(k); m.className = "msg" + (err ? " err" : " ok"); }
 $("lIn").addEventListener("click", async () => {
-  const email = $("lEmail").value.trim(), password = $("lPass").value;
-  if (!email || password.length < 8) return loginMsg("lNeed", 1);
-  const { error } = await sb.auth.signInWithPassword({ email, password });
+  const u = $("lEmail").value.trim().toLowerCase(), password = $("lPass").value;
+  if (!(userOk(u) || u.includes("@")) || password.length < 8) return loginMsg("lNeed", 1);
+  const { error } = await sb.auth.signInWithPassword({ email: toLogin(u), password });
   if (error) return loginMsg(/invalid/i.test(error.message) ? "lBad" : "lErr", 1);
   $("lMsg").textContent = "";
 });
 $("lUp").addEventListener("click", async () => {
-  const email = $("lEmail").value.trim(), password = $("lPass").value;
-  if (!email || password.length < 8) return loginMsg("lNeed", 1);
-  const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: SITE() + "#admin" } });
-  if (error) return loginMsg("lErr", 1);
+  const u = $("lEmail").value.trim().toLowerCase(), password = $("lPass").value;
+  if (!userOk(u) || password.length < 8) return loginMsg("lNeed", 1);
+  const { data, error } = await sb.auth.signUp({ email: toLogin(u), password, options: { data: { username: u } } });
+  if (error) return loginMsg(/registered|exists/i.test(error.message) ? "lTaken" : "lErr", 1);
+  if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return loginMsg("lTaken", 1);
   loginMsg("lCreated");
 });
 const signOut = async () => { await sb.auth.signOut(); };
@@ -465,7 +488,7 @@ async function addLog(type, target, target_name) {
 }
 function renderAdmin() {
   $("aLogin").hidden = !ok || !!S.session; $("aNo").hidden = !S.session || S.me.admin; $("aDesk").hidden = !S.session || !S.me.admin;
-  if (S.session && !S.me.admin) $("aNoWho").textContent = S.session.user.email;
+  if (S.session && !S.me.admin) $("aNoWho").textContent = shortUser(S.session.user.email);
   if (!S.me.admin) return;
   $("aWho").textContent = T("signedInAs")(S.me.name, S.me.owner);
   const all = S.members, ap = all.filter(m => m.status === "approved"), pend = all.length - ap.length;
@@ -536,20 +559,69 @@ $("aRows").addEventListener("click", async e => {
 });
 $("aRoster").addEventListener("click", () => rosterPdf($("aMsg")));
 
-/* invite */
+/* invite links (admin) */
+const invStatus = v => v.revoked ? "invRevoked" : new Date(v.expires_at) <= new Date() ? "invExpired" : (v.max_uses && v.uses >= v.max_uses) ? "invFull" : "invActive";
 function renderInvite() {
-  $("invLink").value = SITE();
-  if (!$("invMsg").dataset.edited) $("invMsg").value = T("invMsg")(SITE());
-  setShare();
+  const sel = $("invDays"), cur = sel.value || "7";
+  sel.innerHTML = ["1","3","7","14","30","c"].map(k => `<option value="${k}">${esc(T("invDays")[k])}</option>`).join("");
+  sel.value = cur; $("invDateWrap").hidden = sel.value !== "c";
+  const v = S.invites.find(x => x.code === S.invSel);
+  $("invShare").hidden = !v;
+  if (v) {
+    const link = inviteLink(v.code), d = fmtDT(v.expires_at);
+    $("invLink").value = link; $("invExpTxt").textContent = T("invExpires")(d);
+    if (!$("invMsg").dataset.edited || $("invMsg").dataset.code !== v.code + LANG) { $("invMsg").value = T("invMsg")(link, d); $("invMsg").dataset.code = v.code + LANG; $("invMsg").dataset.edited = ""; }
+    setShare();
+  }
+  if (!S.invites.length) { $("invRows").innerHTML = `<div class="empty">${esc(T("invNone"))}</div>`; return; }
+  $("invRows").innerHTML = S.invites.map(v => {
+    const st = invStatus(v), act = st === "invActive";
+    return `<div class="row${act ? "" : " pendrow"}"><div class="av" style="font-size:14px">${act ? "✓" : "✕"}</div>
+      <div><b class="ltr">${esc(v.code)}</b><span class="tag${act ? "" : " p"}">${esc(T(st))}</span>${v.note ? ` <span class="tag s">${esc(v.note)}</span>` : ""}
+      <div class="meta">${esc((st === "invExpired" ? T("invExpiredOn") : T("invExpires"))(fmtDT(v.expires_at)))} · ${esc(T("invUses")(v.uses || 0, v.max_uses))}${v.created_by_name ? " · " + esc(v.created_by_name) : ""}</div></div>
+      <div class="acts">${act ? `<button data-inv="share" data-c="${esc(v.code)}">${esc(T("invShareBtn"))}</button><button class="dan" data-inv="revoke" data-c="${esc(v.code)}">${esc(T("invRevoke"))}</button>` : ""}</div></div>`;
+  }).join("");
 }
 function setShare() {
   const m = $("invMsg").value;
   $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(m);
   $("mailBtn").href = "mailto:?subject=" + encodeURIComponent(T("club")) + "&body=" + encodeURIComponent(m);
 }
+$("invDays").addEventListener("change", () => { $("invDateWrap").hidden = $("invDays").value !== "c"; });
 $("invMsg").addEventListener("input", () => { $("invMsg").dataset.edited = "1"; setShare(); });
-$("cpLink").addEventListener("click", e => { $("invLink").select(); copy(SITE(), e.currentTarget, $("aMsg")); });
+$("cpLink").addEventListener("click", e => { $("invLink").select(); copy($("invLink").value, e.currentTarget, $("aMsg")); });
 $("cpMsg").addEventListener("click", e => copy($("invMsg").value, e.currentTarget, $("aMsg")));
+function newCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(10)); return [...b].map(v => A[v % A.length]).join(""); }
+$("invCreate").addEventListener("click", async () => {
+  const m = $("invMsgOk"); m.className = "msg"; m.textContent = "";
+  let exp;
+  if ($("invDays").value === "c") { exp = new Date($("invDate").value); if (!$("invDate").value || isNaN(exp) || exp <= new Date()) { m.textContent = T("invBadDate"); m.classList.add("err"); return; } }
+  else exp = new Date(Date.now() + (+$("invDays").value) * 86400000);
+  const max = parseInt($("invMax").value, 10), note = $("invNote").value.trim(), code = newCode(), b = $("invCreate");
+  b.disabled = true;
+  try {
+    const { error } = await sb.from("invites").insert({ code, expires_at: exp.toISOString(), max_uses: max > 0 ? max : null, note: note || null, created_by_name: S.me.name });
+    if (error) throw error;
+    await addLog("invite", null, code);
+    S.invSel = code; $("invMax").value = ""; $("invNote").value = "";
+    m.textContent = T("invCreated"); m.classList.add("ok");
+    await loadAdmin(); render();
+    $("invShare").scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (e) { console.error(e); m.textContent = T("notAllowed"); m.classList.add("err"); }
+  b.disabled = false;
+});
+$("invRows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-inv]"); if (!b) return;
+  const code = b.dataset.c;
+  if (b.dataset.inv === "share") { S.invSel = code; $("invMsg").dataset.edited = ""; renderInvite(); $("invShare").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure").replace(/remove|للحذف/i, m => m); return; }
+  b.disabled = true;
+  const { error } = await sb.from("invites").update({ revoked: true }).eq("code", code);
+  if (error) { $("aMsg").textContent = T("notAllowed"); $("aMsg").className = "msg err"; b.disabled = false; return; }
+  await addLog("revoke", null, code);
+  if (S.invSel === code) S.invSel = null;
+  await loadAdmin(); render();
+});
 
 /* contract editor (owner) */
 const toText = arr => (arr || []).map(t => t[0] ? t[0] + ": " + t[1] : t[1]).join("\n");
@@ -588,16 +660,17 @@ $("edSave").addEventListener("click", async () => {
 /* admins (owner) */
 function renderAdmins() {
   if (!S.me.owner) return;
-  $("admRows").innerHTML = S.admins.map(a => `<div class="row"><div class="av">${esc(ini(a.name || a.email))}</div><div><b>${esc(a.name || a.email)}</b>${a.is_owner ? `<span class="tag">${esc(T("owner"))}</span>` : ""}<div class="meta ltr">${esc(a.email || "")}</div></div><div class="acts">${a.is_owner ? "" : `<button class="dan" data-u="${esc(a.user_id)}" data-n="${esc(a.name || a.email)}">${esc(T("remove"))}</button>`}</div></div>`).join("");
+  $("admRows").innerHTML = S.admins.map(a => { const u = shortUser(a.email); return `<div class="row"><div class="av">${esc(ini(a.name || u))}</div><div><b>${esc(a.name || u)}</b>${a.is_owner ? `<span class="tag">${esc(T("owner"))}</span>` : ""}<div class="meta ltr">${esc(u)}</div></div><div class="acts">${a.is_owner ? "" : `<button class="dan" data-u="${esc(a.user_id)}" data-n="${esc(a.name || u)}">${esc(T("remove"))}</button>`}</div></div>`; }).join("");
 }
 $("nAdd").addEventListener("click", async () => {
   const m = $("nMsg"); m.className = "msg";
-  const email = $("nEmail").value.trim(), name = $("nName").value.trim();
-  if (!email) { m.textContent = T("lNeed"); m.classList.add("err"); return; }
+  const u = $("nEmail").value.trim().toLowerCase(), name = $("nName").value.trim();
+  if (!(userOk(u) || u.includes("@"))) { m.textContent = T("lNeed"); m.classList.add("err"); return; }
+  const email = toLogin(u);
   const { data, error } = await sb.rpc("add_admin", { p_email: email, p_name: name });
   if (error) { m.textContent = T("notAllowed"); m.classList.add("err"); return; }
   if (!data) { m.textContent = T("admNoUser"); m.classList.add("err"); return; }
-  await addLog("addAdmin", null, name || email);
+  await addLog("addAdmin", null, name || u);
   $("nEmail").value = ""; $("nName").value = ""; m.textContent = T("admAdded"); m.classList.add("ok");
   await loadAdmin(); render();
 });
@@ -612,7 +685,7 @@ $("admRows").addEventListener("click", async e => {
 /* activity */
 function renderLog() {
   if (!S.logs.length) { $("logRows").innerHTML = `<div class="empty">${esc(T("logEmpty"))}</div>`; return; }
-  const ic = { approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
+  const ic = { invite: ["＋", "t"], revoke: ["⊘", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
   $("logRows").innerHTML = S.logs.map(l => {
     const f = T("log")[l.type]; if (!f) return "";
     let tgt = l.target_name || "—";
@@ -723,9 +796,17 @@ async function loadPublic() {
   if (sq.error) { status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
   S.contracts = ct.data || [];
 }
+async function checkInvite() {
+  if (!S.invite) { S.inviteInfo = null; return; }
+  const { data } = await sb.rpc("check_invite", { p_code: S.invite });
+  S.inviteInfo = data || { valid: false };
+  try { if (S.inviteInfo.valid) localStorage.setItem("aas-invite", S.invite); else if (localStorage.getItem("aas-invite") === S.invite) localStorage.removeItem("aas-invite"); } catch (e) {}
+}
 async function init() {
   applyLang();
   if (!ok) { status("noCfg"); render(); return; }
+  try { S.invite = (new URLSearchParams(location.search).get("i") || localStorage.getItem("aas-invite") || "").toUpperCase().replace(/[^A-Z0-9]/g, "") || null; } catch (e) { S.invite = null; }
+  await checkInvite();
   try { const r = localStorage.getItem("aas-ref"); if (r) $("chkCode").value = r; } catch (e) {}
   await loadPublic(); render();
   const { data } = await sb.auth.getSession();

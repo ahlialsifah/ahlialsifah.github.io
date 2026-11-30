@@ -268,7 +268,13 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
 
   <!-- JOIN -->
   <section id="v-join" class="view">
-    <div class="wiz">
+    <div class="panel login" id="locked" hidden style="text-align:center">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.8" style="justify-self:center" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <h2 id="lockT" style="font-size:28px"></h2>
+      <p class="hint" id="lockD"></p>
+      <a href="#roster" class="btn ghost" style="justify-self:center" data-t="navSquad"></a>
+    </div>
+    <div class="wiz" id="wizWrap">
       <div class="panel">
         <div id="wizard">
           <div class="steps">
@@ -358,6 +364,7 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
           <h3 data-t="howTitle" style="margin-bottom:14px"></h3>
           <div class="howto"><div data-t="how1"></div><div data-t="how2"></div><div data-t="how3"></div><div data-t="how4"></div></div>
           <p class="hint" data-t="noLogin" style="margin-bottom:0"></p>
+          <p class="hint by" id="noLoginInv" style="margin-bottom:0"></p>
         </div>
       </aside>
     </div>
@@ -379,7 +386,7 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
     <div id="aLogin" class="panel login" hidden>
       <h2 data-t="loginTitle" style="font-size:30px"></h2>
       <p class="hint" style="margin:0" data-t="loginSub"></p>
-      <label><span data-t="email"></span><input id="lEmail" type="email" autocomplete="email" style="direction:ltr"></label>
+      <label><span data-t="username"></span><input id="lEmail" autocomplete="username" autocapitalize="off" spellcheck="false" style="direction:ltr"><span class="hint" data-t="userHint"></span></label>
       <label><span data-t="password"></span><input id="lPass" type="password" autocomplete="current-password" style="direction:ltr"></label>
       <div class="btns"><button type="button" id="lIn" data-t="signInBtn"></button><button type="button" class="ghost" id="lUp" data-t="signUpBtn"></button></div>
       <div class="msg" id="lMsg" role="status"></div>
@@ -406,14 +413,29 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
       <div class="apane" id="ap-inv">
         <div class="panel pane">
           <div><h3 data-t="invTitle"></h3><p class="hint" data-t="invSub"></p></div>
-          <label><span data-t="invLinkL"></span><div class="linkbox"><input id="invLink" readonly><button type="button" id="cpLink" data-t="copyLink"></button></div></label>
-          <label><span data-t="invMsgL"></span><textarea id="invMsg" rows="6"></textarea></label>
-          <div class="btns">
-            <a id="waBtn" class="btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="whatsapp"></span></a>
-            <button type="button" class="ghost" id="cpMsg" data-t="copyMsg"></button>
-            <a id="mailBtn" class="btn ghost" data-t="email2"></a>
+          <div class="two">
+            <label><span data-t="invExp"></span><select id="invDays"></select></label>
+            <label id="invDateWrap" hidden><span data-t="invDate"></span><input id="invDate" type="datetime-local"></label>
+          </div>
+          <div class="two">
+            <label><span data-t="invMax"></span><input id="invMax" type="number" min="1" max="500" inputmode="numeric"></label>
+            <label><span data-t="invNote"></span><input id="invNote" maxlength="60"></label>
+          </div>
+          <div class="btns"><button type="button" id="invCreate" data-t="invCreate"></button></div>
+          <div class="msg" id="invMsgOk" role="status"></div>
+          <div id="invShare" class="pane" hidden>
+            <label><span data-t="invLinkL"></span><div class="linkbox"><input id="invLink" readonly><button type="button" id="cpLink" data-t="copyLink"></button></div></label>
+            <div class="hint" id="invExpTxt"></div>
+            <label><span data-t="invMsgL"></span><textarea id="invMsg" rows="6"></textarea></label>
+            <div class="btns">
+              <a id="waBtn" class="btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span data-t="whatsapp"></span></a>
+              <button type="button" class="ghost" id="cpMsg" data-t="copyMsg"></button>
+              <a id="mailBtn" class="btn ghost" data-t="email2"></a>
+            </div>
           </div>
         </div>
+        <div class="sech" style="margin-top:26px"><h3 data-t="invList"></h3></div>
+        <div class="rows" id="invRows"></div>
       </div>
       <div class="apane" id="ap-terms">
         <div class="panel pane">
@@ -435,7 +457,7 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
       <div class="apane" id="ap-admins">
         <div class="panel pane">
           <div><h3 data-t="admTitle"></h3><p class="hint" data-t="admSub"></p></div>
-          <div class="two"><label><span data-t="email"></span><input id="nEmail" type="email" style="direction:ltr"></label><label><span data-t="name"></span><input id="nName" maxlength="80"></label></div>
+          <div class="two"><label><span data-t="username"></span><input id="nEmail" autocapitalize="off" spellcheck="false" style="direction:ltr"></label><label><span data-t="name"></span><input id="nName" maxlength="80"></label></div>
           <div class="btns"><button type="button" id="nAdd" data-t="admAdd"></button></div>
           <div class="msg" id="nMsg" role="status"></div>
           <div class="rows" id="admRows"></div>

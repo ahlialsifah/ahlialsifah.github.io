@@ -82,6 +82,44 @@ do $$ begin
   end if;
 end $$;
 
+-- ---------- invite links (registration only works with a valid, unexpired link) ----------
+create table if not exists public.invites (
+  code            text primary key,
+  created_at      timestamptz not null default now(),
+  expires_at      timestamptz not null,
+  max_uses        int check (max_uses is null or max_uses > 0),
+  uses            int not null default 0,
+  note            text,
+  revoked         boolean not null default false,
+  created_by      uuid default auth.uid(),
+  created_by_name text
+);
+alter table public.members add column if not exists invite_code text;
+
+create or replace function public.invite_valid(p_code text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.invites
+                 where code = upper(p_code) and not revoked and expires_at > now()
+                   and (max_uses is null or uses < max_uses))
+$$;
+
+create or replace function public.check_invite(p_code text) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object('valid', public.invite_valid(p_code),
+                           'expires_at', (select expires_at from public.invites where code = upper(p_code)))
+$$;
+grant execute on function public.check_invite(text) to anon, authenticated;
+
+create or replace function public.count_invite_use() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  update public.invites set uses = uses + 1 where code = new.invite_code;
+  return new;
+end $$;
+drop trigger if exists members_count_invite on public.members;
+create trigger members_count_invite after insert on public.members
+  for each row execute function public.count_invite_use();
+
 -- ---------- table permissions (row level security below still decides which rows) ----------
 grant usage on schema public to anon, authenticated;
 grant insert on public.members to anon, authenticated;
@@ -91,12 +129,17 @@ grant insert on public.contracts to authenticated;
 grant select, insert on public.activity to authenticated;
 grant select, insert, delete on public.admins to authenticated;
 grant usage, select on sequence public.contracts_id_seq, public.activity_id_seq to authenticated;
+grant select, insert, update on public.invites to authenticated;
 
 -- ---------- row level security ----------
 alter table public.admins    enable row level security;
 alter table public.members   enable row level security;
 alter table public.contracts enable row level security;
 alter table public.activity  enable row level security;
+alter table public.invites   enable row level security;
+
+drop policy if exists "admins manage invites" on public.invites;
+create policy "admins manage invites" on public.invites for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "admins see admins"   on public.admins;
 drop policy if exists "owner adds admins"   on public.admins;
@@ -110,7 +153,7 @@ drop policy if exists "admins read members" on public.members;
 drop policy if exists "admins update members" on public.members;
 drop policy if exists "admins delete members" on public.members;
 create policy "anyone can apply" on public.members for insert to anon, authenticated
-  with check (status = 'pending' and decided_by is null and decided_at is null);
+  with check (status = 'pending' and decided_by is null and decided_at is null and public.invite_valid(invite_code));
 create policy "admins read members"   on public.members for select to authenticated using (public.is_admin());
 create policy "admins update members" on public.members for update to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy "admins delete members" on public.members for delete to authenticated using (public.is_admin());
@@ -185,10 +228,10 @@ create policy "admins delete member files" on storage.objects for delete to auth
   using (bucket_id in ('photos','documents') and public.is_admin());
 
 -- =====================================================================
---  AFTER you create your own admin account on the website (Admin → Create account),
---  run this ONE line with your email to become the owner:
+--  AFTER you create your own admin account on the website (Admin → Create admin account),
+--  run this ONE line with your username to become the owner:
 --
 --  insert into public.admins (user_id, email, name, is_owner)
---  select id, email, 'Saleh Aljabri', true from auth.users where email = 'YOUR_EMAIL_HERE'
+--  select id, email, 'Saleh Aljabri', true from auth.users where email = 'YOUR_USERNAME@users.ahli-alsifah.app'
 --  on conflict (user_id) do update set is_owner = true;
 -- =====================================================================

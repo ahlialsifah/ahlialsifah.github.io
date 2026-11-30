@@ -39,16 +39,18 @@ After a minute the site is live at `https://<your-username>.github.io/<repo-name
 In Supabase → **Authentication → URL Configuration**, set **Site URL** to that same address (so admin sign-up emails link back to the site).
 
 ### 4. Make yourself the owner
-1. Open the live site → **Admin** → enter your email and a password → **Create admin account** (confirm the email if Supabase asks).
+1. Open the live site → **Admin** → choose a **username** and password → **Create admin account**. (In Supabase → Authentication → Sign In / Providers → Email, turn **Confirm email** off — usernames have no inbox.)
 2. In Supabase **SQL Editor**, run (with your email):
    ```sql
    insert into public.admins (user_id, email, name, is_owner)
-   select id, email, 'Saleh Aljabri', true from auth.users where email = 'YOUR_EMAIL_HERE'
+   select id, email, 'Saleh Aljabri', true from auth.users where email = 'YOUR_USERNAME@users.ahli-alsifah.app'
    on conflict (user_id) do update set is_owner = true;
    ```
 3. Back on the site → **Admin** → **Sign in**. You now have the full admin desk.
 
-To add more admins: they create an admin account on the site, then you add their email in **Admin → Admins**.
+To add more admins: they create an admin account on the site with a username, then you add their username in **Admin → Admins**.
+
+**Invite links:** registration only works through an invite link. Create one in **Admin → Invite members**, choose how long it is valid (1–30 days or a date) and optionally a maximum number of sign-ups, then share it on WhatsApp. You can revoke a link at any time.
 
 ---
 
