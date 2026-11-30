@@ -107,7 +107,7 @@ howTitle:"How it works",how1:"Choose Player or Management, and whether you are a
 noLogin:"No account or login needed.",
 doneTitle:"Application submitted!",doneSub:"Keep this code to check your status and download your contract later:",copyCode:"Copy code",pdfMine:"Download my contract (PDF)",another:"Submit another application",
 eKind:"Choose Player or Management.",eMem:"Choose your membership status.",ePrev:"Enter the name of your previous team.",eName:"Enter your full name.",ePos:"Choose your playing position.",eRole:"Choose your management role.",ePhone:"Enter a valid contact number.",eId:"Enter your ID card or passport number.",ePhoto:"Add your photo.",eIdDoc:"Upload a copy of your ID card or passport.",eRes:"Upload the resignation document from your previous team.",eBig:"That file is larger than 10 MB.",eType:"Use a photo (JPG/PNG) or a PDF.",eSign:"Type your name as your signature.",eAgree:"Tick the box to agree to the contract.",
-eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That photo couldn't be read. Try a JPG or PNG.",
+eDupPhone:"This phone number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupId:"This ID / passport number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupBoth:"This phone number and ID number are already registered. Each person can register only once.",checking:"Checking…",eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That photo couldn't be read. Try a JPG or PNG.",
 chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
 stOk:"Approved",stWait:"Waiting for approval",submittedOn:"Submitted",
 approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
@@ -165,7 +165,7 @@ howTitle:"طريقة التسجيل",how1:"اختر لاعب أو عضو إدا�
 noLogin:"لا تحتاج إلى حساب أو تسجيل دخول.",
 doneTitle:"تم إرسال طلبك!",doneSub:"احتفظ بهذا الرمز لمتابعة حالة طلبك وتنزيل عقدك لاحقًا:",copyCode:"نسخ الرمز",pdfMine:"تنزيل عقدي (PDF)",another:"تقديم طلب آخر",
 eKind:"اختر لاعب أو عضو إدارة.",eMem:"اختر حالة عضويتك.",ePrev:"أدخل اسم فريقك السابق.",eName:"أدخل اسمك الكامل.",ePos:"اختر مركز لعبك.",eRole:"اختر منصبك الإداري.",ePhone:"أدخل رقم تواصل صحيحًا.",eId:"أدخل رقم البطاقة الشخصية أو الجواز.",ePhoto:"أضف صورتك.",eIdDoc:"ارفع نسخة من البطاقة الشخصية أو الجواز.",eRes:"ارفع مستند الاستقالة من فريقك السابق.",eBig:"حجم الملف أكبر من 10 ميجابايت.",eType:"استخدم صورة (JPG/PNG) أو ملف PDF.",eSign:"اكتب اسمك كتوقيع.",eAgree:"ضع علامة للموافقة على العقد.",
-eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.",photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.",
+eDupPhone:"رقم الهاتف هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupId:"رقم البطاقة / الجواز هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupBoth:"رقم الهاتف ورقم البطاقة مسجّلان مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط.",checking:"جارٍ التحقق…",eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.",photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.",
 chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
 stOk:"معتمد",stWait:"بانتظار الاعتماد",submittedOn:"أُرسل في",
 approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
@@ -383,10 +383,22 @@ $("bNext").addEventListener("click", async () => {
   const err = check(S.step);
   if (err) { m.textContent = T(err); m.classList.add("err"); return; }
   m.textContent = "";
+  if (S.step === 2) {
+    const btn = $("bNext"); btn.disabled = true; m.textContent = T("checking");
+    const dup = await dupCheck(); btn.disabled = false; m.textContent = "";
+    if (dup) { m.textContent = T(dup); m.classList.add("err"); return; }
+  }
   if (S.step < 4) { S.step++; renderJoin(); $("f").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   await submit();
 });
 $("f").addEventListener("submit", e => e.preventDefault());
+async function dupCheck() {
+  try {
+    const { data, error } = await sb.rpc("check_duplicate", { p_phone: toLatin($("fPhone").value.trim()), p_id: toLatin($("fId").value.trim()) });
+    if (error || !data) return "";
+    return data.phone && data.id ? "eDupBoth" : data.phone ? "eDupPhone" : data.id ? "eDupId" : "";
+  } catch (e) { return ""; }
+}
 const extOf = f => f.type === "application/pdf" ? "pdf" : f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg";
 function newRef() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(8)); return "AAS-" + [...b].map(v => A[v % A.length]).join(""); }
 async function submit() {
@@ -394,9 +406,13 @@ async function submit() {
   try {
     const id = crypto.randomUUID(), ref = newRef(), k = val("kind"), mem = val("mem"), st = k === "staff";
     const up = async (bucket, path, body, type) => { const { error } = await sb.storage.from(bucket).upload(path, body, { contentType: type, upsert: false }); if (error) throw error; return path; };
-    const photo_path = await up("photos", `${id}.jpg`, S.photoBlob, "image/jpeg");
-    const id_doc_path = await up("documents", `${id}/id.${extOf(S.idFile)}`, S.idFile, S.idFile.type);
-    const resignation_doc_path = mem === "transfer" ? await up("documents", `${id}/resignation.${extOf(S.resFile)}`, S.resFile, S.resFile.type) : null;
+    const dup = await dupCheck();
+    if (dup) { m.textContent = T(dup); m.classList.add("err"); btn.disabled = false; return; }
+    const [photo_path, id_doc_path, resignation_doc_path] = await Promise.all([
+      up("photos", `${id}.jpg`, S.photoBlob, "image/jpeg"),
+      up("documents", `${id}/id.${extOf(S.idFile)}`, S.idFile, S.idFile.type),
+      mem === "transfer" ? up("documents", `${id}/resignation.${extOf(S.resFile)}`, S.resFile, S.resFile.type) : Promise.resolve(null)
+    ]);
     const row = { id, ref, kind: k, membership: mem, previous_team: mem === "transfer" ? $("fPrev").value.trim() : null,
       name: $("fName").value.trim(), position: st ? null : $("fPos").value, role: st ? $("fRole").value : null,
       phone: toLatin($("fPhone").value.trim()), id_number: toLatin($("fId").value.trim()),
@@ -408,7 +424,7 @@ async function submit() {
     try { localStorage.setItem("aas-ref", ref); } catch (e) {}
     m.textContent = "";
     renderJoin(); window.scrollTo({ top: document.querySelector(".tabs").offsetTop, behavior: "smooth" });
-  } catch (e) { console.error(e); m.textContent = T("eSubmit"); m.classList.add("err"); }
+  } catch (e) { console.error(e); const d = e && e.code === "23505" ? (/phone/.test(e.message || "") ? "eDupPhone" : "eDupId") : "eSubmit"; m.textContent = T(d); m.classList.add("err"); }
   btn.disabled = false;
 }
 async function copy(text, btn, msgEl) {
@@ -742,6 +758,12 @@ function head(x, title) {
 }
 function foot(x, n, of) { x.fillStyle = "#e3ece5"; x.fillRect(M, PH - 90, PW - 2 * M, 2); txt(x, T("pFoot")(n, of), M, PH - 50, `400 20px ${FB()}`, "#6b8574"); }
 function cover(x, bm, lx, Y, W, H) { const px = X(lx, W); if (!bm) { x.fillStyle = "#0b7a3e"; x.fillRect(px, Y, W, H); return; } const r = Math.max(W / bm.width, H / bm.height); x.save(); x.beginPath(); x.rect(px, Y, W, H); x.clip(); x.drawImage(bm, px + (W - bm.width * r) / 2, Y + (H - bm.height * r) / 2, bm.width * r, bm.height * r); x.restore(); }
+let pdfLib = null;
+function ensurePdf() {
+  if (window.jspdf) return Promise.resolve();
+  if (!pdfLib) pdfLib = new Promise(res => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = s.onerror = () => res(); document.head.appendChild(s); });
+  return pdfLib;
+}
 function toPdf(pages, filename, m) {
   if (!window.jspdf) { m.textContent = T("pdfLib"); m.className = "msg err"; return; }
   const d = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
@@ -751,7 +773,7 @@ function toPdf(pages, filename, m) {
 async function contractPdf(mb, m) {
   if (!mb) return;
   m.textContent = T("preparing"); m.className = "msg";
-  await document.fonts.ready; await loadLogo();
+  await Promise.all([document.fonts.ready, loadLogo(), ensurePdf()]);
   const st = isStaff(mb), C = contractOf(mb), plT = pledgeL(C), tl = termsL(C), title = T(st ? "cTitleS" : "cTitleP");
   const bm = await photoBM(mb), pages = []; let P = page(), x = P.x; pages.push(P);
   head(x, title);
@@ -783,7 +805,7 @@ async function contractPdf(mb, m) {
 async function rosterPdf(m) {
   const list = S.members.filter(x => x.status === "approved");
   if (!list.length) { m.textContent = T("needApproved"); m.className = "msg err"; return; }
-  m.textContent = T("preparing"); m.className = "msg"; await document.fonts.ready; await loadLogo();
+  m.textContent = T("preparing"); m.className = "msg"; await Promise.all([document.fonts.ready, loadLogo(), ensurePdf()]);
   const by = f => list.filter(f).sort((a, b) => (POS.indexOf(a.position) - POS.indexOf(b.position)) || String(a.name).localeCompare(b.name));
   const seq = [["pMgmtSec", by(isStaff)], ["pPlayersSec", by(x => !isStaff(x))]].filter(s => s[1].length);
   const pages = [], title = T("pRoster")(list.length, fmtD(Date.now()));
@@ -812,8 +834,9 @@ async function loadPublic() {
     sb.from("public_squad").select("*"),
     sb.from("contracts").select("*").order("version")
   ]);
-  if (sq.error) { status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
-  S.contracts = ct.data || [];
+  if (sq.error) { if (!S.squad.length) status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
+  if (!ct.error) S.contracts = ct.data || [];
+  try { localStorage.setItem("aas-cache", JSON.stringify({ squad: S.squad, contracts: S.contracts })); } catch (e) {}
 }
 async function checkInvite() {
   if (!S.invite) { S.inviteInfo = null; return; }
@@ -825,10 +848,11 @@ async function init() {
   applyLang();
   if (!ok) { status("noCfg"); render(); return; }
   try { S.invite = (new URLSearchParams(location.search).get("i") || localStorage.getItem("aas-invite") || "").toUpperCase().replace(/[^A-Z0-9]/g, "") || null; } catch (e) { S.invite = null; }
-  await checkInvite();
   try { const r = localStorage.getItem("aas-ref"); if (r) $("chkCode").value = r; } catch (e) {}
-  await loadPublic(); render();
-  const { data } = await sb.auth.getSession();
+  try { const c = JSON.parse(localStorage.getItem("aas-cache") || "null"); if (c) { S.squad = c.squad || []; S.contracts = c.contracts || []; render(); } } catch (e) {}
+  const session = sb.auth.getSession();
+  await Promise.all([checkInvite(), loadPublic()]); render();
+  const { data } = await session;
   await onAuth(data.session);
   sb.auth.onAuthStateChange((_e, session) => { if ((session && session.access_token) !== (S.session && S.session.access_token)) onAuth(session); });
   if (location.hash === "#check" && $("chkCode").value) lookup($("chkCode").value);
