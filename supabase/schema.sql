@@ -120,6 +120,24 @@ drop trigger if exists members_count_invite on public.members;
 create trigger members_count_invite after insert on public.members
   for each row execute function public.count_invite_use();
 
+-- ---------- one registration per person (same phone or same ID/passport number is refused) ----------
+create or replace function public.norm_phone(p text) returns text language sql immutable as $$
+  select nullif(right(regexp_replace(coalesce(p, ''), '[^0-9]', '', 'g'), 8), '')
+$$;
+create or replace function public.norm_id(p text) returns text language sql immutable as $$
+  select nullif(upper(regexp_replace(coalesce(p, ''), '[^A-Za-z0-9]', '', 'g')), '')
+$$;
+create unique index if not exists members_phone_unique on public.members (public.norm_phone(phone));
+create unique index if not exists members_id_number_unique on public.members (public.norm_id(id_number));
+
+create or replace function public.check_duplicate(p_phone text, p_id text) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'phone', public.norm_phone(p_phone) is not null and exists (select 1 from public.members where public.norm_phone(phone) = public.norm_phone(p_phone)),
+    'id',    public.norm_id(p_id)       is not null and exists (select 1 from public.members where public.norm_id(id_number) = public.norm_id(p_id)))
+$$;
+grant execute on function public.check_duplicate(text, text) to anon, authenticated;
+
 -- ---------- table permissions (row level security below still decides which rows) ----------
 grant usage on schema public to anon, authenticated;
 grant insert on public.members to anon, authenticated;
