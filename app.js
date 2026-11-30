@@ -117,7 +117,7 @@ notAdminT:"You're signed in, but not an admin yet",notAdminD:"Ask the team owner
 adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",refresh:"Refresh",
 tTotal:"Applications",tPending:"Pending",tPlayers:"Approved players",tStaff:"Approved management",
 fPending:"Pending",fAll:"Everyone",fPlayers:"Players",fStaff:"Management",fTransfer:"Transfers",
-tabReq:"Requests",tabInv:"Invite members",tabTerms:"Contracts",tabAdmins:"Admins",tabLog:"Activity",
+tabRoles:"Roles",roleTitle:"Management roles",roleSub:"These are the roles people can choose when joining as management. Removing a role hides it from the sign-up form; members who already have it keep it.",roleAr:"Role name in Arabic",roleEn:"Role name in English (optional)",roleAdd:"Add role",roleAdded:"Role added.",roleNeed:"Enter the role name in Arabic.",roleExists:"That role already exists.",roleRemove:"Remove",roleRestore:"Restore",roleHidden:"Removed",roleUsed:n=>n===1?"1 member":`${n} members`,roleNone:"No roles yet.",tabReq:"Requests",tabInv:"Invite members",tabTerms:"Contracts",tabAdmins:"Admins",tabLog:"Activity",
 emptyAdmin:"Nobody here yet.",approve:"Approve",unapprove:"Unapprove",contractPdf:"Contract PDF",idDocBtn:"ID copy",resDocBtn:"Resignation doc",remove:"Remove",sure:"Tap again to remove",noNumber:"no number",prevFrom:"from",
 notAllowed:"That change wasn't allowed.",
 invTitle:"Create an invite link",invSub:"Only people with a valid invite link can register. Choose how long the link works, then send it on WhatsApp.",
@@ -132,7 +132,7 @@ edHelp:"Write one term per line. Start a line with a short heading and a colon t
 edSave:"Publish new version",edReset:"Discard changes",edNeed:"Add at least one term.",edSaved:v=>`Published as version ${v}.`,edOwner:"Only the owner can change the contracts.",
 edCurrent:(v,d)=>`Current version ${v}${d?" · published "+d:" · built-in"}`,
 admTitle:"Admins",admSub:"The person first creates an account on this page (Admin → Create admin account) with a username and password. Then add their username here.",admAdd:"Add admin",admNoUser:"No account with that username yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
-log:{edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
+log:{roleAdd:(b,t)=>`${b} added the role ${t}`,roleRemove:(b,t)=>`${b} removed the role ${t}`,roleRestore:(b,t)=>`${b} restored the role ${t}`,edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
 logEmpty:"No activity yet.",cVer:(k,v)=>`${k} contract v${v}`,someone:"An admin",
 footer:"Ahli Al-Sifah Team · since 2010",
 noCfg:"Setup needed: add your Supabase URL and key in config.js (see README).",loadErr:"Couldn't load the team data. Check your connection.",
@@ -175,7 +175,7 @@ notAdminT:"سجّلت الدخول، لكنك لست مشرفًا بعد",notAdm
 adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",refresh:"تحديث",
 tTotal:"الطلبات",tPending:"قيد المراجعة",tPlayers:"لاعبون معتمدون",tStaff:"إداريون معتمدون",
 fPending:"قيد المراجعة",fAll:"الجميع",fPlayers:"اللاعبون",fStaff:"الإدارة",fTransfer:"المنتقلون",
-tabReq:"الطلبات",tabInv:"دعوة الأعضاء",tabTerms:"العقود",tabAdmins:"المشرفون",tabLog:"سجل النشاط",
+tabRoles:"المناصب",roleTitle:"المناصب الإدارية",roleSub:"هذه هي المناصب التي يختار منها من ينضم كعضو إدارة. حذف المنصب يخفيه من نموذج التسجيل، ويبقى لمن يحمله حاليًا.",roleAr:"اسم المنصب بالعربية",roleEn:"اسم المنصب بالإنجليزية (اختياري)",roleAdd:"إضافة منصب",roleAdded:"تمت إضافة المنصب.",roleNeed:"أدخل اسم المنصب بالعربية.",roleExists:"هذا المنصب موجود مسبقًا.",roleRemove:"حذف",roleRestore:"استعادة",roleHidden:"محذوف",roleUsed:n=>n===1?"عضو واحد":`${n} أعضاء`,roleNone:"لا توجد مناصب بعد.",tabReq:"الطلبات",tabInv:"دعوة الأعضاء",tabTerms:"العقود",tabAdmins:"المشرفون",tabLog:"سجل النشاط",
 emptyAdmin:"لا يوجد أحد هنا بعد.",approve:"اعتماد",unapprove:"إلغاء الاعتماد",contractPdf:"العقد PDF",idDocBtn:"نسخة البطاقة",resDocBtn:"مستند الاستقالة",remove:"حذف",sure:"اضغط مجددًا للحذف",noNumber:"لا يوجد رقم",prevFrom:"من",
 notAllowed:"هذا التغيير غير مسموح.",
 invTitle:"إنشاء رابط دعوة",invSub:"لا يمكن التسجيل إلا عبر رابط دعوة صالح. اختر مدة صلاحية الرابط ثم أرسله عبر واتساب.",
@@ -190,7 +190,7 @@ edHelp:"اكتب كل بند في سطر مستقل. لجعل عنوان الب�
 edSave:"نشر إصدار جديد",edReset:"تجاهل التعديلات",edNeed:"أضف بندًا واحدًا على الأقل.",edSaved:v=>`تم النشر كإصدار ${v}.`,edOwner:"فقط المالك يمكنه تعديل العقود.",
 edCurrent:(v,d)=>`الإصدار الحالي ${v}${d?" · نُشر "+d:" · الإصدار الأساسي"}`,
 admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حسابًا من هذه الصفحة (الإدارة ← إنشاء حساب مشرف) باسم مستخدم وكلمة مرور، ثم أضف اسم المستخدم هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا الاسم بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
-log:{edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
+log:{roleAdd:(b,t)=>`${b} أضاف المنصب ${t}`,roleRemove:(b,t)=>`${b} حذف المنصب ${t}`,roleRestore:(b,t)=>`${b} استعاد المنصب ${t}`,edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
 logEmpty:"لا يوجد نشاط بعد.",cVer:(k,v)=>`عقد ${k} الإصدار ${v}`,someone:"أحد المشرفين",
 footer:"فريق أهلي السيفة · منذ 2010",
 noCfg:"يلزم الإعداد: أضف رابط Supabase والمفتاح في ملف config.js (راجع README).",loadErr:"تعذّر تحميل بيانات الفريق. تحقق من الاتصال.",
@@ -213,7 +213,9 @@ const fmtD = t => t ? new Date(t).toLocaleDateString(AR() ? "ar-OM" : "en-GB", {
 const fmtDT = t => t ? new Date(t).toLocaleString(AR() ? "ar-OM" : "en-GB", {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
 const toLatin = s => String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const posName = (p, i = 0) => (POSL[LANG][p] || [p || "", p || "", p || ""])[i];
-const roleName = r => ROLEL[LANG][r] || r || "";
+const roleName = r => { const d = (S.roles || []).find(x => x.key === r); if (d) return (AR() ? d.name_ar : (d.name_en || d.name_ar)) || r; return ROLEL[LANG][r] || r || ""; };
+const activeRoles = () => (S.roles && S.roles.length) ? S.roles.filter(x => x.active).sort((p, q) => (p.sort - q.sort) || String(p.name_ar).localeCompare(q.name_ar)).map(x => x.key) : ROLES;
+function fillRoleSelect() { const cur = $("fRole").value, keys = activeRoles(), sig = keys.join(",") + LANG + JSON.stringify(S.roles || []).length; if ($("fRole").dataset.sig === sig) return; $("fRole").dataset.sig = sig; $("fRole").innerHTML = `<option value="">${esc(T("choose"))}</option>` + keys.map(r => `<option value="${esc(r)}">${esc(roleName(r))}</option>`).join(""); $("fRole").value = keys.includes(cur) ? cur : ""; }
 const isStaff = m => !!m && m.kind === "staff";
 const subOf = m => isStaff(m) ? roleName(m.role) : posName(m.position);
 const memName = m => T({existing:"mExisting",new:"mNew",transfer:"mTransfer"}[m] || "mNew");
@@ -264,8 +266,8 @@ function applyLang() {
   $("q").placeholder = T("search"); $("aq").placeholder = T("search");
   const cp = $("fPos").value, cr = $("fRole").value;
   $("fPos").innerHTML = `<option value="">${esc(T("choose"))}</option>` + POS.map(p => `<option value="${p}">${esc(posName(p))}</option>`).join("");
-  $("fRole").innerHTML = `<option value="">${esc(T("choose"))}</option>` + ROLES.map(r => `<option value="${r}">${esc(roleName(r))}</option>`).join("");
-  $("fPos").value = cp; $("fRole").value = cr;
+  $("fRole").dataset.sig = ""; fillRoleSelect();
+  $("fPos").value = cp; if ([...$("fRole").options].some(o => o.value === cr)) $("fRole").value = cr;
   if (!$("pv").querySelector("img")) $("pv").textContent = T("noPhoto");
   $("invMsg").dataset.edited = "";
   render();
@@ -529,11 +531,11 @@ function renderAdmin() {
   const all = S.members, ap = all.filter(m => m.status === "approved"), pend = all.length - ap.length;
   $("tiles").innerHTML = [["tTotal", all.length, ""], ["tPending", pend, pend ? "hl" : ""], ["tPlayers", ap.filter(m => !isStaff(m)).length, ""], ["tStaff", ap.filter(isStaff).length, ""]]
     .map(([k, v, c]) => `<div class="tile ${c}"><b>${v}</b><span>${esc(T(k))}</span></div>`).join("");
-  const tabs = [["req", "tabReq"], ["inv", "tabInv"], ...(S.me.owner ? [["terms", "tabTerms"], ["admins", "tabAdmins"]] : []), ["log", "tabLog"]];
+  const tabs = [["req", "tabReq"], ["inv", "tabInv"], ["roles", "tabRoles"], ...(S.me.owner ? [["terms", "tabTerms"], ["admins", "tabAdmins"]] : []), ["log", "tabLog"]];
   if (!tabs.some(t => t[0] === S.at)) S.at = "req";
   $("aTabs").innerHTML = tabs.map(([k, l]) => `<button type="button" data-at="${k}" class="${S.at === k ? "on" : ""}">${esc(T(l))}${k === "req" && pend ? ` (${pend})` : ""}</button>`).join("");
   document.querySelectorAll(".apane").forEach(p => p.classList.toggle("on", p.id === "ap-" + S.at));
-  renderReq(); renderInvite(); renderEditor(); renderAdmins(); renderLog();
+  renderReq(); renderInvite(); renderRoles(); renderEditor(); renderAdmins(); renderLog();
 }
 $("aTabs").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (!b) return; S.at = b.dataset.at; $("aMsg").textContent = ""; renderAdmin(); });
 function renderReq() {
@@ -596,11 +598,48 @@ $("aRows").addEventListener("click", async e => {
 });
 $("aRoster").addEventListener("click", () => rosterPdf($("aMsg")));
 
+/* management roles (admin) */
+function renderRoles() {
+  const list = (S.roles || []).slice().sort((p, q) => (q.active - p.active) || (p.sort - q.sort) || String(p.name_ar).localeCompare(q.name_ar));
+  if (!list.length) { $("roleRows").innerHTML = `<div class="empty">${esc(T("roleNone"))}</div>`; return; }
+  $("roleRows").innerHTML = list.map(r => { const n = S.members.filter(m => isStaff(m) && m.role === r.key).length;
+    return `<div class="row${r.active ? "" : " pendrow"}"><div class="av" style="font-size:16px">${esc(ini(r.name_en || r.key))}</div>
+      <div><b>${esc(r.name_ar)}</b>${r.name_en ? ` <span class="meta ltr">${esc(r.name_en)}</span>` : ""}${r.active ? "" : `<span class="tag p">${esc(T("roleHidden"))}</span>`}<div class="meta">${esc(T("roleUsed")(n))}</div></div>
+      <div class="acts"><button class="${r.active ? "dan" : "ghost"}" data-role="${esc(r.key)}" data-on="${r.active ? 0 : 1}">${esc(T(r.active ? "roleRemove" : "roleRestore"))}</button></div></div>`; }).join("");
+}
+$("roleAdd").addEventListener("click", async () => {
+  const m = $("roleMsg"); m.className = "msg";
+  const ar = $("roleAr").value.trim(), en = $("roleEn").value.trim();
+  if (!ar) { m.textContent = T("roleNeed"); m.classList.add("err"); return; }
+  if ((S.roles || []).some(r => r.name_ar === ar || (en && (r.name_en || "").toLowerCase() === en.toLowerCase()))) { m.textContent = T("roleExists"); m.classList.add("err"); return; }
+  const key = (en ? en.replace(/[^A-Za-z0-9]+/g, " ").trim().split(" ").map(w => w[0].toUpperCase() + w.slice(1)).join("") : "") || ("r" + Date.now().toString(36));
+  const b = $("roleAdd"); b.disabled = true;
+  try {
+    const { error } = await sb.from("roles").insert({ key: (S.roles || []).some(r => r.key === key) ? key + Date.now().toString(36) : key, name_ar: ar, name_en: en || null, sort: 100 + (S.roles || []).length });
+    if (error) { m.textContent = T("notAllowed"); m.classList.add("err"); return; }
+    await addLog("roleAdd", null, ar);
+    $("roleAr").value = ""; $("roleEn").value = ""; m.textContent = T("roleAdded"); m.classList.add("ok");
+    await loadPublic(); render();
+  } finally { b.disabled = false; }
+});
+$("roleRows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-role]"); if (!b) return;
+  const r = (S.roles || []).find(x => x.key === b.dataset.role); if (!r) return;
+  const on = b.dataset.on === "1";
+  if (!on && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure"); return; }
+  b.disabled = true;
+  const { error } = await sb.from("roles").update({ active: on }).eq("key", r.key);
+  if (error) { $("roleMsg").textContent = T("notAllowed"); $("roleMsg").className = "msg err"; b.disabled = false; return; }
+  await addLog(on ? "roleRestore" : "roleRemove", null, r.name_ar);
+  await loadPublic(); render();
+});
+
 /* edit member details (admin) */
 function openEdit(m) {
   S.editId = m.id; const st = isStaff(m);
   $("editTitle").textContent = T("editTitle")(m.name);
   $("ePos").innerHTML = $("fPos").innerHTML; $("eRole").innerHTML = $("fRole").innerHTML;
+  if (m.role && ![...$("eRole").options].some(o => o.value === m.role)) $("eRole").insertAdjacentHTML("beforeend", `<option value="${esc(m.role)}">${esc(roleName(m.role))}</option>`);
   $("eName").value = m.name || ""; $("ePos").value = m.position || ""; $("eRole").value = m.role || "";
   $("ePhone").value = m.phone || ""; $("eId").value = m.id_number || ""; $("ePrev").value = m.previous_team || ""; $("eSign").value = (m.signed_name || "").slice(0, 20);
   $("ePosW").hidden = st; $("eRoleW").hidden = !st; $("ePrevW").hidden = m.membership !== "transfer";
@@ -753,7 +792,7 @@ $("admRows").addEventListener("click", async e => {
 /* activity */
 function renderLog() {
   if (!S.logs.length) { $("logRows").innerHTML = `<div class="empty">${esc(T("logEmpty"))}</div>`; return; }
-  const ic = { edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
+  const ic = { roleAdd: ["＋", "t"], roleRemove: ["−", "x"], roleRestore: ["↺", "a"], edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
   $("logRows").innerHTML = S.logs.map(l => {
     const f = T("log")[l.type]; if (!f) return "";
     let tgt = l.target_name || "—";
@@ -763,7 +802,7 @@ function renderLog() {
   }).join("");
 }
 
-function render() { renderHero(); renderRoster(); renderJoin(); renderCheck(); renderAdmin(); if (stKey) status(stKey); show(); }
+function render() { fillRoleSelect(); renderHero(); renderRoster(); renderJoin(); renderCheck(); renderAdmin(); if (stKey) status(stKey); show(); }
 
 /* ---------- PDF (drawn on canvas so Arabic renders correctly; mirrors for Arabic) ---------- */
 const PW = 1240, PH = 1754, M = 90;
@@ -871,13 +910,15 @@ async function rosterPdf(m) {
 
 /* ---------- data ---------- */
 async function loadPublic() {
-  const [sq, ct] = await Promise.all([
+  const [sq, ct, rl] = await Promise.all([
     sb.from("public_squad").select("*"),
-    sb.from("contracts").select("*").order("version")
+    sb.from("contracts").select("*").order("version"),
+    sb.from("roles").select("*")
   ]);
+  if (rl && !rl.error && rl.data) S.roles = rl.data;
   if (sq.error) { if (!S.squad.length) status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
   if (!ct.error) S.contracts = ct.data || [];
-  try { localStorage.setItem("aas-cache", JSON.stringify({ squad: S.squad, contracts: S.contracts })); } catch (e) {}
+  try { localStorage.setItem("aas-cache", JSON.stringify({ squad: S.squad, contracts: S.contracts, roles: S.roles })); } catch (e) {}
 }
 async function checkInvite() {
   if (!S.invite) { S.inviteInfo = null; return; }
@@ -890,7 +931,7 @@ async function init() {
   if (!ok) { status("noCfg"); render(); return; }
   try { S.invite = (new URLSearchParams(location.search).get("i") || localStorage.getItem("aas-invite") || "").toUpperCase().replace(/[^A-Z0-9]/g, "") || null; } catch (e) { S.invite = null; }
   try { const r = localStorage.getItem("aas-ref"); if (r) $("chkCode").value = r; } catch (e) {}
-  try { const c = JSON.parse(localStorage.getItem("aas-cache") || "null"); if (c) { S.squad = c.squad || []; S.contracts = c.contracts || []; render(); } } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem("aas-cache") || "null"); if (c) { S.squad = c.squad || []; S.contracts = c.contracts || []; S.roles = c.roles || []; render(); } } catch (e) {}
   const session = sb.auth.getSession();
   await Promise.all([checkInvite(), loadPublic()]); render();
   const { data } = await session;
