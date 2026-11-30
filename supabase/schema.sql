@@ -138,6 +138,29 @@ language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.check_duplicate(text, text) to anon, authenticated;
 
+-- ---------- management roles (admins add / remove; the sign-up form shows active ones) ----------
+create table if not exists public.roles (
+  key        text primary key,
+  name_ar    text not null,
+  name_en    text,
+  sort       int  not null default 100,
+  active     boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table public.roles enable row level security;
+drop policy if exists "everyone reads roles" on public.roles;
+drop policy if exists "admins manage roles" on public.roles;
+create policy "everyone reads roles" on public.roles for select to anon, authenticated using (true);
+create policy "admins manage roles"  on public.roles for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.roles to anon, authenticated;
+grant insert, update on public.roles to authenticated;
+insert into public.roles (key, name_ar, name_en, sort) values
+  ('TeamManager','مدير الفريق','Team Manager',1), ('TechnicalDirector','المدير الفني','Technical Director',2),
+  ('Coach','مدرب','Coach',3), ('AssistantCoach','مساعد مدرب','Assistant Coach',4),
+  ('GoalkeeperCoach','مدرب حراس','Goalkeeper Coach',5), ('Administrator','إداري','Administrator',6),
+  ('Treasurer','أمين الصندوق','Treasurer',7), ('Media','مسؤول الإعلام','Media Officer',8)
+on conflict (key) do nothing;
+
 -- ---------- table permissions (row level security below still decides which rows) ----------
 grant usage on schema public to anon, authenticated;
 grant insert on public.members to anon, authenticated;
