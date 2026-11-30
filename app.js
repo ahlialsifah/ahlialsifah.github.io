@@ -111,7 +111,7 @@ eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That p
 chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
 stOk:"Approved",stWait:"Waiting for approval",submittedOn:"Submitted",
 approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
-loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",username:"Username",userHint:"Letters, numbers, dot, dash or underscore (3–30).",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
+pwBtn:"Change password",pwTitle:"Change your password",pwCur:"Current password",pwNew:"New password (at least 8 characters)",pwNew2:"Repeat new password",pwSave:"Save new password",pwCancel:"Cancel",pwShort:"The new password must be at least 8 characters.",pwMismatch:"The two new passwords don't match.",pwWrong:"Your current password is wrong.",pwSame:"Choose a password different from the current one.",pwDone:"Password changed. Use the new password next time you sign in.",loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",username:"Username",userHint:"Letters, numbers, dot, dash or underscore (3–30).",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
 lNeed:"Enter a username (3–30 letters or numbers) and a password of at least 8 characters.",lBad:"Wrong username or password.",lCreated:"Account created. Ask the team owner to add your username as an admin, then sign in.",lTaken:"That username is already taken.",lErr:"Couldn't sign in. Try again.",
 notAdminT:"You're signed in, but not an admin yet",notAdminD:"Ask the team owner to add your email in Admin → Admins.",
 adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",refresh:"Refresh",
@@ -169,7 +169,7 @@ eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مج
 chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
 stOk:"معتمد",stWait:"بانتظار الاعتماد",submittedOn:"أُرسل في",
 approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
-loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",username:"اسم المستخدم",userHint:"أحرف إنجليزية أو أرقام أو نقطة أو شرطة (3–30).",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
+pwBtn:"تغيير كلمة المرور",pwTitle:"تغيير كلمة المرور",pwCur:"كلمة المرور الحالية",pwNew:"كلمة المرور الجديدة (8 أحرف على الأقل)",pwNew2:"أعد كتابة كلمة المرور الجديدة",pwSave:"حفظ كلمة المرور الجديدة",pwCancel:"إلغاء",pwShort:"يجب أن تكون كلمة المرور الجديدة 8 أحرف على الأقل.",pwMismatch:"كلمتا المرور الجديدتان غير متطابقتين.",pwWrong:"كلمة المرور الحالية غير صحيحة.",pwSame:"اختر كلمة مرور مختلفة عن الحالية.",pwDone:"تم تغيير كلمة المرور. استخدم الكلمة الجديدة في المرة القادمة.",loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",username:"اسم المستخدم",userHint:"أحرف إنجليزية أو أرقام أو نقطة أو شرطة (3–30).",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
 lNeed:"أدخل اسم مستخدم (3–30 حرفًا إنجليزيًا أو رقمًا) وكلمة مرور من 8 أحرف على الأقل.",lBad:"اسم المستخدم أو كلمة المرور غير صحيحة.",lTaken:"اسم المستخدم مستخدم مسبقًا.",lCreated:"تم إنشاء الحساب. اطلب من مالك الفريق إضافة اسم المستخدم كمشرف، ثم سجّل الدخول.",lErr:"تعذّر تسجيل الدخول. حاول مجددًا.",
 notAdminT:"سجّلت الدخول، لكنك لست مشرفًا بعد",notAdminD:"اطلب من مالك الفريق إضافة بريدك من الإدارة ← المشرفون.",
 adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",refresh:"تحديث",
@@ -202,7 +202,7 @@ pRoster:(n,d)=>`قائمة الفريق · ${n} عضو · ${d}`,pMember:"الع�
 
 /* ---------- helpers ---------- */
 let LANG = "en";
-try { LANG = localStorage.getItem("aas-lang") || (/^ar/i.test(navigator.language) ? "ar" : "en"); } catch (e) { LANG = /^ar/i.test(navigator.language || "") ? "ar" : "en"; }
+try { LANG = localStorage.getItem("aas-lang") || "ar"; } catch (e) { LANG = "ar"; }
 if (!L[LANG]) LANG = "en";
 const T = k => L[LANG][k] ?? L.en[k];
 const AR = () => LANG === "ar";
@@ -479,6 +479,25 @@ $("lUp").addEventListener("click", async () => {
   loginMsg("lCreated");
 });
 const signOut = async () => { await sb.auth.signOut(); };
+/* change password (admin) */
+const pwMsg = (k, err) => { const m = $("pwMsg"); m.textContent = T(k); m.className = "msg" + (err ? " err" : " ok"); };
+$("pwOpen").addEventListener("click", () => { $("pwBox").hidden = !$("pwBox").hidden; $("pwMsg").textContent = ""; if (!$("pwBox").hidden) $("pwCur").focus(); });
+$("pwCancel").addEventListener("click", () => { $("pwBox").hidden = true; ["pwCur","pwNew","pwNew2"].forEach(i => { $(i).value = ""; }); });
+$("pwSave").addEventListener("click", async () => {
+  const cur = $("pwCur").value, n1 = $("pwNew").value, n2 = $("pwNew2").value, b = $("pwSave");
+  if (n1.length < 8) return pwMsg("pwShort", 1);
+  if (n1 !== n2) return pwMsg("pwMismatch", 1);
+  if (n1 === cur) return pwMsg("pwSame", 1);
+  b.disabled = true;
+  try {
+    const { error: e1 } = await sb.auth.signInWithPassword({ email: S.session.user.email, password: cur });
+    if (e1) { pwMsg("pwWrong", 1); return; }
+    const { error: e2 } = await sb.auth.updateUser({ password: n1 });
+    if (e2) { pwMsg("lErr", 1); return; }
+    ["pwCur","pwNew","pwNew2"].forEach(i => { $(i).value = ""; });
+    pwMsg("pwDone");
+  } finally { b.disabled = false; }
+});
 $("lOut").addEventListener("click", signOut); $("lOut2").addEventListener("click", signOut);
 $("aRefresh").addEventListener("click", async () => { await loadAdmin(); await loadPublic(); render(); });
 
