@@ -98,7 +98,7 @@ privHint:"Your contact number, ID number and documents are visible only to the t
 docsHint:"Photo or PDF, up to 10 MB each. Only the team management can open these files.",
 idCopy:"Copy of ID card or passport",idCopyHint:"Front side, with your name and number readable.",
 resDoc:"Resignation / clearance document from your previous team",resDocHint:"The letter or form showing your resignation from your previous team was accepted.",
-sign:"Type your full name as your signature",agreeP:"I have read the player membership form above and pledge to abide by all its terms. If I am under 18, my parent or guardian has agreed on my behalf.",
+sign:"Type your name as your signature (max 20 characters)",agreeP:"I have read the player membership form above and pledge to abide by all its terms. If I am under 18, my parent or guardian has agreed on my behalf.",
 agreeS:"I have read the management membership form above and pledge to abide by all its terms.",
 back:"Back",next:"Continue",submit:"Sign & submit",sending:"Uploading and submitting…",
 cTitleP:"Player Membership Form",cTitleS:"Management Membership Form",cSubP:"Ahli Al-Sifah Team — player undertaking",cSubS:"Ahli Al-Sifah Team — management member undertaking",
@@ -107,7 +107,7 @@ howTitle:"How it works",how1:"Choose Player or Management, and whether you are a
 noLogin:"No account or login needed.",
 doneTitle:"Application submitted!",doneSub:"Keep this code to check your status and download your contract later:",copyCode:"Copy code",pdfMine:"Download my contract (PDF)",another:"Submit another application",
 eKind:"Choose Player or Management.",eMem:"Choose your membership status.",ePrev:"Enter the name of your previous team.",eName:"Enter your full name.",ePos:"Choose your playing position.",eRole:"Choose your management role.",ePhone:"Enter a valid contact number.",eId:"Enter your ID card or passport number.",ePhoto:"Add your photo.",eIdDoc:"Upload a copy of your ID card or passport.",eRes:"Upload the resignation document from your previous team.",eBig:"That file is larger than 10 MB.",eType:"Use a photo (JPG/PNG) or a PDF.",eSign:"Type your name as your signature.",eAgree:"Tick the box to agree to the contract.",
-eDupPhone:"This phone number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupId:"This ID / passport number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupBoth:"This phone number and ID number are already registered. Each person can register only once.",checking:"Checking…",eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That photo couldn't be read. Try a JPG or PNG.",
+eDupPhone:"This phone number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupId:"This ID / passport number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupBoth:"This phone number and ID number are already registered. Each person can register only once.",checking:"Checking…",editBtn:"Edit",editTitle:n=>`Edit details — ${n}`,sigName:"Signature name (max 20 characters)",eSave:"Save changes",eSaved:"Details updated.",eSignNeed:"Enter a signature name (up to 20 characters).",pAppr:"APPROVED",presName:"Mubarak Said Aljabri",presTitle:"Team President",pApprOn:d=>`Approved ${d}`,eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That photo couldn't be read. Try a JPG or PNG.",
 chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
 stOk:"Approved",stWait:"Waiting for approval",submittedOn:"Submitted",
 approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
@@ -132,7 +132,7 @@ edHelp:"Write one term per line. Start a line with a short heading and a colon t
 edSave:"Publish new version",edReset:"Discard changes",edNeed:"Add at least one term.",edSaved:v=>`Published as version ${v}.`,edOwner:"Only the owner can change the contracts.",
 edCurrent:(v,d)=>`Current version ${v}${d?" · published "+d:" · built-in"}`,
 admTitle:"Admins",admSub:"The person first creates an account on this page (Admin → Create admin account) with a username and password. Then add their username here.",admAdd:"Add admin",admNoUser:"No account with that username yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
-log:{invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
+log:{edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
 logEmpty:"No activity yet.",cVer:(k,v)=>`${k} contract v${v}`,someone:"An admin",
 footer:"Ahli Al-Sifah Team · since 2010",
 noCfg:"Setup needed: add your Supabase URL and key in config.js (see README).",loadErr:"Couldn't load the team data. Check your connection.",
@@ -156,7 +156,7 @@ privHint:"رقم التواصل ورقم البطاقة والمستندات ل�
 docsHint:"صورة أو ملف PDF بحجم أقصاه 10 ميجابايت لكل ملف. لا يفتح هذه الملفات إلا إدارة الفريق.",
 idCopy:"نسخة البطاقة الشخصية أو الجواز",idCopyHint:"الوجه الأمامي، بحيث يظهر الاسم والرقم بوضوح.",
 resDoc:"مستند الاستقالة / إخلاء الطرف من الفريق السابق",resDocHint:"الخطاب أو الاستمارة التي تثبت قبول استقالتك من فريقك السابق.",
-sign:"اكتب اسمك الكامل كتوقيع",agreeP:"اطلعت على استمارة انتساب اللاعب أعلاه وأتعهد بالتقيد بجميع شروطها، وإذا كان عمري أقل من 18 عامًا فقد وافق ولي أمري نيابةً عني.",
+sign:"اكتب اسمك كتوقيع (20 حرفًا كحد أقصى)",agreeP:"اطلعت على استمارة انتساب اللاعب أعلاه وأتعهد بالتقيد بجميع شروطها، وإذا كان عمري أقل من 18 عامًا فقد وافق ولي أمري نيابةً عني.",
 agreeS:"اطلعت على استمارة انتساب الإدارة أعلاه وأتعهد بالتقيد بجميع شروطها.",
 back:"رجوع",next:"متابعة",submit:"وقّع وأرسل",sending:"جارٍ رفع الملفات والإرسال…",
 cTitleP:"استمارة انتساب لاعب",cTitleS:"استمارة انتساب عضو إدارة",cSubP:"فريق أهلي السيفة — تعهد اللاعب",cSubS:"فريق أهلي السيفة — تعهد عضو الإدارة",
@@ -165,7 +165,7 @@ howTitle:"طريقة التسجيل",how1:"اختر لاعب أو عضو إدا�
 noLogin:"لا تحتاج إلى حساب أو تسجيل دخول.",
 doneTitle:"تم إرسال طلبك!",doneSub:"احتفظ بهذا الرمز لمتابعة حالة طلبك وتنزيل عقدك لاحقًا:",copyCode:"نسخ الرمز",pdfMine:"تنزيل عقدي (PDF)",another:"تقديم طلب آخر",
 eKind:"اختر لاعب أو عضو إدارة.",eMem:"اختر حالة عضويتك.",ePrev:"أدخل اسم فريقك السابق.",eName:"أدخل اسمك الكامل.",ePos:"اختر مركز لعبك.",eRole:"اختر منصبك الإداري.",ePhone:"أدخل رقم تواصل صحيحًا.",eId:"أدخل رقم البطاقة الشخصية أو الجواز.",ePhoto:"أضف صورتك.",eIdDoc:"ارفع نسخة من البطاقة الشخصية أو الجواز.",eRes:"ارفع مستند الاستقالة من فريقك السابق.",eBig:"حجم الملف أكبر من 10 ميجابايت.",eType:"استخدم صورة (JPG/PNG) أو ملف PDF.",eSign:"اكتب اسمك كتوقيع.",eAgree:"ضع علامة للموافقة على العقد.",
-eDupPhone:"رقم الهاتف هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupId:"رقم البطاقة / الجواز هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupBoth:"رقم الهاتف ورقم البطاقة مسجّلان مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط.",checking:"جارٍ التحقق…",eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.",photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.",
+eDupPhone:"رقم الهاتف هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupId:"رقم البطاقة / الجواز هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupBoth:"رقم الهاتف ورقم البطاقة مسجّلان مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط.",checking:"جارٍ التحقق…",editBtn:"تعديل",editTitle:n=>`تعديل بيانات — ${n}`,sigName:"اسم التوقيع (20 حرفًا كحد أقصى)",eSave:"حفظ التعديلات",eSaved:"تم تحديث البيانات.",eSignNeed:"أدخل اسم التوقيع (حتى 20 حرفًا).",pAppr:"تاريخ الاعتماد",presName:"مبارك سعيد الجابري",presTitle:"رئيس الفريق",pApprOn:d=>`اعتُمد بتاريخ ${d}`,eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.",photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.",
 chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
 stOk:"معتمد",stWait:"بانتظار الاعتماد",submittedOn:"أُرسل في",
 approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
@@ -190,7 +190,7 @@ edHelp:"اكتب كل بند في سطر مستقل. لجعل عنوان الب�
 edSave:"نشر إصدار جديد",edReset:"تجاهل التعديلات",edNeed:"أضف بندًا واحدًا على الأقل.",edSaved:v=>`تم النشر كإصدار ${v}.`,edOwner:"فقط المالك يمكنه تعديل العقود.",
 edCurrent:(v,d)=>`الإصدار الحالي ${v}${d?" · نُشر "+d:" · الإصدار الأساسي"}`,
 admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حسابًا من هذه الصفحة (الإدارة ← إنشاء حساب مشرف) باسم مستخدم وكلمة مرور، ثم أضف اسم المستخدم هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا الاسم بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
-log:{invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
+log:{edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
 logEmpty:"لا يوجد نشاط بعد.",cVer:(k,v)=>`عقد ${k} الإصدار ${v}`,someone:"أحد المشرفين",
 footer:"فريق أهلي السيفة · منذ 2010",
 noCfg:"يلزم الإعداد: أضف رابط Supabase والمفتاح في ملف config.js (راجع README).",loadErr:"تعذّر تحميل بيانات الفريق. تحقق من الاتصال.",
@@ -416,7 +416,7 @@ async function submit() {
     const row = { id, ref, kind: k, membership: mem, previous_team: mem === "transfer" ? $("fPrev").value.trim() : null,
       name: $("fName").value.trim(), position: st ? null : $("fPos").value, role: st ? $("fRole").value : null,
       phone: toLatin($("fPhone").value.trim()), id_number: toLatin($("fId").value.trim()),
-      photo_path, id_doc_path, resignation_doc_path, signed_name: $("fSign").value.trim(), signed_at: new Date().toISOString(),
+      photo_path, id_doc_path, resignation_doc_path, signed_name: $("fSign").value.trim().slice(0, 20), signed_at: new Date().toISOString(),
       terms_version: curV(k), lang: LANG, invite_code: S.invite };
     const { error } = await sb.from("members").insert(row);
     if (error) throw error;
@@ -554,6 +554,7 @@ function renderReq() {
       <button data-a="ap" data-id="${esc(m.id)}" class="${okd ? "ghost" : ""}">${esc(okd ? T("unapprove") : T("approve"))}</button>
       ${m.id_doc_path ? `<button data-a="doc" data-p="${esc(m.id_doc_path)}" class="ghost">${esc(T("idDocBtn"))}</button>` : ""}
       ${m.resignation_doc_path ? `<button data-a="doc" data-p="${esc(m.resignation_doc_path)}" class="ghost">${esc(T("resDocBtn"))}</button>` : ""}
+      <button data-a="edit" data-id="${esc(m.id)}" class="ghost">${esc(T("editBtn"))}</button>
       <button data-a="pdf" data-id="${esc(m.id)}" class="ghost">${esc(T("contractPdf"))}</button>
       <button data-a="rm" data-id="${esc(m.id)}" class="dan">${esc(T("remove"))}</button>
     </div></div>`;
@@ -573,6 +574,7 @@ $("aRows").addEventListener("click", async e => {
   }
   const m = S.members.find(x => x.id === b.dataset.id); if (!m) return;
   if (a === "pdf") return contractPdf(m, msg);
+  if (a === "edit") return openEdit(m);
   if (a === "rm" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure"); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = T("remove"); } }, 4000); return; }
   b.disabled = true;
   try {
@@ -593,6 +595,37 @@ $("aRows").addEventListener("click", async e => {
   } catch (x) { console.error(x); msg.textContent = T("notAllowed"); msg.classList.add("err"); b.disabled = false; }
 });
 $("aRoster").addEventListener("click", () => rosterPdf($("aMsg")));
+
+/* edit member details (admin) */
+function openEdit(m) {
+  S.editId = m.id; const st = isStaff(m);
+  $("editTitle").textContent = T("editTitle")(m.name);
+  $("ePos").innerHTML = $("fPos").innerHTML; $("eRole").innerHTML = $("fRole").innerHTML;
+  $("eName").value = m.name || ""; $("ePos").value = m.position || ""; $("eRole").value = m.role || "";
+  $("ePhone").value = m.phone || ""; $("eId").value = m.id_number || ""; $("ePrev").value = m.previous_team || ""; $("eSign").value = (m.signed_name || "").slice(0, 20);
+  $("ePosW").hidden = st; $("eRoleW").hidden = !st; $("ePrevW").hidden = m.membership !== "transfer";
+  $("eMsg").textContent = ""; $("editBox").hidden = false;
+  $("editBox").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("eCancel").addEventListener("click", () => { $("editBox").hidden = true; S.editId = null; });
+$("eSave").addEventListener("click", async () => {
+  const m = S.members.find(x => x.id === S.editId), msg = $("eMsg"); msg.className = "msg";
+  if (!m) return;
+  const st = isStaff(m), name = $("eName").value.trim(), phone = toLatin($("ePhone").value.trim()), idn = toLatin($("eId").value.trim()), sign = $("eSign").value.trim().slice(0, 20);
+  const err = name.length < 2 ? "eName" : (!st && !$("ePos").value) ? "ePos" : (st && !$("eRole").value) ? "eRole" : !/^[+\d][\d\s-]{6,}$/.test(phone) ? "ePhone" : idn.length < 4 ? "eId" : !sign ? "eSignNeed" : (m.membership === "transfer" && !$("ePrev").value.trim()) ? "ePrev" : "";
+  if (err) { msg.textContent = T(err); msg.classList.add("err"); return; }
+  const patch = { name, phone, id_number: idn, signed_name: sign, position: st ? null : $("ePos").value, role: st ? $("eRole").value : null };
+  if (m.membership === "transfer") patch.previous_team = $("ePrev").value.trim();
+  const b = $("eSave"); b.disabled = true;
+  try {
+    const { error } = await sb.from("members").update(patch).eq("id", m.id);
+    if (error) { msg.textContent = T(error.code === "23505" ? (/phone/.test(error.message || "") ? "eDupPhone" : "eDupId") : "notAllowed"); msg.classList.add("err"); return; }
+    await addLog("edit", m.id, name);
+    await loadAdmin(); await loadPublic(); render();
+    msg.textContent = T("eSaved"); msg.classList.add("ok");
+    setTimeout(() => { $("editBox").hidden = true; S.editId = null; }, 1200);
+  } finally { b.disabled = false; }
+});
 
 /* invite links (admin) */
 const invStatus = v => v.revoked ? "invRevoked" : new Date(v.expires_at) <= new Date() ? "invExpired" : (v.max_uses && v.uses >= v.max_uses) ? "invFull" : "invActive";
@@ -720,7 +753,7 @@ $("admRows").addEventListener("click", async e => {
 /* activity */
 function renderLog() {
   if (!S.logs.length) { $("logRows").innerHTML = `<div class="empty">${esc(T("logEmpty"))}</div>`; return; }
-  const ic = { invite: ["＋", "t"], revoke: ["⊘", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
+  const ic = { edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
   $("logRows").innerHTML = S.logs.map(l => {
     const f = T("log")[l.type]; if (!f) return "";
     let tgt = l.target_name || "—";
@@ -777,12 +810,12 @@ async function contractPdf(mb, m) {
   const st = isStaff(mb), C = contractOf(mb), plT = pledgeL(C), tl = termsL(C), title = T(st ? "cTitleS" : "cTitleP");
   const bm = await photoBM(mb), pages = []; let P = page(), x = P.x; pages.push(P);
   head(x, title);
-  cover(x, bm, M, 300, 240, 300); x.strokeStyle = "#ffcf3a"; x.lineWidth = 6; x.strokeRect(X(M, 240), 300, 240, 300);
+  cover(x, bm, M, 290, 210, 262); x.strokeStyle = "#ffcf3a"; x.lineWidth = 6; x.strokeRect(X(M, 210), 290, 210, 262);
   const okd = mb.status === "approved";
-  const rows = [["pName", mb.name], [st ? "pRole" : "pPos", subOf(mb)], ["pMem", memName(mb.membership) + (mb.previous_team ? ` (${mb.previous_team})` : "")], ["pContact", mb.phone || "—", 1], ["pId", mb.id_number || "—", 1], ["pReg", fmtD(mb.created_at)], ["pRef", mb.ref || "—", 1]];
-  rows.forEach((r, i) => { const Y = 328 + i * 42; txt(x, T(r[0]), 380, Y, `600 19px ${FB()}`, "#6b8574"); txt(x, r[1] || "—", 600, Y, `600 25px ${FB()}`, null, r[2]); });
-  const BF = `400 22px ${FB()}`, LH = AR() ? 34 : 30, W = PW - 2 * M, BOT = PH - 105;
-  let y = 650;
+  const rows = [["pName", mb.name], [st ? "pRole" : "pPos", subOf(mb)], ["pContact", mb.phone || "—", 1], ["pId", mb.id_number || "—", 1], okd ? ["pAppr", fmtD(mb.decided_at)] : ["pReg", fmtD(mb.created_at)], ["pStatus", okd ? T("pApproved") : T("pPending")]];
+  rows.forEach((r, i) => { const Y = 320 + i * 44; txt(x, T(r[0]), 380, Y, `600 19px ${FB()}`, "#6b8574"); txt(x, r[1] || "—", 600, Y, `600 25px ${FB()}`, null, r[2]); });
+  const BF = `400 21px ${FB()}`, LH = AR() ? 31 : 27, W = PW - 2 * M, BOT = PH - 94;
+  let y = 580;
   const need = h => { if (y + h > BOT) { P = page(); x = P.x; pages.push(P); head(x, title); y = 310; } };
   if (plT) {
     const pl = lines(x, plT, W - 40, `500 22px ${FB()}`);
@@ -790,15 +823,23 @@ async function contractPdf(mb, m) {
     pl.forEach((l, i) => txt(x, l, M + 24, y + i * LH, `500 22px ${FB()}`, "#04301a")); y += pl.length * LH + 36;
   }
   need(60); txt(x, T(st ? "termsAddS" : "termsAddP"), M, y, `800 34px ${FH()}`, "#0b7a3e"); y += 46;
-  tl.forEach((t, i) => { const ls = lines(x, termLine(t, i), W, BF); need(ls.length * LH + 8); ls.forEach(l => { txt(x, l, M, y, BF); y += LH; }); y += 8; });
-  y += 14; need(205);
-  x.fillStyle = "#f3f7f2"; x.fillRect(M, y, W, 195);
+  tl.forEach((t, i) => { const ls = lines(x, termLine(t, i), W, BF); need(ls.length * LH + 4); ls.forEach(l => { txt(x, l, M, y, BF); y += LH; }); y += 4; });
+  y += 6; need(196);
+  x.fillStyle = "#f3f7f2"; x.fillRect(M, y, W, 194);
+  x.fillStyle = "#dce7df"; x.fillRect(PW / 2 - 1, y + 18, 2, 158);
   txt(x, T(st ? "pSig" : "pSigP"), M + 30, y + 45, `600 20px ${FB()}`, "#6b8574");
-  txt(x, mb.signed_name || "", M + 30, y + 100, `italic 600 42px ${FB()}`, "#04301a");
-  txt(x, T("pSigned") + fmtD(mb.signed_at), M + 30, y + 150, `400 22px ${FB()}`);
+  txt(x, String(mb.signed_name || "").slice(0, 20), M + 30, y + 100, `italic 600 40px ${FB()}`, "#04301a");
+  txt(x, T("pSigned") + fmtD(mb.signed_at), M + 30, y + 152, `400 22px ${FB()}`);
   txt(x, T("pClub"), PW / 2 + 40, y + 45, `600 20px ${FB()}`, "#6b8574");
-  txt(x, okd && mb.decided_by_name ? T("pApprovedBy")(mb.decided_by_name, fmtD(mb.decided_at)) : T("pSigLine"), PW / 2 + 40, y + 100, `600 ${okd ? 22 : 28}px ${FB()}`, "#04301a");
-  txt(x, T("pDateLine"), PW / 2 + 40, y + 150, `400 22px ${FB()}`);
+  if (okd) {
+    if (LOGO) { const sh = 150, sw = sh * LOGO.width / LOGO.height, sx = X(PW - M - sw - 25, sw), sy = y + 22; x.save(); x.globalAlpha = .55; x.translate(sx + sw / 2, sy + sh / 2); x.rotate(-0.18); x.drawImage(LOGO, -sw / 2, -sh / 2, sw, sh); x.restore(); }
+    txt(x, T("presName"), PW / 2 + 40, y + 100, `700 28px ${FB()}`, "#04301a");
+    txt(x, T("presTitle"), PW / 2 + 40, y + 138, `600 22px ${FB()}`, "#0b7a3e");
+    txt(x, T("pApprOn")(fmtD(mb.decided_at)), PW / 2 + 40, y + 172, `400 21px ${FB()}`);
+  } else {
+    txt(x, T("pPending"), PW / 2 + 40, y + 100, `600 26px ${FB()}`, "#9a6b00");
+    txt(x, T("pDateLine"), PW / 2 + 40, y + 152, `400 22px ${FB()}`);
+  }
   pages.forEach((Q, i) => foot(Q.x, i + 1, pages.length));
   toPdf(pages, `Ahli-Al-Sifah-${st ? "management" : "player"}-contract${AR() ? "-AR" : ""}-${String(mb.name || "member").replace(/[^\w؀-ۿ]+/g, "-")}.pdf`, m);
 }
