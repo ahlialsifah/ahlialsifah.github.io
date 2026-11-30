@@ -10,7 +10,7 @@
 <meta property="og:image" content="logo.png">
 <meta name="theme-color" content="#04301a">
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://mspcfnxuimnzrqcfbvhi.supabase.co" crossorigin>
+<link rel="preconnect" href="https://keghqtcmofoxqqjdifqo.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -338,7 +338,7 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
             <div class="step" data-s="4">
               <h3 data-t="q4"></h3>
               <div class="terms" id="terms"></div>
-              <label><span data-t="sign"></span><input id="fSign" maxlength="80"></label>
+              <label><span data-t="sign"></span><input id="fSign" maxlength="20"></label>
               <label class="chk"><input type="checkbox" id="fAgree"> <span id="agreeT"></span></label>
             </div>
             <div class="msg" id="fMsg" role="status"></div>
@@ -414,6 +414,14 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
       <div class="seg" id="aTabs"></div>
       <div class="msg" id="aMsg" role="status"></div>
       <div class="apane" id="ap-req">
+        <div class="panel pane" id="editBox" hidden style="margin-bottom:16px">
+          <h3 id="editTitle"></h3>
+          <div class="two"><label><span data-t="name"></span><input id="eName" maxlength="80"></label><label id="ePosW"><span data-t="position"></span><select id="ePos"></select></label><label id="eRoleW" hidden><span data-t="role"></span><select id="eRole"></select></label></div>
+          <div class="two"><label><span data-t="phone"></span><input id="ePhone" type="tel" maxlength="20" style="direction:ltr"></label><label><span data-t="idNo"></span><input id="eId" maxlength="20" style="direction:ltr"></label></div>
+          <div class="two"><label><span data-t="sigName"></span><input id="eSign" maxlength="20"></label><label id="ePrevW"><span data-t="prevTeam"></span><input id="ePrev" maxlength="80"></label></div>
+          <div class="btns"><button type="button" id="eSave" data-t="eSave"></button><button type="button" class="ghost" id="eCancel" data-t="pwCancel"></button></div>
+          <div class="msg" id="eMsg" role="status"></div>
+        </div>
         <div class="tool">
           <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="aq" type="search" autocomplete="off"></div>
           <div class="chips" id="aChips"></div>
