@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -398,7 +398,15 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
     </div>
     <div id="aDesk" hidden>
       <div class="bar"><div><h2 data-t="adminTitle"></h2><p class="who" id="aWho"></p></div>
-        <div class="btns"><button id="aRoster" data-t="rosterPdf"></button><button type="button" class="ghost" id="aRefresh" data-t="refresh"></button><button type="button" class="ghost" id="lOut" data-t="signOut"></button></div>
+        <div class="btns"><button id="aRoster" data-t="rosterPdf"></button><button type="button" class="ghost" id="aRefresh" data-t="refresh"></button><button type="button" class="ghost" id="pwOpen" data-t="pwBtn"></button><button type="button" class="ghost" id="lOut" data-t="signOut"></button></div>
+      </div>
+      <div class="panel pane" id="pwBox" hidden style="max-width:520px;margin-bottom:18px">
+        <h3 data-t="pwTitle"></h3>
+        <label><span data-t="pwCur"></span><input id="pwCur" type="password" autocomplete="current-password" style="direction:ltr"></label>
+        <label><span data-t="pwNew"></span><input id="pwNew" type="password" autocomplete="new-password" style="direction:ltr"></label>
+        <label><span data-t="pwNew2"></span><input id="pwNew2" type="password" autocomplete="new-password" style="direction:ltr"></label>
+        <div class="btns"><button type="button" id="pwSave" data-t="pwSave"></button><button type="button" class="ghost" id="pwCancel" data-t="pwCancel"></button></div>
+        <div class="msg" id="pwMsg" role="status"></div>
       </div>
       <div class="tiles" id="tiles"></div>
       <div class="seg" id="aTabs"></div>
