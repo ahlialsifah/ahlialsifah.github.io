@@ -481,6 +481,15 @@ a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)
           <div class="rows" id="admRows"></div>
         </div>
       </div>
+      <div class="apane" id="ap-roles">
+        <div class="panel pane">
+          <div><h3 data-t="roleTitle"></h3><p class="hint" data-t="roleSub"></p></div>
+          <div class="two"><label><span data-t="roleAr"></span><input id="roleAr" maxlength="40" dir="rtl"></label><label><span data-t="roleEn"></span><input id="roleEn" maxlength="40" dir="ltr"></label></div>
+          <div class="btns"><button type="button" id="roleAdd" data-t="roleAdd"></button></div>
+          <div class="msg" id="roleMsg" role="status"></div>
+        </div>
+        <div class="rows" id="roleRows" style="margin-top:16px"></div>
+      </div>
       <div class="apane" id="ap-log"><div class="rows" id="logRows"></div></div>
     </div>
   </section>
