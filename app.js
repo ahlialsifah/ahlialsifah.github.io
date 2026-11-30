@@ -812,7 +812,11 @@ const X = (x, w = 0) => AR() ? PW - x - w : x;
 let LOGO = null;
 async function loadLogo() { if (LOGO) return LOGO; try { LOGO = await createImageBitmap(await (await fetch("logo.png")).blob()); } catch (e) { LOGO = null; } return LOGO; }
 async function photoBM(m) { if (!m || !m.photo_path) return null; try { return await createImageBitmap(await (await fetch(photoUrl(m.photo_path))).blob()); } catch (e) { return null; } }
-function page() { const c = document.createElement("canvas"); c.width = PW; c.height = PH; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH); x.textBaseline = "alphabetic"; return { c, x }; }
+function page() {
+  const c = document.createElement("canvas"); c.width = PW; c.height = PH; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH);
+  if (LOGO) { const h = 820, w = h * LOGO.width / LOGO.height; x.save(); x.globalAlpha = .06; x.drawImage(LOGO, (PW - w) / 2, (PH - h) / 2 + 90, w, h); x.restore(); }
+  x.textBaseline = "alphabetic"; return { c, x };
+}
 function txt(x, t, lx, Y, font, col, ltr) {
   t = String(t); x.font = font; x.fillStyle = col || "#0a1c11";
   x.direction = !ltr && (AR() || /[؀-ۿ]/.test(t)) ? "rtl" : "ltr";
@@ -831,10 +835,20 @@ function head(x, title) {
 function foot(x, n, of) { x.fillStyle = "#e3ece5"; x.fillRect(M, PH - 90, PW - 2 * M, 2); txt(x, T("pFoot")(n, of), M, PH - 50, `400 20px ${FB()}`, "#6b8574"); }
 function cover(x, bm, lx, Y, W, H) { const px = X(lx, W); if (!bm) { x.fillStyle = "#0b7a3e"; x.fillRect(px, Y, W, H); return; } const r = Math.max(W / bm.width, H / bm.height); x.save(); x.beginPath(); x.rect(px, Y, W, H); x.clip(); x.drawImage(bm, px + (W - bm.width * r) / 2, Y + (H - bm.height * r) / 2, bm.width * r, bm.height * r); x.restore(); }
 let pdfLib = null;
+let SIG = null, STAMP = null, assetsP = null;
+const loadScript = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = s.onerror = () => res(); document.head.appendChild(s); });
+async function bm(src) { try { return await createImageBitmap(await (await fetch(src)).blob()); } catch (e) { return null; } }
+function loadAssets() {
+  if (!assetsP) assetsP = (window.AAS_ASSETS ? Promise.resolve() : loadScript("assets.js?v=1")).then(async () => {
+    const x = window.AAS_ASSETS || {}; [SIG, STAMP] = await Promise.all([x.signature ? bm(x.signature) : null, x.stamp ? bm(x.stamp) : null]);
+  });
+  return assetsP;
+}
 function ensurePdf() {
-  if (window.jspdf) return Promise.resolve();
-  if (!pdfLib) pdfLib = new Promise(res => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = s.onerror = () => res(); document.head.appendChild(s); });
-  return pdfLib;
+  loadAssets();
+  if (window.jspdf) return loadAssets();
+  if (!pdfLib) pdfLib = loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  return Promise.all([pdfLib, loadAssets()]);
 }
 function toPdf(pages, filename, m) {
   if (!window.jspdf) { m.textContent = T("pdfLib"); m.className = "msg err"; return; }
@@ -849,10 +863,10 @@ async function contractPdf(mb, m) {
   const st = isStaff(mb), C = contractOf(mb), plT = pledgeL(C), tl = termsL(C), title = T(st ? "cTitleS" : "cTitleP");
   const bm = await photoBM(mb), pages = []; let P = page(), x = P.x; pages.push(P);
   head(x, title);
-  cover(x, bm, M, 290, 210, 262); x.strokeStyle = "#ffcf3a"; x.lineWidth = 6; x.strokeRect(X(M, 210), 290, 210, 262);
+  cover(x, bm, M, 290, 200, 236); x.strokeStyle = "#ffcf3a"; x.lineWidth = 6; x.strokeRect(X(M, 200), 290, 200, 236);
   const okd = mb.status === "approved";
   const rows = [["pName", mb.name], [st ? "pRole" : "pPos", subOf(mb)], ["pContact", mb.phone || "—", 1], ["pId", mb.id_number || "—", 1], okd ? ["pAppr", fmtD(mb.decided_at)] : ["pReg", fmtD(mb.created_at)], ["pStatus", okd ? T("pApproved") : T("pPending")]];
-  rows.forEach((r, i) => { const Y = 320 + i * 44; txt(x, T(r[0]), 380, Y, `600 19px ${FB()}`, "#6b8574"); txt(x, r[1] || "—", 600, Y, `600 25px ${FB()}`, null, r[2]); });
+  rows.forEach((r, i) => { const Y = 318 + i * 40; txt(x, T(r[0]), 380, Y, `600 19px ${FB()}`, "#6b8574"); txt(x, r[1] || "—", 600, Y, `600 25px ${FB()}`, null, r[2]); });
   const BF = `400 21px ${FB()}`, LH = AR() ? 31 : 27, W = PW - 2 * M, BOT = PH - 94;
   let y = 580;
   const need = h => { if (y + h > BOT) { P = page(); x = P.x; pages.push(P); head(x, title); y = 310; } };
@@ -871,10 +885,11 @@ async function contractPdf(mb, m) {
   txt(x, T("pSigned") + fmtD(mb.signed_at), M + 30, y + 152, `400 22px ${FB()}`);
   txt(x, T("pClub"), PW / 2 + 40, y + 45, `600 20px ${FB()}`, "#6b8574");
   if (okd) {
-    if (LOGO) { const sh = 150, sw = sh * LOGO.width / LOGO.height, sx = X(PW - M - sw - 25, sw), sy = y + 22; x.save(); x.globalAlpha = .55; x.translate(sx + sw / 2, sy + sh / 2); x.rotate(-0.18); x.drawImage(LOGO, -sw / 2, -sh / 2, sw, sh); x.restore(); }
-    txt(x, T("presName"), PW / 2 + 40, y + 100, `700 28px ${FB()}`, "#04301a");
-    txt(x, T("presTitle"), PW / 2 + 40, y + 138, `600 22px ${FB()}`, "#0b7a3e");
-    txt(x, T("pApprOn")(fmtD(mb.decided_at)), PW / 2 + 40, y + 172, `400 21px ${FB()}`);
+    const ST = STAMP || LOGO;
+    if (ST) { const sh = 168, sw = sh * ST.width / ST.height, sx = X(PW - M - sw - 18, sw), sy = y + 14; x.save(); x.globalAlpha = STAMP ? .9 : .55; x.translate(sx + sw / 2, sy + sh / 2); x.rotate(-0.16); x.drawImage(ST, -sw / 2, -sh / 2, sw, sh); x.restore(); }
+    if (SIG) { const gh = 76, gw = gh * SIG.width / SIG.height; x.drawImage(SIG, X(PW / 2 + 36, gw), y + 58, gw, gh); }
+    txt(x, T("presName"), PW / 2 + 40, y + 154, `700 25px ${FB()}`, "#04301a");
+    txt(x, `${T("presTitle")} · ${T("pApprOn")(fmtD(mb.decided_at))}`, PW / 2 + 40, y + 182, `500 19px ${FB()}`, "#0b7a3e");
   } else {
     txt(x, T("pPending"), PW / 2 + 40, y + 100, `600 26px ${FB()}`, "#9a6b00");
     txt(x, T("pDateLine"), PW / 2 + 40, y + 152, `400 22px ${FB()}`);
