@@ -276,3 +276,6 @@ create policy "admins delete member files" on storage.objects for delete to auth
 --  select id, email, 'Saleh Aljabri', true from auth.users where email = 'YOUR_USERNAME@users.ahli-alsifah.app'
 --  on conflict (user_id) do update set is_owner = true;
 -- =====================================================================
+
+-- ---------- admins can permanently delete invite links ----------
+grant delete on public.invites to authenticated;
