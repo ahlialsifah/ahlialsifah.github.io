@@ -209,11 +209,12 @@ drop policy if exists "admins write activity" on public.activity;
 create policy "admins read activity"  on public.activity for select to authenticated using (public.is_admin());
 create policy "admins write activity" on public.activity for insert to authenticated with check (public.is_admin() and by_user = auth.uid());
 
--- ---------- public squad (approved members only, no private fields) ----------
+-- ---------- squad list (approved members only, no private fields; admins only) ----------
 create or replace view public.public_squad as
   select id, kind, name, position, role, photo_path, decided_at
-  from public.members where status = 'approved';
-grant select on public.public_squad to anon, authenticated;
+  from public.members where status = 'approved' and public.is_admin();
+revoke select on public.public_squad from anon;
+grant select on public.public_squad to authenticated;
 
 -- ---------- functions the website calls ----------
 -- A member checks their own application with the code they were given.
