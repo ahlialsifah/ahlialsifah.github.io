@@ -274,8 +274,10 @@ function applyLang() {
 }
 $("lang").addEventListener("click", () => { LANG = AR() ? "en" : "ar"; try { localStorage.setItem("aas-lang", LANG); } catch (e) {} applyLang(); });
 function show() {
-  let v = (location.hash || "#roster").slice(1);
-  if (!["roster","join","check","admin"].includes(v)) v = "roster";
+  const adm = !!S.me.admin;
+  $("navRoster").hidden = !adm; $("navAdminLink").hidden = !!S.invLink && !adm;
+  let v = (location.hash || "").slice(1);
+  if (!["roster","join","check","admin"].includes(v) || (v === "roster" && !adm)) v = adm ? "roster" : "join";
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
 }
@@ -294,6 +296,7 @@ function renderHero() {
   const pend = S.me.admin ? S.members.filter(m => m.status === "pending").length : 0;
   $("kPendBox").hidden = !pend; count($("kW"), pend);
   $("navDot").hidden = !pend; $("navDot").textContent = pend;
+  $("kpis").hidden = !S.me.admin;
 }
 function renderRoster() {
   const all = S.squad, q = S.q.toLowerCase();
@@ -478,7 +481,7 @@ async function loadAdmin() {
   S.members = m.data || []; S.logs = l.data || []; S.admins = a.data || []; S.invites = inv.data || [];
 }
 async function onAuth(session) {
-  S.session = session; await refreshMe(); await loadAdmin(); render();
+  S.session = session; await refreshMe(); await Promise.all([loadAdmin(), loadPublic()]); render();
 }
 function loginMsg(k, err) { const m = $("lMsg"); m.textContent = T(k); m.className = "msg" + (err ? " err" : " ok"); }
 $("lIn").addEventListener("click", async () => {
@@ -940,14 +943,14 @@ async function rosterPdf(m) {
 /* ---------- data ---------- */
 async function loadPublic() {
   const [sq, ct, rl] = await Promise.all([
-    sb.from("public_squad").select("*"),
+    S.me.admin ? sb.from("public_squad").select("*") : Promise.resolve({ data: [], error: null }),
     sb.from("contracts").select("*").order("version"),
     sb.from("roles").select("*")
   ]);
   if (rl && !rl.error && rl.data) S.roles = rl.data;
   if (sq.error) { if (!S.squad.length) status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
   if (!ct.error) S.contracts = ct.data || [];
-  try { localStorage.setItem("aas-cache", JSON.stringify({ squad: S.squad, contracts: S.contracts, roles: S.roles })); } catch (e) {}
+  try { localStorage.setItem("aas-cache", JSON.stringify({ contracts: S.contracts, roles: S.roles })); } catch (e) {}
 }
 async function checkInvite() {
   if (!S.invite) { S.inviteInfo = null; return; }
@@ -958,9 +961,10 @@ async function checkInvite() {
 async function init() {
   applyLang();
   if (!ok) { status("noCfg"); render(); return; }
+  try { S.invLink = !!new URLSearchParams(location.search).get("i"); } catch (e) {}
   try { S.invite = (new URLSearchParams(location.search).get("i") || localStorage.getItem("aas-invite") || "").toUpperCase().replace(/[^A-Z0-9]/g, "") || null; } catch (e) { S.invite = null; }
   try { const r = localStorage.getItem("aas-ref"); if (r) $("chkCode").value = r; } catch (e) {}
-  try { const c = JSON.parse(localStorage.getItem("aas-cache") || "null"); if (c) { S.squad = c.squad || []; S.contracts = c.contracts || []; S.roles = c.roles || []; render(); } } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem("aas-cache") || "null"); if (c) { S.contracts = c.contracts || []; S.roles = c.roles || []; render(); } } catch (e) {}
   const session = sb.auth.getSession();
   await Promise.all([checkInvite(), loadPublic()]); render();
   const { data } = await session;
