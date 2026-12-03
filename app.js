@@ -123,7 +123,7 @@ notAllowed:"That change wasn't allowed.",
 invTitle:"Create an invite link",invSub:"Only people with a valid invite link can register. Choose how long the link works, then send it on WhatsApp.",
 invExp:"Link expires after",invDate:"Expiry date and time",invMax:"Maximum sign-ups (optional)",invNote:"Note (optional, e.g. Players 2026)",invCreate:"Create invite link",invCreated:"Invite link created.",invList:"Invite links",invNone:"No invite links yet.",
 invDays:{1:"1 day",3:"3 days",7:"7 days",14:"14 days",30:"30 days",c:"Choose a date…"},invBadDate:"Choose an expiry date in the future.",
-invActive:"Active",invExpired:"Expired",invRevoked:"Revoked",invFull:"Full",invExpires:d=>`Expires ${d}`,invExpiredOn:d=>`Expired ${d}`,invUses:(u,m)=>m?`${u} of ${m} sign-ups`:`${u} sign-ups`,invRevoke:"Revoke",invShareBtn:"Share",
+invActive:"Active",invExpired:"Expired",invRevoked:"Revoked",invFull:"Full",invExpires:d=>`Expires ${d}`,invExpiredOn:d=>`Expired ${d}`,invUses:(u,m)=>m?`${u} of ${m} sign-ups`:`${u} sign-ups`,invRevoke:"Revoke",invShareBtn:"Share",invDelete:"Delete",invDelSure:"Tap again to delete permanently",invDeleted:"Invite link deleted permanently.",confirmMsg:"Confirm message",editMsg:"Edit message",msgConfirmed:"Message confirmed. You can share it now.",msgNeedConfirm:"Review the message and edit it if needed, then press Confirm message to enable sharing.",msgNoLink:"The message must include the link. Add it back before confirming.",
 lockNoT:"Registration is by invitation",lockNoD:"Open the invite link the team management sent you. If you don't have one, ask the management for a link.",lockExpT:"This invite link has expired",lockExpD:"Ask the team management to send you a new invite link.",inviteOk:d=>`Your invite link is valid until ${d}.`,
 invLinkL:"Team link",copyLink:"Copy link",copied:"Copied!",copyFail:"Couldn't copy. Select the text and copy it manually.",invMsgL:"Message (you can edit it)",copyMsg:"Copy message",whatsapp:"Send on WhatsApp",email2:"Send by email",
 invMsg:(l,d)=>`Ahli Al-Sifah Team — membership registration\n\nThis link works until ${d}. Open the link, choose Player or Management, fill in your details, upload a copy of your ID (and your resignation document if you come from another team) and sign the membership form:\n${l}\n\nفريق أهلي السيفة — التسجيل في الفريق\nافتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب.`,
@@ -132,7 +132,7 @@ edHelp:"Write one term per line. Start a line with a short heading and a colon t
 edSave:"Publish new version",edReset:"Discard changes",edNeed:"Add at least one term.",edSaved:v=>`Published as version ${v}.`,edOwner:"Only the owner can change the contracts.",
 edCurrent:(v,d)=>`Current version ${v}${d?" · published "+d:" · built-in"}`,
 admTitle:"Admins",admSub:"The person first creates an account on this page (Admin → Create admin account) with a username and password. Then add their username here.",admAdd:"Add admin",admNoUser:"No account with that username yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
-log:{roleAdd:(b,t)=>`${b} added the role ${t}`,roleRemove:(b,t)=>`${b} removed the role ${t}`,roleRestore:(b,t)=>`${b} restored the role ${t}`,edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
+log:{roleAdd:(b,t)=>`${b} added the role ${t}`,roleRemove:(b,t)=>`${b} removed the role ${t}`,roleRestore:(b,t)=>`${b} restored the role ${t}`,edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,delinv:(b,t)=>`${b} deleted invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
 logEmpty:"No activity yet.",cVer:(k,v)=>`${k} contract v${v}`,someone:"An admin",
 footer:"Ahli Al-Sifah Team · since 2010",
 noCfg:"Setup needed: add your Supabase URL and key in config.js (see README).",loadErr:"Couldn't load the team data. Check your connection.",
@@ -181,7 +181,7 @@ notAllowed:"هذا التغيير غير مسموح.",
 invTitle:"إنشاء رابط دعوة",invSub:"لا يمكن التسجيل إلا عبر رابط دعوة صالح. اختر مدة صلاحية الرابط ثم أرسله عبر واتساب.",
 invExp:"تنتهي صلاحية الرابط بعد",invDate:"تاريخ ووقت الانتهاء",invMax:"الحد الأقصى للتسجيلات (اختياري)",invNote:"ملاحظة (اختياري، مثل لاعبو 2026)",invCreate:"إنشاء رابط دعوة",invCreated:"تم إنشاء رابط الدعوة.",invList:"روابط الدعوة",invNone:"لا توجد روابط دعوة بعد.",
 invDays:{1:"يوم واحد",3:"3 أيام",7:"7 أيام",14:"14 يومًا",30:"30 يومًا",c:"اختر تاريخًا…"},invBadDate:"اختر تاريخ انتهاء في المستقبل.",
-invActive:"فعّال",invExpired:"منتهي",invRevoked:"ملغى",invFull:"مكتمل",invExpires:d=>`ينتهي ${d}`,invExpiredOn:d=>`انتهى ${d}`,invUses:(u,m)=>m?`${u} من ${m} تسجيل`:`${u} تسجيل`,invRevoke:"إلغاء الرابط",invShareBtn:"مشاركة",
+invActive:"فعّال",invExpired:"منتهي",invRevoked:"ملغى",invFull:"مكتمل",invExpires:d=>`ينتهي ${d}`,invExpiredOn:d=>`انتهى ${d}`,invUses:(u,m)=>m?`${u} من ${m} تسجيل`:`${u} تسجيل`,invRevoke:"إلغاء الرابط",invShareBtn:"مشاركة",invDelete:"حذف نهائي",invDelSure:"اضغط مجددًا للحذف النهائي",invDeleted:"تم حذف رابط الدعوة نهائيًا.",confirmMsg:"تأكيد الرسالة",editMsg:"تعديل الرسالة",msgConfirmed:"تم تأكيد الرسالة، يمكنك مشاركتها الآن.",msgNeedConfirm:"راجع الرسالة وعدّلها إن لزم، ثم اضغط «تأكيد الرسالة» لتفعيل المشاركة.",msgNoLink:"يجب أن تحتوي الرسالة على الرابط. أعد إضافته قبل التأكيد.",
 lockNoT:"التسجيل بالدعوة فقط",lockNoD:"افتح رابط الدعوة الذي أرسلته لك إدارة الفريق. إذا لم يكن لديك رابط، اطلبه من الإدارة.",lockExpT:"انتهت صلاحية رابط الدعوة",lockExpD:"اطلب من إدارة الفريق إرسال رابط دعوة جديد.",inviteOk:d=>`رابط الدعوة صالح حتى ${d}.`,
 invLinkL:"رابط الفريق",copyLink:"نسخ الرابط",copied:"تم النسخ!",copyFail:"تعذّر النسخ. حدّد النص وانسخه يدويًا.",invMsgL:"الرسالة (يمكنك تعديلها)",copyMsg:"نسخ الرسالة",whatsapp:"إرسال عبر واتساب",email2:"إرسال بالبريد",
 invMsg:(l,d)=>`فريق أهلي السيفة — التسجيل في الفريق\n\nهذا الرابط صالح حتى ${d}. افتح الرابط، اختر لاعب أو عضو إدارة، أدخل بياناتك وارفع نسخة البطاقة (ومستند الاستقالة إذا كنت قادمًا من فريق آخر) ووقّع استمارة الانتساب:\n${l}\n\nAhli Al-Sifah Team — open the link, choose Player or Management, upload your ID copy and sign the membership form.`,
@@ -190,7 +190,7 @@ edHelp:"اكتب كل بند في سطر مستقل. لجعل عنوان الب�
 edSave:"نشر إصدار جديد",edReset:"تجاهل التعديلات",edNeed:"أضف بندًا واحدًا على الأقل.",edSaved:v=>`تم النشر كإصدار ${v}.`,edOwner:"فقط المالك يمكنه تعديل العقود.",
 edCurrent:(v,d)=>`الإصدار الحالي ${v}${d?" · نُشر "+d:" · الإصدار الأساسي"}`,
 admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حسابًا من هذه الصفحة (الإدارة ← إنشاء حساب مشرف) باسم مستخدم وكلمة مرور، ثم أضف اسم المستخدم هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا الاسم بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
-log:{roleAdd:(b,t)=>`${b} أضاف المنصب ${t}`,roleRemove:(b,t)=>`${b} حذف المنصب ${t}`,roleRestore:(b,t)=>`${b} استعاد المنصب ${t}`,edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
+log:{roleAdd:(b,t)=>`${b} أضاف المنصب ${t}`,roleRemove:(b,t)=>`${b} حذف المنصب ${t}`,roleRestore:(b,t)=>`${b} استعاد المنصب ${t}`,edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,delinv:(b,t)=>`${b} حذف رابط الدعوة ${t} نهائيًا`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
 logEmpty:"لا يوجد نشاط بعد.",cVer:(k,v)=>`عقد ${k} الإصدار ${v}`,someone:"أحد المشرفين",
 footer:"فريق أهلي السيفة · منذ 2010",
 noCfg:"يلزم الإعداد: أضف رابط Supabase والمفتاح في ملف config.js (راجع README).",loadErr:"تعذّر تحميل بيانات الفريق. تحقق من الاتصال.",
@@ -677,7 +677,7 @@ function renderInvite() {
   if (v) {
     const link = inviteLink(v.code), d = fmtDT(v.expires_at);
     $("invLink").value = link; $("invExpTxt").textContent = T("invExpires")(d);
-    if (!$("invMsg").dataset.edited || $("invMsg").dataset.code !== v.code + LANG) { $("invMsg").value = T("invMsg")(link, d); $("invMsg").dataset.code = v.code + LANG; $("invMsg").dataset.edited = ""; }
+    if (!$("invMsg").dataset.edited || $("invMsg").dataset.code !== v.code + LANG) { $("invMsg").value = T("invMsg")(link, d); $("invMsg").dataset.code = v.code + LANG; $("invMsg").dataset.edited = ""; S.msgOk = false; }
     setShare();
   }
   if (!S.invites.length) { $("invRows").innerHTML = `<div class="empty">${esc(T("invNone"))}</div>`; return; }
@@ -686,16 +686,28 @@ function renderInvite() {
     return `<div class="row${act ? "" : " pendrow"}"><div class="av" style="font-size:14px">${act ? "✓" : "✕"}</div>
       <div><b class="ltr">${esc(v.code)}</b><span class="tag${act ? "" : " p"}">${esc(T(st))}</span>${v.note ? ` <span class="tag s">${esc(v.note)}</span>` : ""}
       <div class="meta">${esc((st === "invExpired" ? T("invExpiredOn") : T("invExpires"))(fmtDT(v.expires_at)))} · ${esc(T("invUses")(v.uses || 0, v.max_uses))}${v.created_by_name ? " · " + esc(v.created_by_name) : ""}</div></div>
-      <div class="acts">${act ? `<button data-inv="share" data-c="${esc(v.code)}">${esc(T("invShareBtn"))}</button><button class="dan" data-inv="revoke" data-c="${esc(v.code)}">${esc(T("invRevoke"))}</button>` : ""}</div></div>`;
+      <div class="acts">${act ? `<button data-inv="share" data-c="${esc(v.code)}">${esc(T("invShareBtn"))}</button><button class="ghost" data-inv="revoke" data-c="${esc(v.code)}">${esc(T("invRevoke"))}</button>` : ""}<button class="dan" data-inv="del" data-c="${esc(v.code)}">${esc(T("invDelete"))}</button></div></div>`;
   }).join("");
 }
 function setShare() {
-  const m = $("invMsg").value;
-  $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(m);
-  $("mailBtn").href = "mailto:?subject=" + encodeURIComponent(T("club")) + "&body=" + encodeURIComponent(m);
+  const m = $("invMsg").value, ok = !!S.msgOk;
+  for (const a of [$("waBtn"), $("mailBtn")]) { a.classList.toggle("off", !ok); a.setAttribute("aria-disabled", ok ? "false" : "true"); a.tabIndex = ok ? 0 : -1; }
+  $("cpMsg").disabled = !ok;
+  if (ok) { $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(m); $("mailBtn").href = "mailto:?subject=" + encodeURIComponent(T("club")) + "&body=" + encodeURIComponent(m); }
+  else { $("waBtn").removeAttribute("href"); $("mailBtn").removeAttribute("href"); }
+  $("invMsg").readOnly = ok;
+  $("msgOkBtn").textContent = T(ok ? "editMsg" : "confirmMsg"); $("msgOkBtn").className = ok ? "ghost" : "";
+  const h = $("msgState"); if (!h.classList.contains("err") || ok) { h.textContent = T(ok ? "msgConfirmed" : "msgNeedConfirm"); h.className = "msg" + (ok ? " ok" : ""); }
 }
+$("msgOkBtn").addEventListener("click", () => {
+  const h = $("msgState");
+  if (S.msgOk) { S.msgOk = false; setShare(); $("invMsg").focus(); return; }
+  if (!$("invMsg").value.includes($("invLink").value)) { h.textContent = T("msgNoLink"); h.className = "msg err"; return; }
+  h.className = "msg"; S.msgOk = true; setShare();
+});
+for (const id of ["waBtn", "mailBtn"]) $(id).addEventListener("click", e => { if (!S.msgOk) { e.preventDefault(); const h = $("msgState"); h.textContent = T("msgNeedConfirm"); h.className = "msg err"; } });
 $("invDays").addEventListener("change", () => { $("invDateWrap").hidden = $("invDays").value !== "c"; });
-$("invMsg").addEventListener("input", () => { $("invMsg").dataset.edited = "1"; setShare(); });
+$("invMsg").addEventListener("input", () => { $("invMsg").dataset.edited = "1"; S.msgOk = false; $("msgState").className = "msg"; setShare(); });
 $("cpLink").addEventListener("click", e => { $("invLink").select(); copy($("invLink").value, e.currentTarget, $("aMsg")); });
 $("cpMsg").addEventListener("click", e => copy($("invMsg").value, e.currentTarget, $("aMsg")));
 function newCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(10)); return [...b].map(v => A[v % A.length]).join(""); }
@@ -710,7 +722,7 @@ $("invCreate").addEventListener("click", async () => {
     const { error } = await sb.from("invites").insert({ code, expires_at: exp.toISOString(), max_uses: max > 0 ? max : null, note: note || null, created_by_name: S.me.name });
     if (error) throw error;
     await addLog("invite", null, code);
-    S.invSel = code; $("invMax").value = ""; $("invNote").value = "";
+    S.invSel = code; S.msgOk = false; $("invMsg").dataset.edited = ""; $("invMax").value = ""; $("invNote").value = "";
     m.textContent = T("invCreated"); m.classList.add("ok");
     await loadAdmin(); render();
     $("invShare").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -720,12 +732,14 @@ $("invCreate").addEventListener("click", async () => {
 $("invRows").addEventListener("click", async e => {
   const b = e.target.closest("button[data-inv]"); if (!b) return;
   const code = b.dataset.c;
-  if (b.dataset.inv === "share") { S.invSel = code; $("invMsg").dataset.edited = ""; renderInvite(); $("invShare").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure").replace(/remove|للحذف/i, m => m); return; }
+  if (b.dataset.inv === "share") { S.invSel = code; S.msgOk = false; $("invMsg").dataset.edited = ""; renderInvite(); $("invShare").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  const del = b.dataset.inv === "del";
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = del ? T("invDelSure") : T("sure").replace(/remove|للحذف/i, m => m); setTimeout(() => { if (b.isConnected && !b.disabled) { b.dataset.sure = ""; b.textContent = T(del ? "invDelete" : "invRevoke"); } }, 4000); return; }
   b.disabled = true;
-  const { error } = await sb.from("invites").update({ revoked: true }).eq("code", code);
+  const { error } = del ? await sb.from("invites").delete().eq("code", code) : await sb.from("invites").update({ revoked: true }).eq("code", code);
   if (error) { $("aMsg").textContent = T("notAllowed"); $("aMsg").className = "msg err"; b.disabled = false; return; }
-  await addLog("revoke", null, code);
+  await addLog(del ? "delinv" : "revoke", null, code);
+  if (del) { $("invMsgOk").textContent = T("invDeleted"); $("invMsgOk").className = "msg ok"; }
   if (S.invSel === code) S.invSel = null;
   await loadAdmin(); render();
 });
@@ -792,7 +806,7 @@ $("admRows").addEventListener("click", async e => {
 /* activity */
 function renderLog() {
   if (!S.logs.length) { $("logRows").innerHTML = `<div class="empty">${esc(T("logEmpty"))}</div>`; return; }
-  const ic = { roleAdd: ["＋", "t"], roleRemove: ["−", "x"], roleRestore: ["↺", "a"], edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
+  const ic = { roleAdd: ["＋", "t"], roleRemove: ["−", "x"], roleRestore: ["↺", "a"], edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], delinv: ["🗑", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
   $("logRows").innerHTML = S.logs.map(l => {
     const f = T("log")[l.type]; if (!f) return "";
     let tgt = l.target_name || "—";
