@@ -1,0 +1,10 @@
+{
+  "name": "أهلي السيفة · Ahli Al-Sifah",
+  "short_name": "أهلي السيفة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#04301a",
+  "icons": [{ "src": "logo.png", "sizes": "380x499", "type": "image/png", "purpose": "any" }]
+}
