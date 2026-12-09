@@ -87,7 +87,7 @@ const L = {
 en:{club:"Ahli Al-Sifah Team",clubAlt:"فريق أهلي السيفة",since:"Est. 2010 · Sport · Culture · Volunteering · Community",lang:"العربية",
 navSquad:"Squad",navJoin:"Join the team",navCheck:"My application",navAdmin:"Admin",
 kPlayers:"Players",kStaff:"Management",kGroups:"Positions filled",kPending:"Awaiting approval",
-squadTitle:"The squad",squadSub:"Approved players and management of Ahli Al-Sifah Team.",search:"Search by name…",all:"All",mgmt:"Management",
+squadTitle:"The squad",squadSub:"Approved players and management of Ahli Al-Sifah Team.",search:"Search by name…",all:"All",mgmt:"Management",eKindL:"Type",eKindNote:k=>k==="staff"?"This member will move to Management. Their contract will switch to the current management terms.":"This member will move to Players. Their contract will switch to the current player terms.",
 empty:"No one matches.",emptyAll:"No approved members yet.",pending:"Pending",
 s1:"Membership",s2:"Details",s3:"Documents",s4:"Contract",
 q1:"How are you joining the team?",q1b:"Your membership status",q2:"Your details",q3:"Upload your documents",q4:"Read and sign your contract",
@@ -145,7 +145,7 @@ pRoster:(n,d)=>`Team roster · ${n} members · ${d}`,pMember:"MEMBER",pPosRole:"
 ar:{club:"فريق أهلي السيفة",clubAlt:"Ahli Al-Sifah Team",since:"تأسس 2010 · رياضة · ثقافة · تطوع · مجتمع",lang:"English",
 navSquad:"الفريق",navJoin:"انضم للفريق",navCheck:"طلبي",navAdmin:"الإدارة",
 kPlayers:"لاعب",kStaff:"عضو إدارة",kGroups:"مراكز مكتملة",kPending:"بانتظار الاعتماد",
-squadTitle:"تشكيلة الفريق",squadSub:"اللاعبون وأعضاء الإدارة المعتمدون في فريق أهلي السيفة.",search:"ابحث بالاسم…",all:"الكل",mgmt:"الإدارة",
+squadTitle:"تشكيلة الفريق",squadSub:"اللاعبون وأعضاء الإدارة المعتمدون في فريق أهلي السيفة.",search:"ابحث بالاسم…",all:"الكل",mgmt:"الإدارة",eKindL:"الصفة",eKindNote:k=>k==="staff"?"سينتقل هذا العضو إلى الإدارة، وسيتحوّل عقده إلى بنود الإدارة الحالية.":"سينتقل هذا العضو إلى اللاعبين، وسيتحوّل عقده إلى بنود اللاعبين الحالية.",
 empty:"لا توجد نتائج مطابقة.",emptyAll:"لا يوجد أعضاء معتمدون بعد.",pending:"قيد المراجعة",
 s1:"العضوية",s2:"البيانات",s3:"المستندات",s4:"العقد",
 q1:"بأي صفة تنضم إلى الفريق؟",q1b:"حالة عضويتك",q2:"بياناتك",q3:"ارفع مستنداتك",q4:"اقرأ عقدك ووقّعه",
@@ -747,6 +747,7 @@ function openEdit(m) {
   if (m.role && ![...$("eRole").options].some(o => o.value === m.role)) $("eRole").insertAdjacentHTML("beforeend", `<option value="${esc(m.role)}">${esc(roleName(m.role))}</option>`);
   $("eName").value = m.name || ""; $("ePos").value = m.position || ""; $("eRole").value = m.role || "";
   $("ePhone").value = m.phone || ""; $("eId").value = m.id_number || ""; $("ePrev").value = m.previous_team || ""; $("eSign").value = (m.signed_name || "").slice(0, 20);
+  $("eKind").value = st ? "staff" : "player"; $("eKindNote").textContent = "";
   $("ePosW").hidden = st; $("eRoleW").hidden = !st; $("ePrevW").hidden = m.membership !== "transfer";
   S.ePhotoBlob = null; S.ePhotoSrc = null; $("ePhotoNote").textContent = "";
   if (m.photo_path) $("ePv").innerHTML = imgTag(m); else $("ePv").textContent = T("noPhoto");
@@ -754,6 +755,12 @@ function openEdit(m) {
   $("eMsg").textContent = ""; $("editBox").hidden = false;
   $("editBox").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+$("eKind").addEventListener("change", () => {
+  const m = S.members.find(x => x.id === S.editId); if (!m) return;
+  const k = $("eKind").value, st = k === "staff";
+  $("ePosW").hidden = st; $("eRoleW").hidden = !st;
+  $("eKindNote").textContent = k !== (isStaff(m) ? "staff" : "player") ? T("eKindNote")(k) : "";
+});
 $("eCancel").addEventListener("click", () => { $("editBox").hidden = true; const back = S.cvBack === S.editId && S.editId; S.editId = null; S.ePhotoBlob = null; S.cvBack = null; if (back) { const n = S.members.find(x => x.id === back); if (n) viewContract(n); } });
 async function ePickPhoto(src) {
   const blob = await cropPhoto(src), n = $("ePhotoNote");
@@ -771,11 +778,12 @@ $("ePhotoAdj").addEventListener("click", async () => {
 $("eSave").addEventListener("click", async () => {
   const m = S.members.find(x => x.id === S.editId), msg = $("eMsg"); msg.className = "msg";
   if (!m) return;
-  const st = isStaff(m), name = $("eName").value.trim(), phone = toLatin($("ePhone").value.trim()), idn = toLatin($("eId").value.trim()), sign = $("eSign").value.trim().slice(0, 20);
+  const kind = $("eKind").value === "staff" ? "staff" : "player", st = kind === "staff", name = $("eName").value.trim(), phone = toLatin($("ePhone").value.trim()), idn = toLatin($("eId").value.trim()), sign = $("eSign").value.trim().slice(0, 20);
   const err = name.length < 2 ? "eName" : (!st && !$("ePos").value) ? "ePos" : (st && !$("eRole").value) ? "eRole" : !/^[+\d][\d\s-]{6,}$/.test(phone) ? "ePhone" : idn.length < 4 ? "eId" : !sign ? "eSignNeed" : (m.membership === "transfer" && !$("ePrev").value.trim()) ? "ePrev" : "";
   if (err) { msg.textContent = T(err); msg.classList.add("err"); return; }
   const patch = { name, phone, id_number: idn, signed_name: sign, position: st ? null : $("ePos").value, role: st ? $("eRole").value : null };
   if (m.membership === "transfer") patch.previous_team = $("ePrev").value.trim();
+  if (kind !== m.kind) { patch.kind = kind; patch.terms_version = curV(kind); }
   const b = $("eSave"); b.disabled = true;
   try {
     let newPhoto = null;
