@@ -3,6 +3,8 @@
    Members sign up without an account; only admins sign in. */
 (() => {
 "use strict";
+/* refuse to run inside someone else's frame (clickjacking protection) */
+if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} return; }
 const CFG = window.AAS_CONFIG || {};
 const TERMS_V = 2, STAFF_V = 1;
 const PLEDGE={
@@ -111,7 +113,7 @@ eDupPhone:"This phone number is already registered. Each person can register onl
 chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
 stOk:"Approved",stWait:"Waiting for approval",submittedOn:"Submitted",
 approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
-pwBtn:"Change password",pwTitle:"Change your password",pwCur:"Current password",pwNew:"New password (at least 8 characters)",pwNew2:"Repeat new password",pwSave:"Save new password",pwCancel:"Cancel",pwShort:"The new password must be at least 8 characters.",pwMismatch:"The two new passwords don't match.",pwWrong:"Your current password is wrong.",pwSame:"Choose a password different from the current one.",pwDone:"Password changed. Use the new password next time you sign in.",loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",username:"Username",userHint:"Letters, numbers, dot, dash or underscore (3–30).",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
+pwBtn:"Change password",pwTitle:"Change your password",pwCur:"Current password",pwNew:"New password (10+ characters, upper and lowercase letters and a number)",pwNew2:"Repeat new password",pwSave:"Save new password",pwCancel:"Cancel",pwShort:"Use a stronger password: at least 10 characters with uppercase and lowercase letters and a number.",pwMismatch:"The two new passwords don't match.",pwWrong:"Your current password is wrong.",pwSame:"Choose a password different from the current one.",pwDone:"Password changed. Use the new password next time you sign in.",loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",username:"Username",userHint:"Letters, numbers, dot, dash or underscore (3–30).",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
 lNeed:"Enter a username (3–30 letters or numbers) and a password of at least 8 characters.",lBad:"Wrong username or password.",lCreated:"Account created. Ask the team owner to add your username as an admin, then sign in.",lTaken:"That username is already taken.",lErr:"Couldn't sign in. Try again.",
 notAdminT:"You're signed in, but not an admin yet",notAdminD:"Ask the team owner to add your email in Admin → Admins.",
 adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",xlsBtn:"Export Excel",xlsPrep:"Preparing Excel file…",xlsReady:"Excel file downloaded.",xlsErr:"The Excel tool could not load. Check the internet connection and try again.",xlsSheet:"Team",xlsH:["Reference","Name","Type","Position / role","Membership","Previous team","Phone","ID / passport","Status","Submitted","Approved on","Approved by","Contract version","Signature name"],xlsPlayer:"Player",viewBtn:"View contract",cvTitle:n=>`Contract — ${n}`,cvEdit:"Edit details",cvPdf:"Download PDF",cvClose:"Close",cvNote:"Edit the member details and the contract updates straight away. To change the terms for everyone, use Contract terms.",refresh:"Refresh",
@@ -169,7 +171,7 @@ eDupPhone:"رقم الهاتف هذا مسجّل مسبقًا. يمكن لكل �
 chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
 stOk:"معتمد",stWait:"بانتظار الاعتماد",submittedOn:"أُرسل في",
 approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
-pwBtn:"تغيير كلمة المرور",pwTitle:"تغيير كلمة المرور",pwCur:"كلمة المرور الحالية",pwNew:"كلمة المرور الجديدة (8 أحرف على الأقل)",pwNew2:"أعد كتابة كلمة المرور الجديدة",pwSave:"حفظ كلمة المرور الجديدة",pwCancel:"إلغاء",pwShort:"يجب أن تكون كلمة المرور الجديدة 8 أحرف على الأقل.",pwMismatch:"كلمتا المرور الجديدتان غير متطابقتين.",pwWrong:"كلمة المرور الحالية غير صحيحة.",pwSame:"اختر كلمة مرور مختلفة عن الحالية.",pwDone:"تم تغيير كلمة المرور. استخدم الكلمة الجديدة في المرة القادمة.",loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",username:"اسم المستخدم",userHint:"أحرف إنجليزية أو أرقام أو نقطة أو شرطة (3–30).",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
+pwBtn:"تغيير كلمة المرور",pwTitle:"تغيير كلمة المرور",pwCur:"كلمة المرور الحالية",pwNew:"كلمة المرور الجديدة (10 أحرف أو أكثر، حروف كبيرة وصغيرة ورقم)",pwNew2:"أعد كتابة كلمة المرور الجديدة",pwSave:"حفظ كلمة المرور الجديدة",pwCancel:"إلغاء",pwShort:"استخدم كلمة مرور أقوى: 10 أحرف على الأقل، تحتوي على حروف إنجليزية كبيرة وصغيرة ورقم.",pwMismatch:"كلمتا المرور الجديدتان غير متطابقتين.",pwWrong:"كلمة المرور الحالية غير صحيحة.",pwSame:"اختر كلمة مرور مختلفة عن الحالية.",pwDone:"تم تغيير كلمة المرور. استخدم الكلمة الجديدة في المرة القادمة.",loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",username:"اسم المستخدم",userHint:"أحرف إنجليزية أو أرقام أو نقطة أو شرطة (3–30).",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
 lNeed:"أدخل اسم مستخدم (3–30 حرفًا إنجليزيًا أو رقمًا) وكلمة مرور من 8 أحرف على الأقل.",lBad:"اسم المستخدم أو كلمة المرور غير صحيحة.",lTaken:"اسم المستخدم مستخدم مسبقًا.",lCreated:"تم إنشاء الحساب. اطلب من مالك الفريق إضافة اسم المستخدم كمشرف، ثم سجّل الدخول.",lErr:"تعذّر تسجيل الدخول. حاول مجددًا.",
 notAdminT:"سجّلت الدخول، لكنك لست مشرفًا بعد",notAdminD:"اطلب من مالك الفريق إضافة بريدك من الإدارة ← المشرفون.",
 adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",xlsBtn:"تصدير Excel",xlsPrep:"جارٍ تجهيز ملف Excel…",xlsReady:"تم تنزيل ملف Excel.",xlsErr:"تعذّر تحميل أداة Excel. تحقّق من الاتصال بالإنترنت وحاول مجددًا.",xlsSheet:"الفريق",xlsH:["المرجع","الاسم","الصفة","المركز / الدور","العضوية","الفريق السابق","الهاتف","البطاقة / الجواز","الحالة","تاريخ التقديم","تاريخ الاعتماد","اعتمده","إصدار العقد","اسم التوقيع"],xlsPlayer:"لاعب",viewBtn:"عرض العقد",cvTitle:n=>`العقد — ${n}`,cvEdit:"تعديل البيانات",cvPdf:"تنزيل PDF",cvClose:"إغلاق",cvNote:"عدّل بيانات العضو وسيتحدّث العقد مباشرة. لتغيير البنود للجميع استخدم «بنود العقد».",refresh:"تحديث",
@@ -228,7 +230,19 @@ const inviteLink = code => `${SITE().replace(/[?#].*$/, "")}?i=${encodeURICompon
 
 const ok = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
 const sb = ok ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
-const photoUrl = p => p && sb ? sb.storage.from("photos").getPublicUrl(p).data.publicUrl : "";
+/* member photos are private: admins get short-lived signed links */
+const PURL = { map: {}, at: 0 };
+const photoUrl = p => (p && PURL.map[p]) || "";
+async function signPhotos(list) {
+  if (!sb || !S.me.admin) return;
+  if (Date.now() - PURL.at > 5 * 3600e3) { PURL.map = {}; PURL.at = Date.now(); }
+  const need = [...new Set((list || []).map(m => m && m.photo_path).filter(p => p && !PURL.map[p]))];
+  for (let i = 0; i < need.length; i += 100) {
+    const { data } = await sb.storage.from("photos").createSignedUrls(need.slice(i, i + 100), 6 * 3600);
+    (data || []).forEach(d => { if (d && d.path && d.signedUrl) PURL.map[d.path] = d.signedUrl; });
+  }
+}
+const strongPw = p => p.length >= 10 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p);
 const imgTag = m => m && m.photo_path ? `<img alt="" loading="lazy" src="${esc(photoUrl(m.photo_path))}">` : "";
 
 const S = { squad: [], contracts: [], members: [], admins: [], logs: [], session: null, me: {admin:false, owner:false, name:""},
@@ -439,7 +453,7 @@ $("bNext").addEventListener("click", async () => {
 $("f").addEventListener("submit", e => e.preventDefault());
 async function dupCheck() {
   try {
-    const { data, error } = await sb.rpc("check_duplicate", { p_phone: toLatin($("fPhone").value.trim()), p_id: toLatin($("fId").value.trim()) });
+    const { data, error } = await sb.rpc("check_duplicate", { p_phone: toLatin($("fPhone").value.trim()), p_id: toLatin($("fId").value.trim()), p_invite: S.invite || "" });
     if (error || !data) return "";
     return data.phone && data.id ? "eDupBoth" : data.phone ? "eDupPhone" : data.id ? "eDupId" : "";
   } catch (e) { return ""; }
@@ -519,6 +533,7 @@ async function loadAdmin() {
     sb.from("invites").select("*").order("created_at", { ascending: false })
   ]);
   S.members = m.data || []; S.logs = l.data || []; S.admins = a.data || []; S.invites = inv.data || [];
+  await signPhotos(S.members);
 }
 async function onAuth(session) {
   S.session = session; await refreshMe(); await Promise.all([loadAdmin(), loadPublic()]); render();
@@ -533,7 +548,8 @@ $("lIn").addEventListener("click", async () => {
 });
 $("lUp").addEventListener("click", async () => {
   const u = $("lEmail").value.trim().toLowerCase(), password = $("lPass").value;
-  if (!userOk(u) || password.length < 8) return loginMsg("lNeed", 1);
+  if (!userOk(u)) return loginMsg("lNeed", 1);
+  if (!strongPw(password)) return loginMsg("pwShort", 1);
   const { data, error } = await sb.auth.signUp({ email: toLogin(u), password, options: { data: { username: u } } });
   if (error) return loginMsg(/registered|exists/i.test(error.message) ? "lTaken" : "lErr", 1);
   if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return loginMsg("lTaken", 1);
@@ -546,7 +562,7 @@ $("pwOpen").addEventListener("click", () => { $("pwBox").hidden = !$("pwBox").hi
 $("pwCancel").addEventListener("click", () => { $("pwBox").hidden = true; ["pwCur","pwNew","pwNew2"].forEach(i => { $(i).value = ""; }); });
 $("pwSave").addEventListener("click", async () => {
   const cur = $("pwCur").value, n1 = $("pwNew").value, n2 = $("pwNew2").value, b = $("pwSave");
-  if (n1.length < 8) return pwMsg("pwShort", 1);
+  if (!strongPw(n1)) return pwMsg("pwShort", 1);
   if (n1 !== n2) return pwMsg("pwMismatch", 1);
   if (n1 === cur) return pwMsg("pwSame", 1);
   b.disabled = true;
@@ -560,6 +576,10 @@ $("pwSave").addEventListener("click", async () => {
   } finally { b.disabled = false; }
 });
 $("lOut").addEventListener("click", signOut); $("lOut2").addEventListener("click", signOut);
+/* admins are signed out automatically after 30 minutes without activity */
+let lastAct = Date.now();
+for (const ev of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true });
+setInterval(() => { if (S.session && Date.now() - lastAct > 30 * 60e3) { lastAct = Date.now(); signOut(); } }, 60e3);
 $("aRefresh").addEventListener("click", async () => { await loadAdmin(); await loadPublic(); render(); });
 
 /* ---------- admin: desk ---------- */
@@ -985,7 +1005,12 @@ function foot(x, n, of) { x.fillStyle = "#e3ece5"; x.fillRect(M, PH - 90, PW - 2
 function cover(x, bm, lx, Y, W, H) { const px = X(lx, W); if (!bm) { x.fillStyle = "#0b7a3e"; x.fillRect(px, Y, W, H); return; } const r = Math.max(W / bm.width, H / bm.height); x.save(); x.beginPath(); x.rect(px, Y, W, H); x.clip(); x.drawImage(bm, px + (W - bm.width * r) / 2, Y + (H - bm.height * r) / 2, bm.width * r, bm.height * r); x.restore(); }
 let pdfLib = null;
 let SIG = null, STAMP = null, assetsP = null;
-const loadScript = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = s.onerror = () => res(); document.head.appendChild(s); });
+/* third-party libraries are pinned by hash: a tampered copy will not run */
+const SRI = {
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js": "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk",
+  "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js": "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"
+};
+const loadScript = src => new Promise(res => { const s = document.createElement("script"); s.src = src; if (SRI[src]) { s.integrity = SRI[src]; s.crossOrigin = "anonymous"; } s.onload = s.onerror = () => res(); document.head.appendChild(s); });
 async function bm(src) { try { return await createImageBitmap(await (await fetch(src)).blob()); } catch (e) { return null; } }
 function loadAssets() {
   if (!assetsP) assetsP = (window.AAS_ASSETS ? Promise.resolve() : loadScript("assets.js?v=1")).then(async () => {
@@ -1083,6 +1108,7 @@ async function loadPublic() {
   if (rl && !rl.error && rl.data) S.roles = rl.data;
   if (sq.error) { if (!S.squad.length) status("loadErr"); } else { S.squad = sq.data || []; if (stKey === "loadErr") status(""); }
   if (!ct.error) S.contracts = ct.data || [];
+  await signPhotos(S.squad);
   try { localStorage.setItem("aas-cache", JSON.stringify({ contracts: S.contracts, roles: S.roles })); } catch (e) {}
 }
 async function checkInvite() {
