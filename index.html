@@ -12,6 +12,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://keghqtcmofoxqqjdifqo.supabase.co; connect-src 'self' data: https://keghqtcmofoxqqjdifqo.supabase.co wss://keghqtcmofoxqqjdifqo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self' blob:; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://keghqtcmofoxqqjdifqo.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,6 +505,8 @@ textarea[readonly]{background:#f3f7f2}
         <div class="code" id="fDoneCode"></div>
         <div class="btns" style="justify-content:center"><button type="button" id="bCopy" data-t="copyCode"></button><button type="button" class="ghost" id="bAgain" data-t="bAnother"></button></div>
         <div class="msg" id="bDoneMsg" role="status"></div>
+        <div class="btns" style="justify-content:center"><button type="button" class="ghost" id="bPush" data-t="bPush"></button><a class="btn ghost" id="bWa" target="_blank" rel="noopener noreferrer" hidden data-t="bWa"></a></div>
+        <div class="msg" id="bPushMsg" role="status"></div>
       </div>
     </div>
     <div class="panel chk2" style="margin-top:18px">
@@ -625,6 +631,15 @@ textarea[readonly]{background:#f3f7f2}
       </div>
       <div class="apane" id="ap-field">
         <div class="fadm">
+          <div class="panel pane" id="faTopP">
+            <div><h3 data-t="linkT" style="margin:0"></h3><p class="hint" data-t="linkSub"></p></div>
+            <input id="fsLink" readonly style="direction:ltr" aria-label="link">
+            <div class="btns"><button type="button" id="fsLinkCopy" data-t="copyLink"></button><a class="btn ghost" id="fsLinkWa" target="_blank" rel="noopener noreferrer" data-t="linkWa"></a></div>
+            <div class="msg" id="fsLinkMsg" role="status"></div>
+            <div style="border-top:1px solid var(--line);padding-top:14px"><h3 data-t="pushT" style="margin:0"></h3><p class="hint" data-t="pushSub"></p></div>
+            <div class="btns"><button type="button" id="pushOn" data-t="pushOn"></button><button type="button" class="ghost" id="pushOffB" data-t="pushOff" hidden></button></div>
+            <div class="msg" id="pushMsg" role="status"></div>
+          </div>
           <div class="panel pane"><h3 data-t="faReq" style="margin:0"></h3><div class="bkl" id="faReq"></div></div>
           <div class="panel pane"><h3 data-t="faUp" style="margin:0"></h3><div class="bkl" id="faUp"></div></div>
           <div class="panel pane">
@@ -658,6 +673,7 @@ textarea[readonly]{background:#f3f7f2}
             <div class="two"><label><span data-t="faNight"></span><select id="sNight"></select></label><label><span data-t="faCur"></span><input id="sCur" maxlength="8" style="direction:ltr"></label></div>
             <div class="two"><label><span data-t="faAhead"></span><input id="sAhead" type="number" min="1" max="120" inputmode="numeric" style="direction:ltr"></label></div>
             <label><span data-t="faNote"></span><input id="sNote" maxlength="300"></label>
+            <label><span data-t="faWaNum"></span><input id="sWa" type="tel" maxlength="20" placeholder="+968 9xxxxxxx" style="direction:ltr"></label>
             <label class="chk"><input type="checkbox" id="sIsOpen"> <span data-t="faIsOpen"></span></label>
             <div class="btns"><button type="button" id="sSave" data-t="faSave"></button></div>
             <div class="msg" id="sMsg" role="status"></div>
@@ -688,8 +704,8 @@ textarea[readonly]{background:#f3f7f2}
 </div>
 <footer><div class="wrap" data-t="footer"></div></footer>
 
-<script src="config.js?v=20261209e"></script>
+<script src="config.js?v=20261209f"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="app.js?v=20261209e"></script>
+<script src="app.js?v=20261209f"></script>
 </body>
 </html>
