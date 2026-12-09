@@ -114,7 +114,7 @@ approvedBy:(n,d)=>`Approved by ${n} · ${d}`,
 pwBtn:"Change password",pwTitle:"Change your password",pwCur:"Current password",pwNew:"New password (at least 8 characters)",pwNew2:"Repeat new password",pwSave:"Save new password",pwCancel:"Cancel",pwShort:"The new password must be at least 8 characters.",pwMismatch:"The two new passwords don't match.",pwWrong:"Your current password is wrong.",pwSame:"Choose a password different from the current one.",pwDone:"Password changed. Use the new password next time you sign in.",loginTitle:"Admin sign in",loginSub:"Only the team management signs in here. Members don't need an account.",email:"Email",username:"Username",userHint:"Letters, numbers, dot, dash or underscore (3–30).",password:"Password",signInBtn:"Sign in",signUpBtn:"Create admin account",signOut:"Sign out",
 lNeed:"Enter a username (3–30 letters or numbers) and a password of at least 8 characters.",lBad:"Wrong username or password.",lCreated:"Account created. Ask the team owner to add your username as an admin, then sign in.",lTaken:"That username is already taken.",lErr:"Couldn't sign in. Try again.",
 notAdminT:"You're signed in, but not an admin yet",notAdminD:"Ask the team owner to add your email in Admin → Admins.",
-adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",refresh:"Refresh",
+adminTitle:"Admin desk",signedInAs:(n,o)=>`Signed in as ${n}${o?" · owner":""}`,rosterPdf:"Team roster PDF",xlsBtn:"Export Excel",xlsPrep:"Preparing Excel file…",xlsReady:"Excel file downloaded.",xlsErr:"The Excel tool could not load. Check the internet connection and try again.",xlsSheet:"Team",xlsH:["Reference","Name","Type","Position / role","Membership","Previous team","Phone","ID / passport","Status","Submitted","Approved on","Approved by","Contract version","Signature name"],xlsPlayer:"Player",viewBtn:"View contract",cvTitle:n=>`Contract — ${n}`,cvEdit:"Edit details",cvPdf:"Download PDF",cvClose:"Close",cvNote:"Edit the member details and the contract updates straight away. To change the terms for everyone, use Contract terms.",refresh:"Refresh",
 tTotal:"Applications",tPending:"Pending",tPlayers:"Approved players",tStaff:"Approved management",
 fPending:"Pending",fAll:"Everyone",fPlayers:"Players",fStaff:"Management",fTransfer:"Transfers",
 tabRoles:"Roles",roleTitle:"Management roles",roleSub:"These are the roles people can choose when joining as management. Removing a role hides it from the sign-up form; members who already have it keep it.",roleAr:"Role name in Arabic",roleEn:"Role name in English (optional)",roleAdd:"Add role",roleAdded:"Role added.",roleNeed:"Enter the role name in Arabic.",roleExists:"That role already exists.",roleRemove:"Remove",roleRestore:"Restore",roleHidden:"Removed",roleUsed:n=>n===1?"1 member":`${n} members`,roleNone:"No roles yet.",tabReq:"Requests",tabInv:"Invite members",tabTerms:"Contracts",tabAdmins:"Admins",tabLog:"Activity",
@@ -172,7 +172,7 @@ approvedBy:(n,d)=>`اعتمده ${n} · ${d}`,
 pwBtn:"تغيير كلمة المرور",pwTitle:"تغيير كلمة المرور",pwCur:"كلمة المرور الحالية",pwNew:"كلمة المرور الجديدة (8 أحرف على الأقل)",pwNew2:"أعد كتابة كلمة المرور الجديدة",pwSave:"حفظ كلمة المرور الجديدة",pwCancel:"إلغاء",pwShort:"يجب أن تكون كلمة المرور الجديدة 8 أحرف على الأقل.",pwMismatch:"كلمتا المرور الجديدتان غير متطابقتين.",pwWrong:"كلمة المرور الحالية غير صحيحة.",pwSame:"اختر كلمة مرور مختلفة عن الحالية.",pwDone:"تم تغيير كلمة المرور. استخدم الكلمة الجديدة في المرة القادمة.",loginTitle:"دخول الإدارة",loginSub:"تسجيل الدخول لإدارة الفريق فقط، ولا يحتاج الأعضاء إلى حساب.",email:"البريد الإلكتروني",username:"اسم المستخدم",userHint:"أحرف إنجليزية أو أرقام أو نقطة أو شرطة (3–30).",password:"كلمة المرور",signInBtn:"دخول",signUpBtn:"إنشاء حساب مشرف",signOut:"تسجيل الخروج",
 lNeed:"أدخل اسم مستخدم (3–30 حرفًا إنجليزيًا أو رقمًا) وكلمة مرور من 8 أحرف على الأقل.",lBad:"اسم المستخدم أو كلمة المرور غير صحيحة.",lTaken:"اسم المستخدم مستخدم مسبقًا.",lCreated:"تم إنشاء الحساب. اطلب من مالك الفريق إضافة اسم المستخدم كمشرف، ثم سجّل الدخول.",lErr:"تعذّر تسجيل الدخول. حاول مجددًا.",
 notAdminT:"سجّلت الدخول، لكنك لست مشرفًا بعد",notAdminD:"اطلب من مالك الفريق إضافة بريدك من الإدارة ← المشرفون.",
-adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",refresh:"تحديث",
+adminTitle:"مكتب الإدارة",signedInAs:(n,o)=>`مسجّل باسم ${n}${o?" · المالك":""}`,rosterPdf:"قائمة الفريق PDF",xlsBtn:"تصدير Excel",xlsPrep:"جارٍ تجهيز ملف Excel…",xlsReady:"تم تنزيل ملف Excel.",xlsErr:"تعذّر تحميل أداة Excel. تحقّق من الاتصال بالإنترنت وحاول مجددًا.",xlsSheet:"الفريق",xlsH:["المرجع","الاسم","الصفة","المركز / الدور","العضوية","الفريق السابق","الهاتف","البطاقة / الجواز","الحالة","تاريخ التقديم","تاريخ الاعتماد","اعتمده","إصدار العقد","اسم التوقيع"],xlsPlayer:"لاعب",viewBtn:"عرض العقد",cvTitle:n=>`العقد — ${n}`,cvEdit:"تعديل البيانات",cvPdf:"تنزيل PDF",cvClose:"إغلاق",cvNote:"عدّل بيانات العضو وسيتحدّث العقد مباشرة. لتغيير البنود للجميع استخدم «بنود العقد».",refresh:"تحديث",
 tTotal:"الطلبات",tPending:"قيد المراجعة",tPlayers:"لاعبون معتمدون",tStaff:"إداريون معتمدون",
 fPending:"قيد المراجعة",fAll:"الجميع",fPlayers:"اللاعبون",fStaff:"الإدارة",fTransfer:"المنتقلون",
 tabRoles:"المناصب",roleTitle:"المناصب الإدارية",roleSub:"هذه هي المناصب التي يختار منها من ينضم كعضو إدارة. حذف المنصب يخفيه من نموذج التسجيل، ويبقى لمن يحمله حاليًا.",roleAr:"اسم المنصب بالعربية",roleEn:"اسم المنصب بالإنجليزية (اختياري)",roleAdd:"إضافة منصب",roleAdded:"تمت إضافة المنصب.",roleNeed:"أدخل اسم المنصب بالعربية.",roleExists:"هذا المنصب موجود مسبقًا.",roleRemove:"حذف",roleRestore:"استعادة",roleHidden:"محذوف",roleUsed:n=>n===1?"عضو واحد":`${n} أعضاء`,roleNone:"لا توجد مناصب بعد.",tabReq:"الطلبات",tabInv:"دعوة الأعضاء",tabTerms:"العقود",tabAdmins:"المشرفون",tabLog:"سجل النشاط",
@@ -601,6 +601,7 @@ function renderReq() {
       ${m.resignation_doc_path ? `<button data-a="doc" data-p="${esc(m.resignation_doc_path)}" class="ghost">${esc(T("resDocBtn"))}</button>` : ""}
       ${m.photo_path ? `<button data-a="ph" data-id="${esc(m.id)}" class="ghost">${esc(T("cropAdj"))}</button>` : ""}
       <button data-a="edit" data-id="${esc(m.id)}" class="ghost">${esc(T("editBtn"))}</button>
+      <button data-a="view" data-id="${esc(m.id)}" class="ghost">${esc(T("viewBtn"))}</button>
       <button data-a="pdf" data-id="${esc(m.id)}" class="ghost">${esc(T("contractPdf"))}</button>
       <button data-a="rm" data-id="${esc(m.id)}" class="dan">${esc(T("remove"))}</button>
     </div></div>`;
@@ -620,6 +621,7 @@ $("aRows").addEventListener("click", async e => {
   }
   const m = S.members.find(x => x.id === b.dataset.id); if (!m) return;
   if (a === "pdf") return contractPdf(m, msg);
+  if (a === "view") return viewContract(m);
   if (a === "edit") return openEdit(m);
   if (a === "ph") return adjustRowPhoto(m, msg);
   if (a === "rm" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure"); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = T("remove"); } }, 4000); return; }
@@ -642,6 +644,44 @@ $("aRows").addEventListener("click", async e => {
   } catch (x) { console.error(x); msg.textContent = T("notAllowed"); msg.classList.add("err"); b.disabled = false; }
 });
 $("aRoster").addEventListener("click", () => rosterPdf($("aMsg")));
+$("aXls").addEventListener("click", () => exportXlsx($("aMsg")));
+
+/* Excel export of the whole team (admin) */
+let xlsLib = null;
+async function exportXlsx(msg) {
+  msg.textContent = T("xlsPrep"); msg.className = "msg";
+  if (!window.XLSX) { if (!xlsLib) xlsLib = loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"); await xlsLib; }
+  if (!window.XLSX) { xlsLib = null; msg.textContent = T("xlsErr"); msg.className = "msg err"; return; }
+  const ok = m => m.status === "approved";
+  const list = [...S.members].sort((a, b) => (ok(b) - ok(a)) || (isStaff(a) - isStaff(b)) || (POS.indexOf(a.position) - POS.indexOf(b.position)) || String(a.name).localeCompare(String(b.name)));
+  const d = v => v ? new Date(v) : "";
+  const rows = list.map(m => [m.ref || "", m.name || "", isStaff(m) ? T("mgmt") : T("xlsPlayer"), subOf(m) || "", memName(m.membership), m.previous_team || "", m.phone || "", m.id_number || "", ok(m) ? T("stOk") : T("pending"), d(m.created_at), ok(m) ? d(m.decided_at) : "", ok(m) ? (m.decided_by_name || "") : "", m.terms_version || "", m.signed_name || ""]);
+  const ws = XLSX.utils.aoa_to_sheet([T("xlsH"), ...rows], { cellDates: true, dateNF: "yyyy-mm-dd" });
+  for (const k of Object.keys(ws)) { if (k[0] === "!") continue; const c = ws[k]; if (c.t === "d") c.z = "yyyy-mm-dd"; if (/^[GH]\d+$/.test(k)) { c.t = "s"; c.v = String(c.v); } }
+  ws["!cols"] = [14, 28, 12, 20, 18, 20, 18, 18, 14, 13, 13, 22, 10, 20].map(w => ({ wch: w }));
+  ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: rows.length, c: 13 } }) };
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, T("xlsSheet"));
+  wb.Workbook = { Views: [{ RTL: AR() }] };
+  const day = new Date().toISOString().slice(0, 10);
+  XLSX.writeFile(wb, `Ahli-Al-Sifah-team-${day}.xlsx`, { cellDates: true });
+  msg.textContent = T("xlsReady"); msg.className = "msg ok";
+}
+
+/* on-screen contract viewer (admin) */
+async function viewContract(mb) {
+  const msg = $("aMsg"); msg.className = "msg";
+  const pages = await contractPdf(mb, msg, true); if (!pages) return;
+  S.cvId = mb.id;
+  $("cvT").textContent = T("cvTitle")(mb.name);
+  $("cvPages").innerHTML = pages.map(p => `<img alt="" src="${p.c.toDataURL("image/jpeg", .9)}">`).join("");
+  $("cview").hidden = false; document.body.style.overflow = "hidden"; $("cvClose").focus();
+}
+function closeCv() { $("cview").hidden = true; document.body.style.overflow = ""; }
+$("cvClose").addEventListener("click", () => { closeCv(); S.cvId = null; });
+$("cvPdf").addEventListener("click", () => { const m = S.members.find(x => x.id === S.cvId); if (m) contractPdf(m, $("aMsg")); });
+$("cvEdit").addEventListener("click", () => { const m = S.members.find(x => x.id === S.cvId); closeCv(); if (m) { S.cvBack = m.id; openEdit(m); } });
+$("cview").addEventListener("click", e => { if (e.target === $("cview")) { closeCv(); S.cvId = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cview").hidden && $("crop").hidden) { closeCv(); S.cvId = null; } });
 
 /* management roles (admin) */
 function renderRoles() {
@@ -694,7 +734,7 @@ function openEdit(m) {
   $("eMsg").textContent = ""; $("editBox").hidden = false;
   $("editBox").scrollIntoView({ behavior: "smooth", block: "center" });
 }
-$("eCancel").addEventListener("click", () => { $("editBox").hidden = true; S.editId = null; S.ePhotoBlob = null; });
+$("eCancel").addEventListener("click", () => { $("editBox").hidden = true; const back = S.cvBack === S.editId && S.editId; S.editId = null; S.ePhotoBlob = null; S.cvBack = null; if (back) { const n = S.members.find(x => x.id === back); if (n) viewContract(n); } });
 async function ePickPhoto(src) {
   const blob = await cropPhoto(src), n = $("ePhotoNote");
   if (blob === undefined) { n.textContent = T("photoErr"); return; }
@@ -731,7 +771,8 @@ $("eSave").addEventListener("click", async () => {
     await addLog("edit", m.id, name);
     await loadAdmin(); await loadPublic(); render();
     msg.textContent = T("eSaved"); msg.classList.add("ok");
-    setTimeout(() => { $("editBox").hidden = true; S.editId = null; }, 1200);
+    const back = S.cvBack === m.id; S.cvBack = null;
+    setTimeout(() => { $("editBox").hidden = true; S.editId = null; if (back) { const n = S.members.find(x => x.id === m.id); if (n) viewContract(n); } }, back ? 500 : 1200);
   } finally { b.disabled = false; }
 });
 
@@ -964,7 +1005,7 @@ function toPdf(pages, filename, m) {
   pages.forEach((p, i) => { if (i) d.addPage(); d.addImage(p.c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 595.28, 841.89); });
   d.save(filename); m.textContent = T("pdfReady"); m.className = "msg ok";
 }
-async function contractPdf(mb, m) {
+async function contractPdf(mb, m, view) {
   if (!mb) return;
   m.textContent = T("preparing"); m.className = "msg";
   await Promise.all([document.fonts.ready, loadLogo(), ensurePdf()]);
@@ -1003,6 +1044,7 @@ async function contractPdf(mb, m) {
     txt(x, T("pDateLine"), PW / 2 + 40, y + 152, `400 22px ${FB()}`);
   }
   pages.forEach((Q, i) => foot(Q.x, i + 1, pages.length));
+  if (view) { m.textContent = ""; return pages; }
   toPdf(pages, `Ahli-Al-Sifah-${st ? "management" : "player"}-contract${AR() ? "-AR" : ""}-${String(mb.name || "member").replace(/[^\w؀-ۿ]+/g, "-")}.pdf`, m);
 }
 async function rosterPdf(m) {
