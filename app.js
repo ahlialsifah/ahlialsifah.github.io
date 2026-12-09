@@ -92,7 +92,7 @@ q1:"How are you joining the team?",q1b:"Your membership status",q2:"Your details
 kPlayer:"Player",kPlayerD:"Signs the player membership form.",kMgmt:"Management",kMgmtD:"Coach, manager or administrator. Signs the management membership form.",
 mExisting:"Existing member",mExistingD:"Already in Ahli Al-Sifah Team.",mNew:"New member",mNewD:"Joining a team for the first time.",mTransfer:"From another team",mTransferD:"Moving from another team — resignation document required.",
 prevTeam:"Previous team name",
-photo:"Your photo",photoHint:"A clear portrait photo of your face. It is resized automatically.",noPhoto:"Add a photo",
+photo:"Your photo",photoHint:"A clear portrait photo of your face. After choosing it you can move, zoom and rotate it to fit the frame.",noPhoto:"Add a photo",cropTitle:"Adjust the photo",cropHint:"Drag to move. Use the slider, mouse wheel or two fingers to zoom. The frame shows exactly how it will look.",cropZoom:"Zoom",cropRot:"Rotate",cropReset:"Reset",cropOk:"Use this photo",cropCancel:"Cancel",cropAdj:"Adjust photo",phSaved:"Photo updated.",phNone:"This request has no photo yet. Use Edit to add one.",ePhotoL:"Member photo",ePhotoNew:"Change photo",ePhotoPend:"New photo ready. It will be saved when you press Save.",
 name:"Full name",position:"Playing position",role:"Management role",choose:"Choose…",phone:"Contact number",idNo:"ID card / passport number",
 privHint:"Your contact number, ID number and documents are visible only to the team management.",
 docsHint:"Photo or PDF, up to 10 MB each. Only the team management can open these files.",
@@ -150,7 +150,7 @@ q1:"بأي صفة تنضم إلى الفريق؟",q1b:"حالة عضويتك",q2
 kPlayer:"لاعب",kPlayerD:"يوقّع استمارة انتساب اللاعب.",kMgmt:"عضو إدارة",kMgmtD:"مدرب أو مدير أو إداري، ويوقّع استمارة انتساب الإدارة.",
 mExisting:"عضو حالي",mExistingD:"عضو في فريق أهلي السيفة حاليًا.",mNew:"عضو جديد",mNewD:"ينضم إلى فريق لأول مرة.",mTransfer:"منتقل من فريق آخر",mTransferD:"قادم من فريق آخر — يلزم إرفاق مستند الاستقالة.",
 prevTeam:"اسم الفريق السابق",
-photo:"صورتك",photoHint:"صورة شخصية واضحة للوجه، ويتم تصغيرها تلقائيًا.",noPhoto:"أضف صورة",
+photo:"صورتك",photoHint:"صورة شخصية واضحة للوجه. بعد اختيارها يمكنك تحريكها وتكبيرها وتدويرها لتناسب الإطار.",noPhoto:"أضف صورة",cropTitle:"اضبط الصورة",cropHint:"اسحب الصورة لتحريكها، واستخدم الشريط أو عجلة الفأرة أو إصبعين للتكبير. الإطار يُظهر الشكل النهائي تمامًا.",cropZoom:"تكبير",cropRot:"تدوير",cropReset:"إعادة ضبط",cropOk:"اعتماد الصورة",cropCancel:"إلغاء",cropAdj:"تعديل الصورة",phSaved:"تم تحديث الصورة.",phNone:"لا توجد صورة لهذا الطلب بعد. استخدم «تعديل» لإضافتها.",ePhotoL:"صورة العضو",ePhotoNew:"تغيير الصورة",ePhotoPend:"الصورة الجديدة جاهزة، وستُحفظ عند الضغط على حفظ.",
 name:"الاسم الكامل",position:"مركز اللعب",role:"المنصب الإداري",choose:"اختر…",phone:"رقم التواصل",idNo:"رقم البطاقة الشخصية / الجواز",
 privHint:"رقم التواصل ورقم البطاقة والمستندات لا يطّلع عليها إلا إدارة الفريق.",
 docsHint:"صورة أو ملف PDF بحجم أقصاه 10 ميجابايت لكل ملف. لا يفتح هذه الملفات إلا إدارة الفريق.",
@@ -371,17 +371,57 @@ function pickDoc(input, key) {
 }
 $("fIdDoc").addEventListener("change", e => pickDoc(e.target, "idFile"));
 $("fRes").addEventListener("change", e => pickDoc(e.target, "resFile"));
-$("fPhoto").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const bmp = await createImageBitmap(f);
-    const W = 600, H = 800, c = document.createElement("canvas"); c.width = W; c.height = H;
-    const x = c.getContext("2d"), r = Math.max(W / bmp.width, H / bmp.height);
-    x.drawImage(bmp, (W - bmp.width * r) / 2, (H - bmp.height * r) / 2, bmp.width * r, bmp.height * r);
-    S.photoBlob = await new Promise(res => c.toBlob(res, "image/jpeg", .85));
-    $("pv").innerHTML = `<img alt="" src="${URL.createObjectURL(S.photoBlob)}">`;
-  } catch (err) { $("fMsg").textContent = T("photoErr"); $("fMsg").className = "msg err"; }
-});
+/* photo cropper: move, zoom, rotate inside a 3:4 frame; output 600x800 JPEG */
+function cropPhoto(src) {
+  return new Promise(async resolve => {
+    let bmp; try { bmp = await createImageBitmap(src, { imageOrientation: "from-image" }); } catch (e) { try { bmp = await createImageBitmap(src); } catch (e2) { resolve(undefined); return; } }
+    const CW = 300, CH = 400, dlg = $("crop"), cv = $("cropCv"), x = cv.getContext("2d"), z = $("cropZoom");
+    const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = CW * dpr; cv.height = CH * dpr;
+    let rot = 0, scale = 1, base = 1, ox = 0, oy = 0;
+    const dims = () => rot % 180 ? [bmp.height, bmp.width] : [bmp.width, bmp.height];
+    const fit = () => { const [w, h] = dims(); base = Math.max(CW / w, CH / h); };
+    const clamp = () => { const [w, h] = dims(), s = base * scale, mx = Math.max(0, (w * s - CW) / 2), my = Math.max(0, (h * s - CH) / 2); ox = Math.min(mx, Math.max(-mx, ox)); oy = Math.min(my, Math.max(-my, oy)); };
+    const draw = (c, k) => { c.save(); c.fillStyle = "#fff"; c.fillRect(0, 0, CW * k, CH * k); c.translate((CW / 2 + ox) * k, (CH / 2 + oy) * k); c.rotate(rot * Math.PI / 180); const s = base * scale * k; c.drawImage(bmp, -bmp.width * s / 2, -bmp.height * s / 2, bmp.width * s, bmp.height * s); c.restore(); };
+    const paint = () => {
+      clamp(); draw(x, dpr);
+      x.save(); x.scale(dpr, dpr); x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 1.5; x.setLineDash([6, 5]);
+      x.beginPath(); x.ellipse(CW / 2, CH * .4, CW * .3, CH * .27, 0, 0, Math.PI * 2); x.stroke(); x.restore();
+    };
+    const setZoom = v => { const n = Math.min(4, Math.max(1, v)); ox *= n / scale; oy *= n / scale; scale = n; z.value = n; paint(); };
+    const pts = new Map(); let pinch = null;
+    cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: scale }; } };
+    cv.onpointermove = e => {
+      const p = pts.get(e.pointerId); if (!p) return;
+      if (pts.size === 1) { ox += e.clientX - p[0]; oy += e.clientY - p[1]; }
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; setZoom(pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d); } else paint();
+    };
+    cv.onpointerup = cv.onpointercancel = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; };
+    cv.onwheel = e => { e.preventDefault(); setZoom(scale * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); };
+    z.oninput = () => setZoom(+z.value);
+    $("cropRot").onclick = () => { rot = (rot + 90) % 360; fit(); ox = oy = 0; paint(); };
+    $("cropReset").onclick = () => { rot = 0; fit(); scale = 1; z.value = 1; ox = oy = 0; paint(); };
+    const done = async ok => {
+      dlg.hidden = true; document.body.style.overflow = ""; document.removeEventListener("keydown", esc);
+      if (!ok) return resolve(null);
+      const c = document.createElement("canvas"); c.width = 600; c.height = 800; draw(c.getContext("2d"), 2);
+      resolve(await new Promise(r => c.toBlob(r, "image/jpeg", .88)));
+    };
+    const esc = e => { if (e.key === "Escape") done(false); };
+    $("cropOk").onclick = () => done(true); $("cropCancel").onclick = () => done(false);
+    document.addEventListener("keydown", esc);
+    fit(); z.value = 1; dlg.hidden = false; document.body.style.overflow = "hidden"; paint(); $("cropOk").focus();
+  });
+}
+const setPv = (el, blob) => { el.innerHTML = `<img alt="" src="${URL.createObjectURL(blob)}">`; };
+async function pickPhoto(src) {
+  const blob = await cropPhoto(src);
+  if (blob === undefined) { $("fMsg").textContent = T("photoErr"); $("fMsg").className = "msg err"; return; }
+  if (!blob) return;
+  S.photoSrc = src; S.photoBlob = blob; setPv($("pv"), blob); $("pvAdj").hidden = false;
+}
+$("fPhoto").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (f) await pickPhoto(f); });
+$("pvAdj").addEventListener("click", () => { if (S.photoSrc) pickPhoto(S.photoSrc); });
 $("bBack").addEventListener("click", () => { if (S.step > 1) { S.step--; $("fMsg").textContent = ""; renderJoin(); } });
 $("bNext").addEventListener("click", async () => {
   const m = $("fMsg"); m.className = "msg";
@@ -441,7 +481,7 @@ async function copy(text, btn, msgEl) {
 $("doneCopy").addEventListener("click", e => copy(S.done.ref, e.currentTarget, $("doneMsg")));
 $("donePdf").addEventListener("click", () => contractPdf(S.done, $("doneMsg")));
 $("doneNew").addEventListener("click", () => {
-  S.done = null; S.step = 1; S.photoBlob = null; S.idFile = null; S.resFile = null;
+  S.done = null; S.step = 1; S.photoBlob = null; S.photoSrc = null; S.idFile = null; S.resFile = null; $("pvAdj").hidden = true;
   $("f").reset(); $("pv").textContent = T("noPhoto"); $("terms").dataset.k = ""; renderJoin();
 });
 
@@ -551,7 +591,7 @@ function renderReq() {
   if (!list.length) { $("aRows").innerHTML = `<div class="empty">${esc(T("emptyAdmin"))}</div>`; return; }
   $("aRows").innerHTML = list.map((m, i) => {
     const okd = m.status === "approved", st = isStaff(m), old = (m.terms_version || 0) < curV(st ? "staff" : "player");
-    return `<div class="row${okd ? "" : " pendrow"}" style="--d:${i}"><div class="av">${imgTag(m) || esc(ini(m.name))}</div>
+    return `<div class="row${okd ? "" : " pendrow"}" style="--d:${i}"><div class="av${m.photo_path ? " avbtn" : ""}"${m.photo_path ? ` data-a="ph" data-id="${esc(m.id)}" role="button" tabindex="0" title="${esc(T("cropAdj"))}"` : ""}>${imgTag(m) || esc(ini(m.name))}</div>
     <div><b>${esc(m.name)}</b>${st ? `<span class="tag s">${esc(T("mgmt"))}</span>` : ""}<span class="tag${m.membership === "transfer" ? " p" : ""}">${esc(memName(m.membership))}</span>${okd ? `<span class="tag">${esc(T("stOk"))}</span>` : `<span class="tag p">${esc(T("pending"))}</span>`}
     <div class="meta">${esc(subOf(m))}${m.previous_team ? ` · ${esc(T("prevFrom"))} ${esc(m.previous_team)}` : ""} · ${m.phone ? `<span class="ltr">${esc(m.phone)}</span>` : esc(T("noNumber"))}${m.id_number ? ` · <span class="ltr">${esc(m.id_number)}</span>` : ""} · <span class="ltr">${esc(m.ref)}</span> · ${esc(T("submittedOn"))} ${esc(fmtD(m.created_at))}${old ? ` · ${esc(T("ver"))} ${m.terms_version}` : ""}</div>
     ${okd && m.decided_by_name ? `<div class="meta by">${esc(T("approvedBy")(m.decided_by_name, fmtD(m.decided_at)))}</div>` : ""}</div>
@@ -559,6 +599,7 @@ function renderReq() {
       <button data-a="ap" data-id="${esc(m.id)}" class="${okd ? "ghost" : ""}">${esc(okd ? T("unapprove") : T("approve"))}</button>
       ${m.id_doc_path ? `<button data-a="doc" data-p="${esc(m.id_doc_path)}" class="ghost">${esc(T("idDocBtn"))}</button>` : ""}
       ${m.resignation_doc_path ? `<button data-a="doc" data-p="${esc(m.resignation_doc_path)}" class="ghost">${esc(T("resDocBtn"))}</button>` : ""}
+      ${m.photo_path ? `<button data-a="ph" data-id="${esc(m.id)}" class="ghost">${esc(T("cropAdj"))}</button>` : ""}
       <button data-a="edit" data-id="${esc(m.id)}" class="ghost">${esc(T("editBtn"))}</button>
       <button data-a="pdf" data-id="${esc(m.id)}" class="ghost">${esc(T("contractPdf"))}</button>
       <button data-a="rm" data-id="${esc(m.id)}" class="dan">${esc(T("remove"))}</button>
@@ -568,7 +609,7 @@ function renderReq() {
 $("aChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.af = b.dataset.f; renderReq(); });
 $("aq").addEventListener("input", e => { S.aq = e.target.value.trim(); renderReq(); });
 $("aRows").addEventListener("click", async e => {
-  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const b = e.target.closest("button[data-a], .avbtn[data-a]"); if (!b) return;
   const a = b.dataset.a, msg = $("aMsg"); msg.className = "msg"; msg.textContent = "";
   if (a === "doc") {
     const w = window.open("", "_blank");
@@ -580,6 +621,7 @@ $("aRows").addEventListener("click", async e => {
   const m = S.members.find(x => x.id === b.dataset.id); if (!m) return;
   if (a === "pdf") return contractPdf(m, msg);
   if (a === "edit") return openEdit(m);
+  if (a === "ph") return adjustRowPhoto(m, msg);
   if (a === "rm" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("sure"); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; b.textContent = T("remove"); } }, 4000); return; }
   b.disabled = true;
   try {
@@ -646,10 +688,26 @@ function openEdit(m) {
   $("eName").value = m.name || ""; $("ePos").value = m.position || ""; $("eRole").value = m.role || "";
   $("ePhone").value = m.phone || ""; $("eId").value = m.id_number || ""; $("ePrev").value = m.previous_team || ""; $("eSign").value = (m.signed_name || "").slice(0, 20);
   $("ePosW").hidden = st; $("eRoleW").hidden = !st; $("ePrevW").hidden = m.membership !== "transfer";
+  S.ePhotoBlob = null; S.ePhotoSrc = null; $("ePhotoNote").textContent = "";
+  if (m.photo_path) $("ePv").innerHTML = imgTag(m); else $("ePv").textContent = T("noPhoto");
+  $("ePhotoAdj").hidden = !m.photo_path;
   $("eMsg").textContent = ""; $("editBox").hidden = false;
   $("editBox").scrollIntoView({ behavior: "smooth", block: "center" });
 }
-$("eCancel").addEventListener("click", () => { $("editBox").hidden = true; S.editId = null; });
+$("eCancel").addEventListener("click", () => { $("editBox").hidden = true; S.editId = null; S.ePhotoBlob = null; });
+async function ePickPhoto(src) {
+  const blob = await cropPhoto(src), n = $("ePhotoNote");
+  if (blob === undefined) { n.textContent = T("photoErr"); return; }
+  if (!blob) return;
+  S.ePhotoSrc = src; S.ePhotoBlob = blob; setPv($("ePv"), blob); $("ePhotoAdj").hidden = false; n.textContent = T("ePhotoPend");
+}
+$("ePhotoNew").addEventListener("click", () => $("ePhotoF").click());
+$("ePhotoF").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (f) await ePickPhoto(f); });
+$("ePhotoAdj").addEventListener("click", async () => {
+  let src = S.ePhotoSrc;
+  if (!src) { const m = S.members.find(x => x.id === S.editId); if (!m || !m.photo_path) return; try { src = await (await fetch(photoUrl(m.photo_path), { cache: "no-store" })).blob(); } catch (e) { $("ePhotoNote").textContent = T("photoErr"); return; } }
+  ePickPhoto(src);
+});
 $("eSave").addEventListener("click", async () => {
   const m = S.members.find(x => x.id === S.editId), msg = $("eMsg"); msg.className = "msg";
   if (!m) return;
@@ -660,14 +718,47 @@ $("eSave").addEventListener("click", async () => {
   if (m.membership === "transfer") patch.previous_team = $("ePrev").value.trim();
   const b = $("eSave"); b.disabled = true;
   try {
+    let newPhoto = null;
+    if (S.ePhotoBlob) {
+      newPhoto = `${m.id}-${Date.now().toString(36)}.jpg`;
+      const up = await sb.storage.from("photos").upload(newPhoto, S.ePhotoBlob, { contentType: "image/jpeg", upsert: false });
+      if (up.error) { msg.textContent = T("photoErr"); msg.classList.add("err"); return; }
+      patch.photo_path = newPhoto;
+    }
     const { error } = await sb.from("members").update(patch).eq("id", m.id);
-    if (error) { msg.textContent = T(error.code === "23505" ? (/phone/.test(error.message || "") ? "eDupPhone" : "eDupId") : "notAllowed"); msg.classList.add("err"); return; }
+    if (error) { if (newPhoto) sb.storage.from("photos").remove([newPhoto]); msg.textContent = T(error.code === "23505" ? (/phone/.test(error.message || "") ? "eDupPhone" : "eDupId") : "notAllowed"); msg.classList.add("err"); return; }
+    if (newPhoto) { if (m.photo_path && m.photo_path !== newPhoto) sb.storage.from("photos").remove([m.photo_path]); S.ePhotoBlob = null; $("ePhotoNote").textContent = ""; }
     await addLog("edit", m.id, name);
     await loadAdmin(); await loadPublic(); render();
     msg.textContent = T("eSaved"); msg.classList.add("ok");
     setTimeout(() => { $("editBox").hidden = true; S.editId = null; }, 1200);
   } finally { b.disabled = false; }
 });
+
+/* quick photo adjust from the requests list (works before approval) */
+async function saveMemberPhoto(m, blob) {
+  const path = `${m.id}-${Date.now().toString(36)}.jpg`;
+  const up = await sb.storage.from("photos").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+  if (up.error) return false;
+  const { error } = await sb.from("members").update({ photo_path: path }).eq("id", m.id);
+  if (error) { sb.storage.from("photos").remove([path]); return false; }
+  if (m.photo_path && m.photo_path !== path) sb.storage.from("photos").remove([m.photo_path]);
+  await addLog("edit", m.id, m.name);
+  return true;
+}
+async function adjustRowPhoto(m, msg) {
+  msg.className = "msg"; msg.textContent = "";
+  if (!m.photo_path) { msg.textContent = T("phNone"); return; }
+  let src; try { src = await (await fetch(photoUrl(m.photo_path), { cache: "no-store" })).blob(); } catch (e) { msg.textContent = T("photoErr"); msg.classList.add("err"); return; }
+  const blob = await cropPhoto(src);
+  if (blob === undefined) { msg.textContent = T("photoErr"); msg.classList.add("err"); return; }
+  if (!blob) return;
+  msg.textContent = T("sending");
+  if (!(await saveMemberPhoto(m, blob))) { msg.textContent = T("notAllowed"); msg.classList.add("err"); return; }
+  await loadAdmin(); await loadPublic(); render();
+  msg.textContent = T("phSaved"); msg.classList.add("ok");
+}
+$("aRows").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".avbtn")) { e.preventDefault(); e.target.click(); } });
 
 /* invite links (admin) */
 const invStatus = v => v.revoked ? "invRevoked" : new Date(v.expires_at) <= new Date() ? "invExpired" : (v.max_uses && v.uses >= v.max_uses) ? "invFull" : "invActive";
