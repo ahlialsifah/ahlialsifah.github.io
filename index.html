@@ -142,6 +142,40 @@ button.sm{min-height:38px;padding:6px 14px;font-size:14px;justify-self:start}
 .cvbox{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:12px;width:min(820px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .cvbox .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.cvbox h3{margin:0}
 #cvPages{display:grid;gap:12px}#cvPages img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.fhead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+.fprice{display:flex;gap:8px;flex-wrap:wrap}
+.fprice span{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+.fdays{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:18px;scroll-snap-type:x proximity}
+.fdays button{flex:0 0 auto;scroll-snap-align:start;display:grid;gap:2px;justify-items:center;min-width:72px;min-height:0;padding:10px 8px;border-radius:14px;background:var(--card2);color:var(--ink);border:1px solid var(--line);font:600 13px var(--fb)}
+.fdays button b{font:800 22px/1 var(--fh)}
+.fdays button.on{background:var(--g);border-color:var(--g);color:#fff}
+.flegend{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 12px;font-size:13px;color:var(--mute)}
+.flegend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:-1px}
+.lg-free::before{background:var(--card2);border:1.5px solid var(--g)}.lg-pend::before{background:#f5d76e}.lg-book::before{background:var(--red)}.lg-block::before{background:#9aa5a0}
+.fslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.slot{display:grid;gap:3px;justify-items:start;text-align:start;padding:10px 12px;min-height:62px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:700 15px var(--fb)}
+.slot small{color:var(--mute);font-weight:500;font-size:12.5px}
+.slot.free{border-color:color-mix(in srgb,var(--g) 45%,var(--line))}
+.slot.free:hover,.slot.pending:hover{border-color:var(--g);background:var(--card)}
+.slot.pending{background:color-mix(in srgb,#f5d76e 28%,var(--card2))}
+.slot.booked{background:color-mix(in srgb,var(--red) 12%,var(--card2));color:var(--mute);cursor:not-allowed}
+.slot.blocked,.slot.past{background:repeating-linear-gradient(135deg,var(--card2) 0 8px,color-mix(in srgb,var(--line) 55%,var(--card2)) 8px 16px);color:var(--mute);cursor:not-allowed}
+.slot.sel{background:var(--g);border-color:var(--g);color:#fff}.slot.sel small{color:#d6efdd}
+.slot:disabled{opacity:1}
+.fform{display:grid;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.ftotal{font:800 22px var(--fh)}
+.bkl{display:grid;gap:10px;margin-top:12px}
+.bkl:empty{display:none}
+.bkday{margin:10px 0 0;font:800 16px var(--fh);color:var(--g)}
+.bk{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.bk .when{display:grid;justify-items:center;text-align:center;gap:4px}.bk .when b{font:800 18px/1 var(--fh)}.bk .when small{color:var(--mute);font-size:12px}
+.bk .who{display:grid;gap:3px;min-width:0}.bk .who small{color:var(--mute)}.bk .who a{color:inherit}
+.bk .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.st{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.st.pending{background:#fff4cc;color:#6b5300;border-color:#f5d76e}.st.confirmed{background:var(--g);color:#fff;border-color:var(--g)}.st.rejected,.st.cancelled{color:var(--red)}
+.fadm{display:grid;gap:16px}
+a.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}a.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:640px){.bk{grid-template-columns:72px minmax(0,1fr)}.bk .acts{grid-column:1/-1;justify-content:flex-start}.fslots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .avbtn{cursor:pointer;outline-offset:2px}.avbtn:hover{box-shadow:0 0 0 3px var(--gold)}
 .cropwrap{position:fixed;inset:0;z-index:100;background:rgba(3,23,12,.72);display:grid;place-items:center;padding:14px;overflow:auto}
 .cropbox{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:10px;width:min(360px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -268,6 +302,7 @@ textarea[readonly]{background:#f3f7f2}
     <a href="#roster" data-v="roster" id="navRoster" hidden><span data-t="navSquad"></span></a>
     <a href="#join" data-v="join"><span data-t="navJoin"></span></a>
     <a href="#check" data-v="check"><span data-t="navCheck"></span></a>
+    <a href="#field" data-v="field" id="navField"><span data-t="navField"></span></a>
     <a href="#admin" data-v="admin" id="navAdminLink"><span data-t="navAdmin"></span><span class="dot" id="navDot" hidden></span></a>
   </nav>
   <button id="lang" type="button"></button>
@@ -401,6 +436,46 @@ textarea[readonly]{background:#f3f7f2}
     </div>
   </section>
 
+  <!-- FIELD BOOKING -->
+  <section id="v-field" class="view">
+    <div class="panel fld">
+      <div class="fhead"><div><h2 data-t="fTitle" style="font-size:30px"></h2><p class="hint" data-t="fSub" style="margin:0"></p></div><div class="fprice" id="fPrice"></div></div>
+      <p class="hint" id="fNote" hidden></p>
+      <div class="msg err" id="fClosedMsg" hidden></div>
+      <div id="fCal">
+        <div class="fdays" id="fDays" role="tablist"></div>
+        <div class="flegend"><span class="lg-free" data-t="fLegFree"></span><span class="lg-pend" data-t="fLegPend"></span><span class="lg-book" data-t="fLegBook"></span><span class="lg-block" data-t="fLegBlock"></span></div>
+        <div class="fslots" id="fSlots"></div>
+        <div class="fform" id="fForm" hidden>
+          <h3 id="fSel" style="margin:0"></h3>
+          <div style="display:grid;gap:8px"><span class="lbl" data-t="fHours"></span><div class="chips" id="fDur"></div></div>
+          <p class="hint" id="fReq" hidden style="margin:0"></p>
+          <div class="two"><label><span data-t="bName"></span><input id="bName" maxlength="80" autocomplete="name"></label><label><span data-t="bPhone"></span><input id="bPhone" type="tel" maxlength="20" autocomplete="tel" style="direction:ltr"></label></div>
+          <div class="two"><label><span data-t="bTeam"></span><input id="bTeam" maxlength="80"></label><label><span data-t="bNotes"></span><input id="bNotes" maxlength="300"></label></div>
+          <div class="ftotal" id="fTotal"></div>
+          <div class="btns"><button type="button" id="bSend" data-t="bSend"></button><button type="button" class="ghost" id="bCancel" data-t="bCancel"></button></div>
+          <div class="msg" id="bMsg" role="status"></div>
+        </div>
+      </div>
+      <div class="finish" id="fDone" hidden>
+        <div class="tick">✓</div>
+        <h3 data-t="bDone" style="margin:0"></h3>
+        <p class="hint" id="fDoneSum" style="margin:0"></p>
+        <p class="hint" data-t="bDoneSub" style="margin:0"></p>
+        <div class="code" id="fDoneCode"></div>
+        <div class="btns" style="justify-content:center"><button type="button" id="bCopy" data-t="copyCode"></button><button type="button" class="ghost" id="bAgain" data-t="bAnother"></button></div>
+        <div class="msg" id="bDoneMsg" role="status"></div>
+      </div>
+    </div>
+    <div class="panel chk2" style="margin-top:18px">
+      <h3 data-t="bkChkT" style="margin:0"></h3>
+      <p class="hint" data-t="bkChkSub"></p>
+      <form id="bkForm" class="linkbox" novalidate><input id="bkCode" autocomplete="off" placeholder="BK-XXXXXXXX" style="direction:ltr;text-transform:uppercase"><button data-t="chkBtn"></button></form>
+      <div class="msg" id="bkMsg" role="status"></div>
+      <div class="bkl" id="bkRes"></div>
+    </div>
+  </section>
+
   <!-- ADMIN -->
   <section id="v-admin" class="view">
     <div id="aLogin" class="panel login" hidden>
@@ -511,6 +586,41 @@ textarea[readonly]{background:#f3f7f2}
           <div class="msg" id="roleMsg" role="status"></div>
         </div>
         <div class="rows" id="roleRows" style="margin-top:16px"></div>
+      </div>
+      <div class="apane" id="ap-field">
+        <div class="fadm">
+          <div class="panel pane"><h3 data-t="faReq" style="margin:0"></h3><div class="bkl" id="faReq"></div></div>
+          <div class="panel pane"><h3 data-t="faUp" style="margin:0"></h3><div class="bkl" id="faUp"></div></div>
+          <div class="panel pane">
+            <h3 data-t="faAddT" style="margin:0"></h3>
+            <div class="two"><label><span data-t="faDay"></span><input type="date" id="aDay"></label><label><span data-t="faFrom"></span><select id="aStart"></select></label></div>
+            <div class="two"><label><span data-t="fHours"></span><select id="aHours"></select></label><label><span data-t="bName"></span><input id="aName" maxlength="80"></label></div>
+            <div class="two"><label><span data-t="bPhone"></span><input id="aPhone" type="tel" maxlength="20" style="direction:ltr"></label><label><span data-t="bTeam"></span><input id="aTeam" maxlength="80"></label></div>
+            <div class="btns"><button type="button" id="aAdd" data-t="faAdd"></button></div>
+            <div class="msg" id="aAddMsg" role="status"></div>
+          </div>
+          <div class="panel pane">
+            <div><h3 data-t="faBlockT" style="margin:0"></h3><p class="hint" data-t="faBlockSub"></p></div>
+            <div class="two"><label><span data-t="faDay"></span><input type="date" id="kDay"></label><label><span data-t="faReason"></span><input id="kReason" maxlength="120"></label></div>
+            <div class="two"><label><span data-t="faFrom"></span><select id="kFrom"></select></label><label><span data-t="faTo"></span><select id="kTo"></select></label></div>
+            <label class="chk"><input type="checkbox" id="kWhole"> <span data-t="faWhole"></span></label>
+            <div class="btns"><button type="button" id="kAdd" data-t="faBlockAdd"></button></div>
+            <div class="msg" id="kMsg" role="status"></div>
+            <div class="bkl" id="kRows"></div>
+          </div>
+          <div class="panel pane">
+            <h3 data-t="faSet" style="margin:0"></h3>
+            <div class="two"><label><span data-t="faOpen"></span><select id="sOpen"></select></label><label><span data-t="faClose"></span><select id="sClose"></select></label></div>
+            <div class="two"><label><span data-t="faDayPrice"></span><input id="sDayP" type="number" min="0" step="0.5" inputmode="decimal" style="direction:ltr"></label><label><span data-t="faNightPrice"></span><input id="sNightP" type="number" min="0" step="0.5" inputmode="decimal" style="direction:ltr"></label></div>
+            <div class="two"><label><span data-t="faNight"></span><select id="sNight"></select></label><label><span data-t="faCur"></span><input id="sCur" maxlength="8" style="direction:ltr"></label></div>
+            <div class="two"><label><span data-t="faMax"></span><select id="sMax"></select></label><label><span data-t="faAhead"></span><input id="sAhead" type="number" min="1" max="120" inputmode="numeric" style="direction:ltr"></label></div>
+            <label><span data-t="faNote"></span><input id="sNote" maxlength="300"></label>
+            <label class="chk"><input type="checkbox" id="sIsOpen"> <span data-t="faIsOpen"></span></label>
+            <div class="btns"><button type="button" id="sSave" data-t="faSave"></button></div>
+            <div class="msg" id="sMsg" role="status"></div>
+          </div>
+          <details class="panel pane"><summary style="cursor:pointer"><h3 data-t="faHist" style="display:inline;margin:0"></h3></summary><div class="bkl" id="faHist"></div></details>
+        </div>
       </div>
       <div class="apane" id="ap-log"><div class="rows" id="logRows"></div></div>
     </div>
