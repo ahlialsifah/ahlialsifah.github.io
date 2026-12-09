@@ -134,6 +134,16 @@ input[type=tel],#fId{direction:ltr;text-align:start}
 .pv{width:120px;aspect-ratio:3/4;border-radius:14px;background:var(--card2);border:2px dashed var(--line);overflow:hidden;flex:none;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:6px}
 .pv:has(img){padding:0;border-style:solid}
 .pv img{width:100%;height:100%;object-fit:cover}
+button.sm{min-height:38px;padding:6px 14px;font-size:14px;justify-self:start}
+.lbl{font-weight:700;font-size:14px}
+.avbtn{cursor:pointer;outline-offset:2px}.avbtn:hover{box-shadow:0 0 0 3px var(--gold)}
+.cropwrap{position:fixed;inset:0;z-index:100;background:rgba(3,23,12,.72);display:grid;place-items:center;padding:14px;overflow:auto}
+.cropbox{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:10px;width:min(360px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cropbox h3{margin:0}.cropbox .hint{margin:0}
+#cropCv{width:300px;height:400px;max-width:100%;justify-self:center;border-radius:12px;touch-action:none;cursor:grab;background:#eee;outline:3px solid var(--gold);outline-offset:-1px}
+#cropCv:active{cursor:grabbing}
+.cropbox input[type=range]{width:100%;accent-color:var(--g)}
+.cropbox .btns{justify-content:center}
 .terms{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;max-height:380px;overflow:auto}
 .terms h4{font:800 22px var(--fh);margin:0}
 .terms .ver{display:inline-block;font-size:12px;font-weight:700;background:var(--gold);color:var(--gd);border-radius:6px;padding:1px 8px;margin-top:6px}
@@ -312,7 +322,8 @@ textarea[readonly]{background:#f3f7f2}
                 <div class="pv" id="pv"></div>
                 <label style="flex:1"><span data-t="photo"></span>
                   <input type="file" id="fPhoto" accept="image/*">
-                  <span class="hint" data-t="photoHint"></span></label>
+                  <span class="hint" data-t="photoHint"></span>
+                  <button type="button" class="ghost sm" id="pvAdj" data-t="cropAdj" hidden></button></label>
               </div>
               <label><span data-t="name"></span><input id="fName" autocomplete="name" maxlength="80"></label>
               <label id="posWrap"><span data-t="position"></span><select id="fPos"></select></label>
@@ -418,6 +429,7 @@ textarea[readonly]{background:#f3f7f2}
       <div class="apane" id="ap-req">
         <div class="panel pane" id="editBox" hidden style="margin-bottom:16px">
           <h3 id="editTitle"></h3>
+          <div class="photo"><div class="pv" id="ePv"></div><div style="flex:1;display:grid;gap:8px;justify-items:start"><span class="lbl" data-t="ePhotoL"></span><input type="file" id="ePhotoF" accept="image/*" hidden><div class="btns"><button type="button" class="ghost sm" id="ePhotoNew" data-t="ePhotoNew"></button><button type="button" class="ghost sm" id="ePhotoAdj" data-t="cropAdj"></button></div><span class="hint" id="ePhotoNote" role="status"></span></div></div>
           <div class="two"><label><span data-t="name"></span><input id="eName" maxlength="80"></label><label id="ePosW"><span data-t="position"></span><select id="ePos"></select></label><label id="eRoleW" hidden><span data-t="role"></span><select id="eRole"></select></label></div>
           <div class="two"><label><span data-t="phone"></span><input id="ePhone" type="tel" maxlength="20" style="direction:ltr"></label><label><span data-t="idNo"></span><input id="eId" maxlength="20" style="direction:ltr"></label></div>
           <div class="two"><label><span data-t="sigName"></span><input id="eSign" maxlength="20"></label><label id="ePrevW"><span data-t="prevTeam"></span><input id="ePrev" maxlength="80"></label></div>
@@ -498,6 +510,16 @@ textarea[readonly]{background:#f3f7f2}
     </div>
   </section>
 </div></main>
+<div class="cropwrap" id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="cropT">
+  <div class="cropbox">
+    <h3 id="cropT" data-t="cropTitle"></h3>
+    <p class="hint" data-t="cropHint"></p>
+    <canvas id="cropCv"></canvas>
+    <label><span data-t="cropZoom"></span><input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1"></label>
+    <div class="btns"><button type="button" class="ghost sm" id="cropRot" data-t="cropRot"></button><button type="button" class="ghost sm" id="cropReset" data-t="cropReset"></button></div>
+    <div class="btns"><button type="button" id="cropOk" data-t="cropOk"></button><button type="button" class="ghost" id="cropCancel" data-t="cropCancel"></button></div>
+  </div>
+</div>
 <footer><div class="wrap" data-t="footer"></div></footer>
 
 <script src="config.js"></script>
