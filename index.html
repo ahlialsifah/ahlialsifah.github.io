@@ -136,6 +136,10 @@ input[type=tel],#fId{direction:ltr;text-align:start}
 .pv img{width:100%;height:100%;object-fit:cover}
 button.sm{min-height:38px;padding:6px 14px;font-size:14px;justify-self:start}
 .lbl{font-weight:700;font-size:14px}
+.cvwrap{position:fixed;inset:0;z-index:90;background:rgba(3,23,12,.72);display:grid;place-items:start center;padding:14px;overflow:auto}
+.cvbox{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:12px;width:min(820px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cvbox .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.cvbox h3{margin:0}
+#cvPages{display:grid;gap:12px}#cvPages img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .avbtn{cursor:pointer;outline-offset:2px}.avbtn:hover{box-shadow:0 0 0 3px var(--gold)}
 .cropwrap{position:fixed;inset:0;z-index:100;background:rgba(3,23,12,.72);display:grid;place-items:center;padding:14px;overflow:auto}
 .cropbox{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:10px;width:min(360px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -413,7 +417,7 @@ textarea[readonly]{background:#f3f7f2}
     </div>
     <div id="aDesk" hidden>
       <div class="bar"><div><h2 data-t="adminTitle"></h2><p class="who" id="aWho"></p></div>
-        <div class="btns"><button id="aRoster" data-t="rosterPdf"></button><button type="button" class="ghost" id="aRefresh" data-t="refresh"></button><button type="button" class="ghost" id="pwOpen" data-t="pwBtn"></button><button type="button" class="ghost" id="lOut" data-t="signOut"></button></div>
+        <div class="btns"><button id="aRoster" data-t="rosterPdf"></button><button type="button" class="ghost" id="aXls" data-t="xlsBtn"></button><button type="button" class="ghost" id="aRefresh" data-t="refresh"></button><button type="button" class="ghost" id="pwOpen" data-t="pwBtn"></button><button type="button" class="ghost" id="lOut" data-t="signOut"></button></div>
       </div>
       <div class="panel pane" id="pwBox" hidden style="max-width:520px;margin-bottom:18px">
         <h3 data-t="pwTitle"></h3>
@@ -510,6 +514,13 @@ textarea[readonly]{background:#f3f7f2}
     </div>
   </section>
 </div></main>
+<div class="cvwrap" id="cview" hidden role="dialog" aria-modal="true" aria-labelledby="cvT">
+  <div class="cvbox">
+    <div class="bar"><h3 id="cvT"></h3><div class="btns"><button type="button" class="sm" id="cvEdit" data-t="cvEdit"></button><button type="button" class="ghost sm" id="cvPdf" data-t="cvPdf"></button><button type="button" class="ghost sm" id="cvClose" data-t="cvClose"></button></div></div>
+    <p class="hint" data-t="cvNote" style="margin:0"></p>
+    <div id="cvPages"></div>
+  </div>
+</div>
 <div class="cropwrap" id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="cropT">
   <div class="cropbox">
     <h3 id="cropT" data-t="cropTitle"></h3>
