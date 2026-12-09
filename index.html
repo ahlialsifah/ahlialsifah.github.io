@@ -615,6 +615,7 @@ textarea[readonly]{background:#f3f7f2}
         <div class="panel pane">
           <div><h3 data-t="admTitle"></h3><p class="hint" data-t="admSub"></p></div>
           <div class="two"><label><span data-t="username"></span><input id="nEmail" autocapitalize="off" spellcheck="false" style="direction:ltr"></label><label><span data-t="name"></span><input id="nName" maxlength="80"></label></div>
+          <label><span data-t="newPw"></span><input id="nPass" type="password" autocomplete="new-password" maxlength="72" style="direction:ltr"></label>
           <div class="btns"><button type="button" id="nAdd" data-t="admAdd"></button></div>
           <div class="msg" id="nMsg" role="status"></div>
           <div class="rows" id="admRows"></div>
@@ -662,6 +663,7 @@ textarea[readonly]{background:#f3f7f2}
           <div class="panel pane" id="faStaffP" hidden>
             <div><h3 data-t="fsT" style="margin:0"></h3><p class="hint" data-t="fsSub"></p></div>
             <div class="two"><label><span data-t="fsUser"></span><input id="fsUser" autocapitalize="off" spellcheck="false" style="direction:ltr"></label><label><span data-t="name"></span><input id="fsName" maxlength="80"></label></div>
+            <label><span data-t="newPw"></span><input id="fsPass" type="password" autocomplete="new-password" maxlength="72" style="direction:ltr"></label>
             <div class="btns"><button type="button" id="fsAdd" data-t="fsAdd"></button></div>
             <div class="msg" id="fsMsg" role="status"></div>
             <div class="bkl" id="fsRows"></div>
@@ -704,8 +706,8 @@ textarea[readonly]{background:#f3f7f2}
 </div>
 <footer><div class="wrap" data-t="footer"></div></footer>
 
-<script src="config.js?v=20261209f"></script>
+<script src="config.js?v=20261209g"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="app.js?v=20261209f"></script>
+<script src="app.js?v=20261209g"></script>
 </body>
 </html>
