@@ -85,7 +85,7 @@ const MEM = ["existing","new","transfer"];
 
 const L = {
 en:{club:"Ahli Al-Sifah Team",clubAlt:"فريق أهلي السيفة",since:"Est. 2010 · Sport · Culture · Volunteering · Community",lang:"العربية",
-navSquad:"Squad",navJoin:"Join the team",navCheck:"My application",navAdmin:"Admin",
+navSquad:"Squad",navJoin:"Join the team",navCheck:"My application",navField:"Book the field",fTitle:"Book the field",fSub:"Pick a day and a free hour. The team management confirms every booking.",fDayP:"Day",fNightP:"Night",fPer:(p,c)=>`${p} ${c} / hour`,fFrom:h=>`from ${h}`,fLegFree:"Available",fLegPend:"Requested",fLegBook:"Booked",fLegBlock:"Not available",fPast:"Passed",fClosed:"New bookings are closed for now. Please check again later.",fNoHours:"The field is closed on this day.",fHours:"How many hours?",fHr:n=>n===1?"1 hour":`${n} hours`,fTotal:(p,c)=>`Total: ${p} ${c}`,fPayNote:"Payment at the field.",fReqNote:"Someone else has requested this time. You can still request it; the team management decides.",bName:"Your name",bPhone:"Phone (WhatsApp)",bTeam:"Team or group (optional)",bNotes:"Notes (optional)",bSend:"Send booking request",bCancel:"Cancel",bSending:"Sending…",bDone:"Booking request sent!",bDoneSub:"The team management will confirm your booking. Keep this code to check its status:",bAnother:"Book another time",bNeed:"Enter your name and a valid phone number.",bErr:{BK_PAST:"That time has already passed. Please pick another.",BK_TAKEN:"Sorry, that time was just booked. Please pick another.",BK_BLOCKED:"That time is not available. Please pick another.",BK_LIMIT:"This phone number already has 3 active bookings.",BK_CLOSED:"New bookings are closed for now.",BK_FAR:"That day is too far ahead.",BK_HOURS:"Those hours are outside the opening hours.",def:"Couldn't send the request. Check your connection and try again."},bkChkT:"Check my booking",bkChkSub:"Enter the code you received after booking.",bkNone:"No booking found with that code.",bkSt:{pending:"Awaiting confirmation",confirmed:"Confirmed",rejected:"Not accepted",cancelled:"Cancelled"},tabField:"Field",faReq:"Booking requests",faUp:"Upcoming bookings",faHist:"Past, declined and cancelled",faNone:"Nothing here yet.",faOk:"Confirm",faNo:"Decline",faCancel:"Cancel booking",faWa:"WhatsApp",faSure:"Tap again",faWaOk:(n,d,t,h,p,c)=>`Hello ${n}, your booking at the Ahli Al-Sifah field is confirmed: ${d}, ${t} (${h}). Total ${p} ${c}, payable at the field.`,faWaNo:(n,d,t)=>`Hello ${n}, sorry, we could not confirm your booking for ${d}, ${t}. Please choose another time.`,faWaCan:(n,d,t)=>`Hello ${n}, your booking at the Ahli Al-Sifah field for ${d}, ${t} has been cancelled.`,faSet:"Field settings",faOpen:"Opens at",faClose:"Closes at",faNight:"Night price starts at",faDayPrice:"Day price per hour",faNightPrice:"Night price per hour",faCur:"Currency",faMax:"Longest booking",faAhead:"Bookable days ahead",faIsOpen:"Accept new booking requests",faNote:"Note shown to customers (optional)",faSave:"Save settings",faSaved:"Settings saved.",faBad:"Check the hours and prices: closing must be after opening, and prices can't be negative.",faBlockT:"Block times",faBlockSub:"Close the field for training, matches or maintenance. Blocked times can't be booked.",faDay:"Day",faFrom:"From",faTo:"To",faWhole:"Whole day",faReason:"Reason (optional)",faBlockAdd:"Block",faUnblock:"Remove",faBlocked:"Time blocked.",faAddT:"Add a booking (phone or walk-in)",faAdd:"Add confirmed booking",faAdded:"Booking added and confirmed.",faNeedDay:"Choose the day and time.",faTaken:"That time overlaps a confirmed booking or a blocked time.",faPastErr:"That time has already passed.",navAdmin:"Admin",
 kPlayers:"Players",kStaff:"Management",kGroups:"Positions filled",kPending:"Awaiting approval",
 squadTitle:"The squad",squadSub:"Approved players and management of Ahli Al-Sifah Team.",search:"Search by name…",all:"All",mgmt:"Management",eKindL:"Type",eKindNote:k=>k==="staff"?"This member will move to Management. Their contract will switch to the current management terms.":"This member will move to Players. Their contract will switch to the current player terms.",
 empty:"No one matches.",emptyAll:"No approved members yet.",pending:"Pending",
@@ -134,7 +134,7 @@ edHelp:"Write one term per line. Start a line with a short heading and a colon t
 edSave:"Publish new version",edReset:"Discard changes",edNeed:"Add at least one term.",edSaved:v=>`Published as version ${v}.`,edOwner:"Only the owner can change the contracts.",
 edCurrent:(v,d)=>`Current version ${v}${d?" · published "+d:" · built-in"}`,
 admTitle:"Admins",admSub:"The person first creates an account on this page (Admin → Create admin account) with a username and password. Then add their username here.",admAdd:"Add admin",admNoUser:"No account with that username yet. Ask them to create an admin account first.",admAdded:"Admin added.",owner:"Owner",
-log:{roleAdd:(b,t)=>`${b} added the role ${t}`,roleRemove:(b,t)=>`${b} removed the role ${t}`,roleRestore:(b,t)=>`${b} restored the role ${t}`,edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,delinv:(b,t)=>`${b} deleted invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
+log:{bkOk:(b,t)=>`${b} confirmed the field booking ${t}`,bkNo:(b,t)=>`${b} declined the field booking ${t}`,bkCancel:(b,t)=>`${b} cancelled the field booking ${t}`,bkAdd:(b,t)=>`${b} added the field booking ${t}`,bkSet:(b)=>`${b} updated the field settings`,bkBlock:(b,t)=>`${b} blocked the field: ${t}`,bkUnblock:(b,t)=>`${b} reopened the field: ${t}`,roleAdd:(b,t)=>`${b} added the role ${t}`,roleRemove:(b,t)=>`${b} removed the role ${t}`,roleRestore:(b,t)=>`${b} restored the role ${t}`,edit:(b,t)=>`${b} edited the details of ${t}`,invite:(b,t)=>`${b} created invite link ${t}`,revoke:(b,t)=>`${b} revoked invite link ${t}`,delinv:(b,t)=>`${b} deleted invite link ${t}`,approve:(b,t)=>`${b} approved ${t}`,unapprove:(b,t)=>`${b} removed approval for ${t}`,remove:(b,t)=>`${b} removed ${t}`,addAdmin:(b,t)=>`${b} made ${t} an admin`,rmAdmin:(b,t)=>`${b} removed admin ${t}`,terms:(b,t)=>`${b} published ${t}`},
 logEmpty:"No activity yet.",cVer:(k,v)=>`${k} contract v${v}`,someone:"An admin",
 footer:"Ahli Al-Sifah Team · since 2010",
 noCfg:"Setup needed: add your Supabase URL and key in config.js (see README).",loadErr:"Couldn't load the team data. Check your connection.",
@@ -143,7 +143,7 @@ pName:"NAME",pId:"ID / PASSPORT",pPos:"POSITION",pRole:"ROLE",pContact:"CONTACT"
 pSig:"MEMBER SIGNATURE",pSigP:"PLAYER SIGNATURE",pSigned:"Signed electronically on ",pClub:"TEAM MANAGEMENT",pApprovedBy:(n,d)=>`Approved by ${n}, ${d}`,pSigLine:"Signature: ______________",pDateLine:"Date: ______________",
 pRoster:(n,d)=>`Team roster · ${n} members · ${d}`,pMember:"MEMBER",pPosRole:"POSITION / ROLE",pFoot:(n,o)=>`Ahli Al-Sifah Team · since 2010 · page ${n} of ${o}`,pClubName:"AHLI AL-SIFAH TEAM",pMgmtSec:"MANAGEMENT",pPlayersSec:"PLAYERS"},
 ar:{club:"فريق أهلي السيفة",clubAlt:"Ahli Al-Sifah Team",since:"تأسس 2010 · رياضة · ثقافة · تطوع · مجتمع",lang:"English",
-navSquad:"الفريق",navJoin:"انضم للفريق",navCheck:"طلبي",navAdmin:"الإدارة",
+navSquad:"الفريق",navJoin:"انضم للفريق",navCheck:"طلبي",navField:"حجز الملعب",fTitle:"حجز الملعب",fSub:"اختر اليوم والساعة المتاحة، وتؤكد إدارة الفريق كل حجز.",fDayP:"نهارًا",fNightP:"ليلًا",fPer:(p,c)=>`${p} ${c} / الساعة`,fFrom:h=>`من ${h}`,fLegFree:"متاح",fLegPend:"مطلوب",fLegBook:"محجوز",fLegBlock:"غير متاح",fPast:"انتهى",fClosed:"استقبال الحجوزات الجديدة متوقف حاليًا. يرجى المحاولة لاحقًا.",fNoHours:"الملعب مغلق في هذا اليوم.",fHours:"كم ساعة؟",fHr:n=>n===1?"ساعة واحدة":n===2?"ساعتان":`${n} ساعات`,fTotal:(p,c)=>`الإجمالي: ${p} ${c}`,fPayNote:"الدفع في الملعب.",fReqNote:"هناك طلب آخر لهذا الوقت. يمكنك الطلب أيضًا، والقرار لإدارة الفريق.",bName:"الاسم",bPhone:"رقم الهاتف (واتساب)",bTeam:"الفريق أو المجموعة (اختياري)",bNotes:"ملاحظات (اختياري)",bSend:"إرسال طلب الحجز",bCancel:"إلغاء",bSending:"جارٍ الإرسال…",bDone:"تم إرسال طلب الحجز!",bDoneSub:"ستؤكد إدارة الفريق حجزك. احتفظ بهذا الرمز لمتابعة حالة الحجز:",bAnother:"حجز وقت آخر",bNeed:"أدخل اسمك ورقم هاتف صحيح.",bErr:{BK_PAST:"هذا الوقت انتهى. يرجى اختيار وقت آخر.",BK_TAKEN:"عذرًا، تم حجز هذا الوقت للتو. يرجى اختيار وقت آخر.",BK_BLOCKED:"هذا الوقت غير متاح. يرجى اختيار وقت آخر.",BK_LIMIT:"لدى هذا الرقم 3 حجوزات نشطة بالفعل.",BK_CLOSED:"استقبال الحجوزات الجديدة متوقف حاليًا.",BK_FAR:"هذا اليوم بعيد جدًا.",BK_HOURS:"هذه الساعات خارج أوقات العمل.",def:"تعذّر إرسال الطلب. تحقّق من الاتصال وحاول مجددًا."},bkChkT:"متابعة حجزي",bkChkSub:"أدخل الرمز الذي حصلت عليه بعد الحجز.",bkNone:"لا يوجد حجز بهذا الرمز.",bkSt:{pending:"بانتظار التأكيد",confirmed:"مؤكد",rejected:"لم يُقبل",cancelled:"ملغى"},tabField:"الملعب",faReq:"طلبات الحجز",faUp:"الحجوزات القادمة",faHist:"السابقة والمرفوضة والملغاة",faNone:"لا يوجد شيء بعد.",faOk:"تأكيد",faNo:"رفض",faCancel:"إلغاء الحجز",faWa:"واتساب",faSure:"اضغط مجددًا",faWaOk:(n,d,t,h,p,c)=>`مرحبًا ${n}، تم تأكيد حجزك في ملعب أهلي السيفة: ${d}، ${t} (${h}). الإجمالي ${p} ${c}، يُدفع في الملعب.`,faWaNo:(n,d,t)=>`مرحبًا ${n}، نعتذر، لم نتمكن من تأكيد حجزك يوم ${d}، ${t}. يرجى اختيار وقت آخر.`,faWaCan:(n,d,t)=>`مرحبًا ${n}، تم إلغاء حجزك في ملعب أهلي السيفة يوم ${d}، ${t}.`,faSet:"إعدادات الملعب",faOpen:"يفتح الساعة",faClose:"يغلق الساعة",faNight:"يبدأ السعر الليلي الساعة",faDayPrice:"سعر الساعة نهارًا",faNightPrice:"سعر الساعة ليلًا",faCur:"العملة",faMax:"أطول مدة للحجز",faAhead:"أيام الحجز المسبق",faIsOpen:"استقبال طلبات حجز جديدة",faNote:"ملاحظة تظهر للعملاء (اختياري)",faSave:"حفظ الإعدادات",faSaved:"تم حفظ الإعدادات.",faBad:"تحقّق من الساعات والأسعار: يجب أن يكون الإغلاق بعد الفتح، والأسعار لا تقل عن صفر.",faBlockT:"إغلاق أوقات",faBlockSub:"أغلق الملعب للتدريب أو المباريات أو الصيانة. لا يمكن حجز الأوقات المغلقة.",faDay:"اليوم",faFrom:"من",faTo:"إلى",faWhole:"اليوم كاملًا",faReason:"السبب (اختياري)",faBlockAdd:"إغلاق",faUnblock:"إزالة",faBlocked:"تم إغلاق الوقت.",faAddT:"إضافة حجز (هاتفي أو حضوري)",faAdd:"إضافة حجز مؤكد",faAdded:"تمت إضافة الحجز وتأكيده.",faNeedDay:"اختر اليوم والوقت.",faTaken:"هذا الوقت يتداخل مع حجز مؤكد أو وقت مغلق.",faPastErr:"هذا الوقت انتهى.",navAdmin:"الإدارة",
 kPlayers:"لاعب",kStaff:"عضو إدارة",kGroups:"مراكز مكتملة",kPending:"بانتظار الاعتماد",
 squadTitle:"تشكيلة الفريق",squadSub:"اللاعبون وأعضاء الإدارة المعتمدون في فريق أهلي السيفة.",search:"ابحث بالاسم…",all:"الكل",mgmt:"الإدارة",eKindL:"الصفة",eKindNote:k=>k==="staff"?"سينتقل هذا العضو إلى الإدارة، وسيتحوّل عقده إلى بنود الإدارة الحالية.":"سينتقل هذا العضو إلى اللاعبين، وسيتحوّل عقده إلى بنود اللاعبين الحالية.",
 empty:"لا توجد نتائج مطابقة.",emptyAll:"لا يوجد أعضاء معتمدون بعد.",pending:"قيد المراجعة",
@@ -192,7 +192,7 @@ edHelp:"اكتب كل بند في سطر مستقل. لجعل عنوان الب�
 edSave:"نشر إصدار جديد",edReset:"تجاهل التعديلات",edNeed:"أضف بندًا واحدًا على الأقل.",edSaved:v=>`تم النشر كإصدار ${v}.`,edOwner:"فقط المالك يمكنه تعديل العقود.",
 edCurrent:(v,d)=>`الإصدار الحالي ${v}${d?" · نُشر "+d:" · الإصدار الأساسي"}`,
 admTitle:"المشرفون",admSub:"ينشئ الشخص أولًا حسابًا من هذه الصفحة (الإدارة ← إنشاء حساب مشرف) باسم مستخدم وكلمة مرور، ثم أضف اسم المستخدم هنا.",admAdd:"إضافة مشرف",admNoUser:"لا يوجد حساب بهذا الاسم بعد. اطلب منه إنشاء حساب مشرف أولًا.",admAdded:"تمت إضافة المشرف.",owner:"المالك",
-log:{roleAdd:(b,t)=>`${b} أضاف المنصب ${t}`,roleRemove:(b,t)=>`${b} حذف المنصب ${t}`,roleRestore:(b,t)=>`${b} استعاد المنصب ${t}`,edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,delinv:(b,t)=>`${b} حذف رابط الدعوة ${t} نهائيًا`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
+log:{bkOk:(b,t)=>`${b} أكّد حجز الملعب ${t}`,bkNo:(b,t)=>`${b} رفض حجز الملعب ${t}`,bkCancel:(b,t)=>`${b} ألغى حجز الملعب ${t}`,bkAdd:(b,t)=>`${b} أضاف حجز الملعب ${t}`,bkSet:(b)=>`${b} حدّث إعدادات الملعب`,bkBlock:(b,t)=>`${b} أغلق الملعب: ${t}`,bkUnblock:(b,t)=>`${b} أعاد فتح الملعب: ${t}`,roleAdd:(b,t)=>`${b} أضاف المنصب ${t}`,roleRemove:(b,t)=>`${b} حذف المنصب ${t}`,roleRestore:(b,t)=>`${b} استعاد المنصب ${t}`,edit:(b,t)=>`${b} عدّل بيانات ${t}`,invite:(b,t)=>`${b} أنشأ رابط الدعوة ${t}`,revoke:(b,t)=>`${b} ألغى رابط الدعوة ${t}`,delinv:(b,t)=>`${b} حذف رابط الدعوة ${t} نهائيًا`,approve:(b,t)=>`${b} اعتمد ${t}`,unapprove:(b,t)=>`${b} ألغى اعتماد ${t}`,remove:(b,t)=>`${b} حذف ${t}`,addAdmin:(b,t)=>`${b} عيّن ${t} مشرفًا`,rmAdmin:(b,t)=>`${b} أزال المشرف ${t}`,terms:(b,t)=>`${b} نشر ${t}`},
 logEmpty:"لا يوجد نشاط بعد.",cVer:(k,v)=>`عقد ${k} الإصدار ${v}`,someone:"أحد المشرفين",
 footer:"فريق أهلي السيفة · منذ 2010",
 noCfg:"يلزم الإعداد: أضف رابط Supabase والمفتاح في ملف config.js (راجع README).",loadErr:"تعذّر تحميل بيانات الفريق. تحقق من الاتصال.",
@@ -289,9 +289,9 @@ function applyLang() {
 $("lang").addEventListener("click", () => { LANG = AR() ? "en" : "ar"; try { localStorage.setItem("aas-lang", LANG); } catch (e) {} applyLang(); });
 function show() {
   const adm = !!S.me.admin;
-  $("navRoster").hidden = !adm; $("navAdminLink").hidden = !!S.invLink && !adm;
+  $("navRoster").hidden = !adm; $("navAdminLink").hidden = !!S.invLink && !adm; $("navField").hidden = !!S.invLink && !adm;
   let v = (location.hash || "").slice(1);
-  if (!["roster","join","check","admin"].includes(v) || (v === "roster" && !adm)) v = adm ? "roster" : "join";
+  if (!["roster","join","check","field","admin"].includes(v) || (v === "roster" && !adm) || (v === "field" && S.invLink && !adm)) v = adm ? "roster" : S.invLink ? "join" : "field";
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
 }
@@ -523,7 +523,7 @@ async function refreshMe() {
   S.me = { admin: !!(data && data.admin), owner: !!(data && data.owner), name: (data && data.name) || shortUser(S.session.user.email) };
 }
 async function loadAdmin() {
-  if (!S.me.admin) { S.members = []; S.logs = []; S.admins = []; S.invites = []; return; }
+  if (!S.me.admin) { S.members = []; S.logs = []; S.admins = []; S.invites = []; S.bks = []; S.blocks = []; return; }
   const [m, l, a, inv] = await Promise.all([
     sb.from("members").select("*").order("created_at", { ascending: false }),
     sb.from("activity").select("*").order("at", { ascending: false }).limit(100),
@@ -532,6 +532,7 @@ async function loadAdmin() {
   ]);
   S.members = m.data || []; S.logs = l.data || []; S.admins = a.data || []; S.invites = inv.data || [];
   await signPhotos(S.members);
+  await loadFieldAdmin();
 }
 async function onAuth(session) {
   S.session = session; await refreshMe(); await Promise.all([loadAdmin(), loadPublic()]); render();
@@ -592,11 +593,12 @@ function renderAdmin() {
   const all = S.members, ap = all.filter(m => m.status === "approved"), pend = all.length - ap.length;
   $("tiles").innerHTML = [["tTotal", all.length, ""], ["tPending", pend, pend ? "hl" : ""], ["tPlayers", ap.filter(m => !isStaff(m)).length, ""], ["tStaff", ap.filter(isStaff).length, ""]]
     .map(([k, v, c]) => `<div class="tile ${c}"><b>${v}</b><span>${esc(T(k))}</span></div>`).join("");
-  const tabs = [["req", "tabReq"], ["inv", "tabInv"], ["roles", "tabRoles"], ...(S.me.owner ? [["terms", "tabTerms"], ["admins", "tabAdmins"]] : []), ["log", "tabLog"]];
+  const bkPend = S.bks.filter(b => b.status === "pending" && isUpcoming(b)).length;
+  const tabs = [["req", "tabReq"], ["field", "tabField"], ["inv", "tabInv"], ["roles", "tabRoles"], ...(S.me.owner ? [["terms", "tabTerms"], ["admins", "tabAdmins"]] : []), ["log", "tabLog"]];
   if (!tabs.some(t => t[0] === S.at)) S.at = "req";
-  $("aTabs").innerHTML = tabs.map(([k, l]) => `<button type="button" data-at="${k}" class="${S.at === k ? "on" : ""}">${esc(T(l))}${k === "req" && pend ? ` (${pend})` : ""}</button>`).join("");
+  $("aTabs").innerHTML = tabs.map(([k, l]) => `<button type="button" data-at="${k}" class="${S.at === k ? "on" : ""}">${esc(T(l))}${k === "req" && pend ? ` (${pend})` : ""}${k === "field" && bkPend ? ` (${bkPend})` : ""}</button>`).join("");
   document.querySelectorAll(".apane").forEach(p => p.classList.toggle("on", p.id === "ap-" + S.at));
-  renderReq(); renderInvite(); renderRoles(); renderEditor(); renderAdmins(); renderLog();
+  renderReq(); renderInvite(); renderRoles(); renderEditor(); renderAdmins(); renderLog(); renderFieldAdmin();
 }
 $("aTabs").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (!b) return; S.at = b.dataset.at; $("aMsg").textContent = ""; renderAdmin(); });
 function renderReq() {
@@ -967,7 +969,7 @@ $("admRows").addEventListener("click", async e => {
 /* activity */
 function renderLog() {
   if (!S.logs.length) { $("logRows").innerHTML = `<div class="empty">${esc(T("logEmpty"))}</div>`; return; }
-  const ic = { roleAdd: ["＋", "t"], roleRemove: ["−", "x"], roleRestore: ["↺", "a"], edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], delinv: ["🗑", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
+  const ic = { bkOk: ["✓", ""], bkNo: ["✕", "x"], bkCancel: ["⊘", "x"], bkAdd: ["＋", "t"], bkSet: ["⚙", "a"], bkBlock: ["⛔", "x"], bkUnblock: ["↺", "a"], roleAdd: ["＋", "t"], roleRemove: ["−", "x"], roleRestore: ["↺", "a"], edit: ["✎", "a"], invite: ["＋", "t"], revoke: ["⊘", "x"], delinv: ["🗑", "x"], approve: ["✓", ""], unapprove: ["↺", "a"], remove: ["✕", "x"], addAdmin: ["★", "a"], rmAdmin: ["☆", "a"], terms: ["§", "t"] };
   $("logRows").innerHTML = S.logs.map(l => {
     const f = T("log")[l.type]; if (!f) return "";
     let tgt = l.target_name || "—";
@@ -977,7 +979,7 @@ function renderLog() {
   }).join("");
 }
 
-function render() { fillRoleSelect(); renderHero(); renderRoster(); renderJoin(); renderCheck(); renderAdmin(); if (stKey) status(stKey); show(); }
+function render() { fillRoleSelect(); renderHero(); renderRoster(); renderJoin(); renderCheck(); renderField(); renderAdmin(); if (stKey) status(stKey); show(); }
 
 /* ---------- PDF (drawn on canvas so Arabic renders correctly; mirrors for Arabic) ---------- */
 const PW = 1240, PH = 1754, M = 90;
@@ -1123,6 +1125,252 @@ async function checkInvite() {
   S.inviteInfo = data || { valid: false };
   try { if (S.inviteInfo.valid) localStorage.setItem("aas-invite", S.invite); else if (localStorage.getItem("aas-invite") === S.invite) localStorage.removeItem("aas-invite"); } catch (e) {}
 }
+/* ---------- field booking (public) ---------- */
+const MCT = () => {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Muscat", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return { day: `${g("year")}-${g("month")}-${g("day")}`, hour: +g("hour") % 24 };
+};
+const addDays = (s, n) => new Date(Date.parse(s + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const LOC = () => AR() ? "ar-OM" : "en-GB";
+const fmtH = h => new Date(Date.UTC(2000, 0, 1, h % 24)).toLocaleTimeString(LOC(), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" });
+const fmtDay = (s, long) => new Date(s + "T00:00:00Z").toLocaleDateString(LOC(), long ? { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" } : { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const money = v => (+v || 0).toLocaleString(LOC(), { minimumFractionDigits: 0, maximumFractionDigits: 3 });
+const hourPrice = h => { const f = S.fs; return f ? +(h >= f.night_from ? f.night_price : f.day_price) : 0; };
+const runPrice = (h, n) => { let t = 0; for (let i = 0; i < n; i++) t += hourPrice(h + i); return t; };
+const span = b => `${fmtH(b.start_hour)} – ${fmtH(b.start_hour + b.hours)}`;
+S.fs = null; S.busy = []; S.fDay = null; S.fStart = null; S.fHours = 1; S.bkDone = null; S.bks = []; S.blocks = [];
+
+async function loadField() {
+  if (!sb) return;
+  const t = MCT();
+  const { data: s } = await sb.from("field_settings").select("*").eq("id", 1).maybeSingle();
+  S.fs = s || null; if (!S.fs) return;
+  const { data: b } = await sb.rpc("field_busy", { p_from: t.day, p_to: addDays(t.day, S.fs.days_ahead) });
+  S.busy = Array.isArray(b) ? b : [];
+}
+function slotState(day, h) {
+  const t = MCT();
+  if (day < t.day || (day === t.day && h < t.hour)) return "past";
+  let st = "free";
+  for (const b of S.busy) if (b.day === day && b.start <= h && h < b.start + b.hours) {
+    if (b.kind === "blocked") return "blocked";
+    if (b.kind === "confirmed") return "booked";
+    st = "pending";
+  }
+  return st;
+}
+const canRun = (day, h, n) => { for (let i = 0; i < n; i++) { if (h + i >= S.fs.close_hour) return false; if (["past", "booked", "blocked"].includes(slotState(day, h + i))) return false; } return true; };
+
+function renderField() {
+  const fs = S.fs;
+  $("fPrice").innerHTML = fs ? (+fs.day_price === +fs.night_price
+      ? `<span>${esc(T("fPer")(money(fs.day_price), fs.currency))}</span>`
+      : `<span>☀ ${esc(T("fDayP"))}: ${esc(T("fPer")(money(fs.day_price), fs.currency))}</span><span>☾ ${esc(T("fNightP"))} (${esc(T("fFrom")(fmtH(fs.night_from)))}): ${esc(T("fPer")(money(fs.night_price), fs.currency))}</span>`) : "";
+  $("fNote").hidden = !(fs && fs.note); $("fNote").textContent = fs && fs.note ? fs.note : "";
+  const open = !!(fs && fs.is_open);
+  $("fClosedMsg").hidden = !fs || open; $("fClosedMsg").textContent = T("fClosed");
+  $("fCal").hidden = !open || !!S.bkDone; $("fDone").hidden = !S.bkDone;
+  if (S.bkDone) {
+    const d = S.bkDone;
+    $("fDoneCode").textContent = d.ref;
+    $("fDoneSum").textContent = `${fmtDay(d.day, true)} · ${span(d)} · ${T("fTotal")(money(d.price), fs ? fs.currency : "")}`;
+    $("fForm").hidden = true; return;
+  }
+  if (!open) { $("fForm").hidden = true; return; }
+  const t = MCT(), days = [];
+  for (let i = 0; i <= fs.days_ahead; i++) days.push(addDays(t.day, i));
+  if (!S.fDay || !days.includes(S.fDay)) { S.fDay = days[0]; S.fStart = null; }
+  $("fDays").innerHTML = days.map(d => { const x = new Date(d + "T00:00:00Z");
+    return `<button type="button" role="tab" aria-selected="${d === S.fDay}" class="${d === S.fDay ? "on" : ""}" data-day="${d}"><span>${esc(x.toLocaleDateString(LOC(), { weekday: "short", timeZone: "UTC" }))}</span><b>${esc(x.toLocaleDateString(LOC(), { day: "numeric", timeZone: "UTC" }))}</b><span>${esc(x.toLocaleDateString(LOC(), { month: "short", timeZone: "UTC" }))}</span></button>`; }).join("");
+  const hrs = []; for (let h = fs.open_hour; h < fs.close_hour; h++) hrs.push(h);
+  if (S.fStart != null && (!canRun(S.fDay, S.fStart, 1))) S.fStart = null;
+  const selEnd = S.fStart != null ? S.fStart + S.fHours : -1;
+  $("fSlots").innerHTML = hrs.length ? hrs.map(h => {
+    const st = slotState(S.fDay, h), sel = S.fStart != null && h >= S.fStart && h < selEnd;
+    const dis = ["past", "booked", "blocked"].includes(st);
+    const lab = { free: T("fLegFree"), pending: T("fLegPend"), booked: T("fLegBook"), blocked: T("fLegBlock"), past: T("fPast") }[st];
+    return `<button type="button" class="slot ${st}${sel ? " sel" : ""}" data-h="${h}" ${dis ? "disabled" : ""}><span>${esc(fmtH(h))} – ${esc(fmtH(h + 1))}</span><small>${h >= fs.night_from ? "☾" : "☀"} ${esc(money(hourPrice(h)))} ${esc(fs.currency)} · ${esc(lab)}</small></button>`;
+  }).join("") : `<div class="empty">${esc(T("fNoHours"))}</div>`;
+  $("fForm").hidden = S.fStart == null;
+  if (S.fStart != null) {
+    while (S.fHours > 1 && !canRun(S.fDay, S.fStart, S.fHours)) S.fHours--;
+    $("fSel").textContent = `${fmtDay(S.fDay, true)} · ${fmtH(S.fStart)} – ${fmtH(S.fStart + S.fHours)}`;
+    const opts = []; for (let n = 1; n <= fs.max_hours; n++) opts.push(n);
+    $("fDur").innerHTML = opts.map(n => `<button type="button" class="chip${n === S.fHours ? " on" : ""}" data-n="${n}" ${canRun(S.fDay, S.fStart, n) ? "" : "disabled"}>${esc(T("fHr")(n))}</button>`).join("");
+    let pend = false; for (let i = 0; i < S.fHours; i++) if (slotState(S.fDay, S.fStart + i) === "pending") pend = true;
+    $("fReq").hidden = !pend; $("fReq").textContent = T("fReqNote");
+    $("fTotal").textContent = `${T("fTotal")(money(runPrice(S.fStart, S.fHours)), fs.currency)} · ${T("fPayNote")}`;
+  }
+}
+$("fDays").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (!b) return; S.fDay = b.dataset.day; S.fStart = null; S.fHours = 1; $("bMsg").textContent = ""; renderField(); });
+$("fSlots").addEventListener("click", e => {
+  const b = e.target.closest("[data-h]"); if (!b || b.disabled) return;
+  const h = +b.dataset.h;
+  if (S.fStart != null && h > S.fStart && h < S.fStart + S.fs.max_hours && canRun(S.fDay, S.fStart, h - S.fStart + 1)) S.fHours = h - S.fStart + 1;
+  else { S.fStart = h; S.fHours = 1; }
+  $("bMsg").textContent = ""; renderField();
+  if (!$("fForm").hidden && innerWidth < 760) $("fForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("fDur").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b || b.disabled) return; S.fHours = +b.dataset.n; renderField(); });
+$("bCancel").addEventListener("click", () => { S.fStart = null; S.fHours = 1; $("bMsg").textContent = ""; renderField(); });
+$("bSend").addEventListener("click", async () => {
+  const m = $("bMsg"); m.className = "msg";
+  const name = $("bName").value.trim(), phone = toLatin($("bPhone").value.trim());
+  if (name.length < 2 || !/^[+\d][\d\s-]{6,}$/.test(phone)) { m.textContent = T("bNeed"); m.classList.add("err"); return; }
+  if (S.fStart == null || !sb) return;
+  const btn = $("bSend"); btn.disabled = true; m.textContent = T("bSending");
+  const row = { id: crypto.randomUUID(), ref: newRef().replace("AAS-", "BK-"), day: S.fDay, start_hour: S.fStart, hours: S.fHours, name, phone,
+    team: $("bTeam").value.trim() || null, notes: $("bNotes").value.trim() || null, lang: LANG };
+  const price = runPrice(S.fStart, S.fHours);
+  const { error } = await sb.from("bookings").insert(row);
+  btn.disabled = false;
+  if (error) {
+    const k = (String(error.message || "").match(/BK_[A-Z]+/) || [])[0];
+    m.textContent = T("bErr")[k] || T("bErr").def; m.classList.add("err");
+    await loadField(); renderField(); return;
+  }
+  m.textContent = "";
+  S.bkDone = { ...row, price };
+  try { localStorage.setItem("aas-bk", row.ref); } catch (e) {}
+  $("bkCode").value = row.ref;
+  ["bTeam", "bNotes"].forEach(id => { $(id).value = ""; });
+  S.fStart = null; S.fHours = 1;
+  await loadField(); renderField();
+  $("fDone").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("bCopy").addEventListener("click", e => copy(S.bkDone.ref, e.currentTarget, $("bDoneMsg")));
+$("bAgain").addEventListener("click", () => { S.bkDone = null; renderField(); });
+$("bkForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("bkMsg"), code = $("bkCode").value.trim().toUpperCase(); m.className = "msg"; $("bkRes").innerHTML = "";
+  if (!code || !sb) return;
+  m.textContent = "…";
+  const { data, error } = await sb.rpc("get_booking", { p_ref: code });
+  if (error || !data) { m.textContent = T("bkNone"); m.classList.add("err"); return; }
+  m.textContent = "";
+  const st = data.status, cur = S.fs ? S.fs.currency : "";
+  $("bkRes").innerHTML = `<div class="bk"><div class="when"><b>${esc(fmtH(data.start_hour))}</b><small>${esc(fmtDay(data.day))}</small></div>
+    <div class="who"><strong>${esc(span(data))}</strong><small>${esc(T("fHr")(data.hours))} · ${esc(T("fTotal")(money(data.price), cur))}</small><small>${esc(data.ref)}</small></div>
+    <span class="st ${esc(st)}">${esc(T("bkSt")[st] || st)}</span></div>`;
+});
+
+/* ---------- field booking (admin) ---------- */
+async function loadFieldAdmin() {
+  if (!S.me.admin) { S.bks = []; S.blocks = []; return; }
+  const t = MCT();
+  const [b, k] = await Promise.all([
+    sb.from("bookings").select("*").gte("day", addDays(t.day, -60)).order("day").order("start_hour"),
+    sb.from("field_blocks").select("*").gte("day", t.day).order("day").order("start_hour")
+  ]);
+  S.bks = b.data || []; S.blocks = k.data || [];
+}
+const isUpcoming = b => { const t = MCT(); return b.day > t.day || (b.day === t.day && b.start_hour + b.hours > t.hour); };
+const waLink = (phone, text) => { let d = String(phone || "").replace(/\D/g, ""); if (d.length === 8) d = "968" + d; return `https://wa.me/${d}?text=${encodeURIComponent(text)}`; };
+const hourOpts = (from, to, sel) => { let o = ""; for (let h = from; h <= to; h++) o += `<option value="${h}"${h === sel ? " selected" : ""}>${esc(h === 24 ? fmtH(0) + " (24:00)" : fmtH(h))}</option>`; return o; };
+function bkRow(b, acts) {
+  const cur = S.fs ? S.fs.currency : "", st = b.status;
+  return `<div class="bk"><div class="when"><b>${esc(fmtH(b.start_hour))}</b><small>${esc(fmtDay(b.day))}</small></div>
+    <div class="who"><strong>${esc(b.name)}${b.team ? ` · ${esc(b.team)}` : ""}</strong>
+      <small><a href="tel:${esc(String(b.phone).replace(/[^\d+]/g, ""))}" style="direction:ltr;display:inline-block">${esc(b.phone)}</a> · ${esc(span(b))} · ${esc(T("fHr")(b.hours))} · ${esc(money(b.price))} ${esc(cur)}</small>
+      ${b.notes ? `<small>“${esc(b.notes)}”</small>` : ""}
+      ${b.decided_by_name && st !== "pending" ? `<small>${esc(T("bkSt")[st])} · ${esc(b.decided_by_name)} · ${esc(fmtDT(b.decided_at))}</small>` : ""}</div>
+    <div class="acts">${acts}</div></div>`;
+}
+function renderFieldAdmin() {
+  if (!S.me.admin) return;
+  const cur = S.fs ? S.fs.currency : "", none = `<div class="empty">${esc(T("faNone"))}</div>`;
+  const msg = (b, kind) => kind === "ok" ? T("faWaOk")(b.name, fmtDay(b.day, true), span(b), T("fHr")(b.hours), money(b.price), cur)
+    : kind === "no" ? T("faWaNo")(b.name, fmtDay(b.day, true), span(b)) : T("faWaCan")(b.name, fmtDay(b.day, true), span(b));
+  const wa = (b, kind) => `<a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="${esc(waLink(b.phone, msg(b, kind)))}">${esc(T("faWa"))}</a>`;
+  const req = S.bks.filter(b => b.status === "pending" && isUpcoming(b));
+  const up = S.bks.filter(b => b.status === "confirmed" && isUpcoming(b));
+  const hist = S.bks.filter(b => !(["pending", "confirmed"].includes(b.status) && isUpcoming(b))).slice().reverse().slice(0, 60);
+  $("faReq").innerHTML = req.length ? req.map(b => bkRow(b, `<button type="button" class="sm" data-bk="ok" data-id="${esc(b.id)}">${esc(T("faOk"))}</button><button type="button" class="ghost sm dan" data-bk="no" data-id="${esc(b.id)}">${esc(T("faNo"))}</button>`)).join("") : none;
+  let last = "", html = "";
+  for (const b of up) { if (b.day !== last) { html += `<h4 class="bkday">${esc(fmtDay(b.day, true))}</h4>`; last = b.day; } html += bkRow(b, `${wa(b, "ok")}<button type="button" class="ghost sm dan" data-bk="cancel" data-id="${esc(b.id)}">${esc(T("faCancel"))}</button>`); }
+  $("faUp").innerHTML = html || none;
+  $("faHist").innerHTML = hist.length ? hist.map(b => bkRow(b, `<span class="st ${esc(b.status)}">${esc(T("bkSt")[b.status])}</span>${b.status === "rejected" ? wa(b, "no") : b.status === "cancelled" ? wa(b, "can") : ""}`)).join("") : none;
+  $("kRows").innerHTML = S.blocks.length ? S.blocks.map(k => `<div class="bk"><div class="when"><b>${esc(fmtH(k.start_hour))}</b><small>${esc(fmtDay(k.day))}</small></div><div class="who"><strong>${esc(fmtDay(k.day, true))}</strong><small>${k.start_hour === 0 && k.end_hour === 24 ? esc(T("faWhole")) : `${esc(fmtH(k.start_hour))} – ${esc(fmtH(k.end_hour))}`}${k.reason ? ` · ${esc(k.reason)}` : ""}</small></div><div class="acts"><button type="button" class="ghost sm" data-unblock="${esc(k.id)}">${esc(T("faUnblock"))}</button></div></div>`).join("") : "";
+  const fs = S.fs, t = MCT();
+  if (fs && $("sOpen").dataset.v !== JSON.stringify(fs) + LANG) {
+    $("sOpen").dataset.v = JSON.stringify(fs) + LANG;
+    $("sOpen").innerHTML = hourOpts(0, 23, fs.open_hour); $("sClose").innerHTML = hourOpts(1, 24, fs.close_hour); $("sNight").innerHTML = hourOpts(0, 24, fs.night_from);
+    $("sMax").innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<option value="${n}"${n === fs.max_hours ? " selected" : ""}>${esc(T("fHr")(n))}</option>`).join("");
+    $("sDayP").value = +fs.day_price; $("sNightP").value = +fs.night_price; $("sCur").value = fs.currency; $("sAhead").value = fs.days_ahead;
+    $("sNote").value = fs.note || ""; $("sIsOpen").checked = !!fs.is_open;
+  }
+  if (!$("aStart").options.length || $("aStart").dataset.l !== LANG) {
+    $("aStart").dataset.l = LANG;
+    $("aStart").innerHTML = hourOpts(0, 23, fs ? fs.open_hour : 16); $("kFrom").innerHTML = hourOpts(0, 23, fs ? fs.open_hour : 16); $("kTo").innerHTML = hourOpts(1, 24, fs ? fs.close_hour : 24);
+    $("aHours").innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${esc(T("fHr")(n))}</option>`).join("");
+    $("aDay").min = t.day; $("kDay").min = t.day; if (!$("aDay").value) $("aDay").value = t.day; if (!$("kDay").value) $("kDay").value = t.day;
+  }
+  $("kFrom").disabled = $("kTo").disabled = $("kWhole").checked;
+}
+const bkErr = e => { const k = (String((e && e.message) || "").match(/BK_[A-Z]+/) || [])[0]; return k === "BK_TAKEN" || k === "BK_BLOCKED" ? T("faTaken") : k === "BK_PAST" ? T("faPastErr") : T("notAllowed"); };
+const bkLabel = b => `${b.name} · ${fmtDay(b.day)} ${fmtH(b.start_hour)}`;
+$("ap-field").addEventListener("click", async e => {
+  const u = e.target.closest("[data-unblock]");
+  if (u) {
+    const k = S.blocks.find(x => x.id === u.dataset.unblock); if (!k) return;
+    if (u.dataset.sure !== "1") { u.dataset.sure = "1"; u.textContent = T("faSure"); return; }
+    u.disabled = true;
+    const { error } = await sb.from("field_blocks").delete().eq("id", k.id);
+    if (error) { $("kMsg").textContent = T("notAllowed"); $("kMsg").className = "msg err"; u.disabled = false; return; }
+    await addLog("bkUnblock", null, `${fmtDay(k.day)} ${fmtH(k.start_hour)}–${fmtH(k.end_hour)}`);
+    await Promise.all([loadFieldAdmin(), loadField()]); render(); return;
+  }
+  const b = e.target.closest("[data-bk]"); if (!b) return;
+  const bk = S.bks.find(x => x.id === b.dataset.id); if (!bk) return;
+  const a = b.dataset.bk, m = $("aMsg"); m.className = "msg"; m.textContent = "";
+  if (a !== "ok" && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = T("faSure"); return; }
+  b.disabled = true;
+  const status = a === "ok" ? "confirmed" : a === "no" ? "rejected" : "cancelled";
+  const { error } = await sb.from("bookings").update({ status, decided_at: new Date().toISOString(), decided_by: S.session.user.id, decided_by_name: S.me.name }).eq("id", bk.id);
+  if (error) { m.textContent = bkErr(error); m.classList.add("err"); b.disabled = false; return; }
+  await addLog(a === "ok" ? "bkOk" : a === "no" ? "bkNo" : "bkCancel", null, bkLabel(bk));
+  await Promise.all([loadFieldAdmin(), loadField()]); render();
+});
+$("kWhole").addEventListener("change", () => { $("kFrom").disabled = $("kTo").disabled = $("kWhole").checked; });
+$("kAdd").addEventListener("click", async () => {
+  const m = $("kMsg"); m.className = "msg";
+  const day = $("kDay").value, whole = $("kWhole").checked, from = whole ? 0 : +$("kFrom").value, to = whole ? 24 : +$("kTo").value;
+  if (!day || to <= from) { m.textContent = T("faNeedDay"); m.classList.add("err"); return; }
+  const { error } = await sb.from("field_blocks").insert({ day, start_hour: from, end_hour: to, reason: $("kReason").value.trim() || null });
+  if (error) { m.textContent = T("notAllowed"); m.classList.add("err"); return; }
+  await addLog("bkBlock", null, `${fmtDay(day)} ${whole ? T("faWhole") : `${fmtH(from)}–${fmtH(to)}`}`);
+  $("kReason").value = ""; m.textContent = T("faBlocked"); m.classList.add("ok");
+  await Promise.all([loadFieldAdmin(), loadField()]); render();
+});
+$("aAdd").addEventListener("click", async () => {
+  const m = $("aAddMsg"); m.className = "msg";
+  const day = $("aDay").value, start = +$("aStart").value, hours = +$("aHours").value, name = $("aName").value.trim(), phone = toLatin($("aPhone").value.trim());
+  if (!day) { m.textContent = T("faNeedDay"); m.classList.add("err"); return; }
+  if (name.length < 2 || !/^[+\d][\d\s-]{6,}$/.test(phone)) { m.textContent = T("bNeed"); m.classList.add("err"); return; }
+  if (start + hours > 24) { m.textContent = T("faNeedDay"); m.classList.add("err"); return; }
+  const row = { id: crypto.randomUUID(), ref: newRef().replace("AAS-", "BK-"), day, start_hour: start, hours, name, phone, team: $("aTeam").value.trim() || null,
+    status: "confirmed", decided_at: new Date().toISOString(), decided_by: S.session.user.id, decided_by_name: S.me.name, lang: LANG };
+  const { error } = await sb.from("bookings").insert(row);
+  if (error) { m.textContent = bkErr(error); m.classList.add("err"); return; }
+  await addLog("bkAdd", null, bkLabel(row));
+  ["aName", "aPhone", "aTeam"].forEach(id => { $(id).value = ""; });
+  m.textContent = T("faAdded"); m.classList.add("ok");
+  await Promise.all([loadFieldAdmin(), loadField()]); render();
+});
+$("sSave").addEventListener("click", async () => {
+  const m = $("sMsg"); m.className = "msg";
+  const p = { open_hour: +$("sOpen").value, close_hour: +$("sClose").value, night_from: +$("sNight").value, day_price: +toLatin($("sDayP").value), night_price: +toLatin($("sNightP").value),
+    currency: $("sCur").value.trim() || "OMR", max_hours: +$("sMax").value, days_ahead: Math.min(120, Math.max(1, +toLatin($("sAhead").value) || 30)),
+    is_open: $("sIsOpen").checked, note: $("sNote").value.trim() || null, updated_at: new Date().toISOString() };
+  if (p.close_hour <= p.open_hour || !(p.day_price >= 0) || !(p.night_price >= 0)) { m.textContent = T("faBad"); m.classList.add("err"); return; }
+  const { error } = await sb.from("field_settings").update(p).eq("id", 1);
+  if (error) { m.textContent = T("notAllowed"); m.classList.add("err"); return; }
+  await addLog("bkSet", null, "");
+  m.textContent = T("faSaved"); m.classList.add("ok");
+  await loadField(); render();
+});
+
 async function init() {
   applyLang();
   if (!ok) { status("noCfg"); render(); return; }
@@ -1131,7 +1379,8 @@ async function init() {
   try { const r = localStorage.getItem("aas-ref"); if (r) $("chkCode").value = r; } catch (e) {}
   try { const c = JSON.parse(localStorage.getItem("aas-cache") || "null"); if (c) { S.contracts = c.contracts || []; S.roles = c.roles || []; render(); } } catch (e) {}
   const session = sb.auth.getSession();
-  await Promise.all([checkInvite(), loadPublic()]); render();
+  try { const b = localStorage.getItem("aas-bk"); if (b) $("bkCode").value = b; } catch (e) {}
+  await Promise.all([checkInvite(), loadPublic(), loadField()]); render();
   const { data } = await session;
   await onAuth(data.session);
   sb.auth.onAuthStateChange((_e, session) => { if ((session && session.access_token) !== (S.session && S.session.access_token)) onAuth(session); });
