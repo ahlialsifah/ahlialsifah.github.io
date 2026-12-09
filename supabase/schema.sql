@@ -280,3 +280,66 @@ create policy "admins delete member files" on storage.objects for delete to auth
 
 -- ---------- admins can permanently delete invite links ----------
 grant delete on public.invites to authenticated;
+
+-- ===== Security hardening, step 1 (safe with the current website) =====
+-- 1. remove dangerous default table rights (TRUNCATE ignores row security)
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+alter default privileges in schema public revoke truncate, trigger, references on tables from anon, authenticated;
+
+-- 2. internal functions are not callable by visitors
+revoke all on function public.count_invite_use() from public, anon, authenticated;
+revoke all on function public.add_admin(text, text) from public, anon;
+grant execute on function public.add_admin(text, text) to authenticated;
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+revoke all on function public.is_owner() from public, anon;
+grant execute on function public.is_owner() to authenticated;
+
+-- 3. duplicate check only answers someone holding a valid invite link
+create or replace function public.check_duplicate(p_phone text, p_id text, p_invite text) returns json
+language sql stable security definer set search_path = public as $$
+  select case when public.invite_valid(p_invite) then json_build_object(
+    'phone', public.norm_phone(p_phone) is not null and exists (select 1 from public.members where public.norm_phone(phone) = public.norm_phone(p_phone)),
+    'id',    public.norm_id(p_id)       is not null and exists (select 1 from public.members where public.norm_id(id_number) = public.norm_id(p_id)))
+  else null end
+$$;
+revoke all on function public.check_duplicate(text, text, text) from public;
+grant execute on function public.check_duplicate(text, text, text) to anon, authenticated;
+
+-- 4. application lookup by code: phone and ID are masked, photo link not returned
+create or replace function public.get_application(p_ref text) returns json
+language sql stable security definer set search_path = public as $$
+  select row_to_json(x) from (
+    select id, ref, created_at, kind, membership, previous_team, name, position, role,
+           case when phone is null then null else repeat('•', greatest(char_length(phone) - 3, 0)) || right(phone, 3) end as phone,
+           case when id_number is null then null else repeat('•', greatest(char_length(id_number) - 3, 0)) || right(id_number, 3) end as id_number,
+           null::text as photo_path, signed_name, signed_at, terms_version, lang, status, decided_by_name, decided_at
+    from public.members where ref = upper(trim(p_ref)) and char_length(trim(p_ref)) = 12
+  ) x
+$$;
+
+-- 5. applications must be well-formed and can only point to their own files
+drop policy if exists "anyone can apply" on public.members;
+create policy "anyone can apply" on public.members for insert to anon, authenticated
+  with check (status = 'pending' and decided_by is null and decided_at is null and decided_by_name is null
+    and public.invite_valid(invite_code)
+    and ref ~ '^AAS-[A-Z2-9]{8}$'
+    and (photo_path is null or photo_path = id::text || '.jpg')
+    and (id_doc_path is null or id_doc_path ~ ('^' || id::text || '/id\.(jpg|png|webp|pdf)$'))
+    and (resignation_doc_path is null or resignation_doc_path ~ ('^' || id::text || '/resignation\.(jpg|png|webp|pdf)$')));
+
+-- 6. uploads only with the site's own file names; admins can read photos (for private photos)
+drop policy if exists "anyone uploads member files" on storage.objects;
+create policy "anyone uploads member files" on storage.objects for insert to anon, authenticated
+  with check ((bucket_id = 'photos' and name ~ '^[0-9a-f-]{36}(-[0-9a-z]+)?\.jpg$')
+           or (bucket_id = 'documents' and name ~ '^[0-9a-f-]{36}/(id|resignation)\.(jpg|png|webp|pdf)$'));
+drop policy if exists "admins read documents" on storage.objects;
+drop policy if exists "admins read member files" on storage.objects;
+create policy "admins read member files" on storage.objects for select to authenticated
+  using (bucket_id in ('photos', 'documents') and public.is_admin());
+
+-- ===== Security hardening, step 2 (after the new website is live) =====
+-- member photos become private (admins see them through short-lived signed links)
+update storage.buckets set public = false, file_size_limit = 2097152 where id = 'photos';
+-- old duplicate check without invite is removed
+drop function if exists public.check_duplicate(text, text);
