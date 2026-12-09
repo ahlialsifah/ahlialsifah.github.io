@@ -343,3 +343,12 @@ create policy "admins read member files" on storage.objects for select to authen
 update storage.buckets set public = false, file_size_limit = 2097152 where id = 'photos';
 -- old duplicate check without invite is removed
 drop function if exists public.check_duplicate(text, text);
+
+-- ===== applicants see only their request status (no contract details) =====
+create or replace function public.get_application(p_ref text) returns json
+language sql stable security definer set search_path = public as $$
+  select row_to_json(x) from (
+    select ref, name, kind, position, role, status, created_at, decided_at, decided_by_name
+    from public.members where ref = upper(trim(p_ref)) and char_length(trim(p_ref)) = 12
+  ) x
+$$;
