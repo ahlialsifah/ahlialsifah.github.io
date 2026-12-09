@@ -107,7 +107,7 @@ cTitleP:"Player Membership Form",cTitleS:"Management Membership Form",cSubP:"Ahl
 termsAddP:"Additional player terms",termsAddS:"Management member terms",ver:"Version",draft:"Draft — to be confirmed by the team management",
 howTitle:"How it works",how1:"Choose Player or Management, and whether you are an existing, new or transferring member.",how2:"Add your photo, name and contact details.",how3:"Upload a copy of your ID — plus your resignation document if you come from another team.",how4:"Sign the contract. The management reviews and approves you.",
 noLogin:"No account or login needed.",
-doneTitle:"Application submitted!",doneSub:"Keep this code to check your status and download your contract later:",copyCode:"Copy code",pdfMine:"Download my contract (PDF)",another:"Submit another application",
+doneTitle:"Application submitted!",doneSub:"Keep this code to check the status of your application later:",copyCode:"Copy code",pdfMine:"Download my contract (PDF)",another:"Submit another application",
 eKind:"Choose Player or Management.",eMem:"Choose your membership status.",ePrev:"Enter the name of your previous team.",eName:"Enter your full name.",ePos:"Choose your playing position.",eRole:"Choose your management role.",ePhone:"Enter a valid contact number.",eId:"Enter your ID card or passport number.",ePhoto:"Add your photo.",eIdDoc:"Upload a copy of your ID card or passport.",eRes:"Upload the resignation document from your previous team.",eBig:"That file is larger than 10 MB.",eType:"Use a photo (JPG/PNG) or a PDF.",eSign:"Type your name as your signature.",eAgree:"Tick the box to agree to the contract.",
 eDupPhone:"This phone number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupId:"This ID / passport number is already registered. Each person can register only once — contact the team management if this is a mistake.",eDupBoth:"This phone number and ID number are already registered. Each person can register only once.",checking:"Checking…",editBtn:"Edit",editTitle:n=>`Edit details — ${n}`,sigName:"Signature name (max 20 characters)",eSave:"Save changes",eSaved:"Details updated.",eSignNeed:"Enter a signature name (up to 20 characters).",pAppr:"APPROVED",presName:"Mubarak Said Aljabri",presTitle:"Team President",pApprOn:d=>`Approved ${d}`,eSubmit:"Couldn't submit. Check your connection and try again.",photoErr:"That photo couldn't be read. Try a JPG or PNG.",
 chkTitle:"Check my application",chkSub:"Enter the code you received after submitting.",chkBtn:"Check",chkNone:"No application found with that code.",
@@ -165,7 +165,7 @@ cTitleP:"استمارة انتساب لاعب",cTitleS:"استمارة انتس�
 termsAddP:"الشروط الإضافية للاعب",termsAddS:"شروط عضو الإدارة",ver:"الإصدار",draft:"مسودة — بانتظار اعتماد إدارة الفريق",
 howTitle:"طريقة التسجيل",how1:"اختر لاعب أو عضو إدارة، وحدد إن كنت عضوًا حاليًا أو جديدًا أو منتقلًا من فريق آخر.",how2:"أضف صورتك واسمك وبيانات التواصل.",how3:"ارفع نسخة من بطاقتك، ومستند الاستقالة إذا كنت قادمًا من فريق آخر.",how4:"وقّع العقد، وتراجع الإدارة طلبك وتعتمده.",
 noLogin:"لا تحتاج إلى حساب أو تسجيل دخول.",
-doneTitle:"تم إرسال طلبك!",doneSub:"احتفظ بهذا الرمز لمتابعة حالة طلبك وتنزيل عقدك لاحقًا:",copyCode:"نسخ الرمز",pdfMine:"تنزيل عقدي (PDF)",another:"تقديم طلب آخر",
+doneTitle:"تم إرسال طلبك!",doneSub:"احتفظ بهذا الرمز لمتابعة حالة طلبك لاحقًا:",copyCode:"نسخ الرمز",pdfMine:"تنزيل عقدي (PDF)",another:"تقديم طلب آخر",
 eKind:"اختر لاعب أو عضو إدارة.",eMem:"اختر حالة عضويتك.",ePrev:"أدخل اسم فريقك السابق.",eName:"أدخل اسمك الكامل.",ePos:"اختر مركز لعبك.",eRole:"اختر منصبك الإداري.",ePhone:"أدخل رقم تواصل صحيحًا.",eId:"أدخل رقم البطاقة الشخصية أو الجواز.",ePhoto:"أضف صورتك.",eIdDoc:"ارفع نسخة من البطاقة الشخصية أو الجواز.",eRes:"ارفع مستند الاستقالة من فريقك السابق.",eBig:"حجم الملف أكبر من 10 ميجابايت.",eType:"استخدم صورة (JPG/PNG) أو ملف PDF.",eSign:"اكتب اسمك كتوقيع.",eAgree:"ضع علامة للموافقة على العقد.",
 eDupPhone:"رقم الهاتف هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupId:"رقم البطاقة / الجواز هذا مسجّل مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط — تواصل مع إدارة الفريق إذا كان هناك خطأ.",eDupBoth:"رقم الهاتف ورقم البطاقة مسجّلان مسبقًا. يمكن لكل شخص التسجيل مرة واحدة فقط.",checking:"جارٍ التحقق…",editBtn:"تعديل",editTitle:n=>`تعديل بيانات — ${n}`,sigName:"اسم التوقيع (20 حرفًا كحد أقصى)",eSave:"حفظ التعديلات",eSaved:"تم تحديث البيانات.",eSignNeed:"أدخل اسم التوقيع (حتى 20 حرفًا).",pAppr:"تاريخ الاعتماد",presName:"مبارك سعيد الجابري",presTitle:"رئيس الفريق",pApprOn:d=>`اعتُمد بتاريخ ${d}`,eSubmit:"تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.",photoErr:"تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.",
 chkTitle:"متابعة طلبي",chkSub:"أدخل الرمز الذي حصلت عليه بعد إرسال الطلب.",chkBtn:"تحقق",chkNone:"لا يوجد طلب بهذا الرمز.",
@@ -493,7 +493,6 @@ async function copy(text, btn, msgEl) {
   setTimeout(() => { btn.textContent = old; }, 1600);
 }
 $("doneCopy").addEventListener("click", e => copy(S.done.ref, e.currentTarget, $("doneMsg")));
-$("donePdf").addEventListener("click", () => contractPdf(S.done, $("doneMsg")));
 $("doneNew").addEventListener("click", () => {
   S.done = null; S.step = 1; S.photoBlob = null; S.photoSrc = null; S.idFile = null; S.resFile = null; $("pvAdj").hidden = true;
   $("f").reset(); $("pv").textContent = T("noPhoto"); $("terms").dataset.k = ""; renderJoin();
@@ -510,13 +509,12 @@ function renderCheck() {
   const a = S.chk;
   if (!a) { $("chkRes").innerHTML = ""; return; }
   const okd = a.status === "approved";
-  $("chkRes").innerHTML = `<div class="result">${card(a, 0, !okd)}<div><h3>${esc(a.name)}</h3><p class="hint" style="margin:4px 0">${esc(subOf(a))} · ${esc(memName(a.membership))}</p>
+  $("chkRes").innerHTML = `<div class="result">${card(a, 0, !okd)}<div><h3>${esc(a.name)}</h3><p class="hint" style="margin:4px 0">${esc(subOf(a))}</p>
   <div class="state ${okd ? "ok" : "wait"}">${esc(okd ? T("stOk") : T("stWait"))}</div>
   <p class="hint">${esc(T("submittedOn"))} ${esc(fmtD(a.created_at))}${okd && a.decided_by_name ? `<br><span class="by">${esc(T("approvedBy")(a.decided_by_name, fmtD(a.decided_at)))}</span>` : ""}</p>
-  <button type="button" class="ghost" id="chkPdf">${esc(T("pdfMine"))}</button></div></div>`;
+  </div></div>`;
 }
 $("chkForm").addEventListener("submit", e => { e.preventDefault(); const c = $("chkCode").value.trim(); if (c && ok) lookup(c); });
-$("chkRes").addEventListener("click", e => { if (e.target.id === "chkPdf") contractPdf(S.chk, $("chkMsg")); });
 
 /* ---------- admin: auth ---------- */
 async function refreshMe() {
