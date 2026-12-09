@@ -145,6 +145,26 @@ button.sm{min-height:38px;padding:6px 14px;font-size:14px;justify-self:start}
 .fhead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
 .fprice{display:flex;gap:8px;flex-wrap:wrap}
 .fprice span{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+.fwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:18px;align-items:start}
+.fcal{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px}
+.fcalh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.fcalh h3{margin:0;font:800 20px var(--fh)}
+.fcalh button{min-height:40px;min-width:44px;padding:4px 12px;font-size:22px;line-height:1}
+.fwk,.fgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.fwk span{text-align:center;font-size:12px;color:var(--mute);font-weight:700;padding:4px 0}
+.fgrid button{position:relative;aspect-ratio:1;min-height:0;padding:0;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--g) 40%,var(--line));font:700 16px var(--fb)}
+.fgrid button:hover:not(:disabled){border-color:var(--g)}
+.fgrid button.today{box-shadow:inset 0 0 0 2px var(--gold)}
+.fgrid button.on{background:var(--g);border-color:var(--g);color:#fff}
+.fgrid button.dot::after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
+.fgrid button.on.dot::after{background:#fff}
+.fgrid button:disabled{background:transparent;border-color:transparent;color:color-mix(in srgb,var(--mute) 55%,transparent);cursor:default}
+.fgrid button.full:disabled{background:repeating-linear-gradient(135deg,var(--card2) 0 6px,color-mix(in srgb,var(--line) 55%,var(--card2)) 6px 12px);border-color:var(--line);color:var(--mute)}
+.lg-dot::before{background:var(--red)!important;border-radius:50%!important;width:8px!important;height:8px!important}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.fto{display:grid;gap:8px}.fto output{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:12px;border:1px dashed var(--line);background:var(--card2);font:800 18px var(--fb)}
+.fbusy{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.fbusy span{background:color-mix(in srgb,var(--red) 12%,var(--card2));border-radius:999px;padding:4px 10px;font-weight:600}.fbusy span.ok{background:color-mix(in srgb,var(--g) 14%,var(--card2));color:var(--g)}
+@media(max-width:860px){.fwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.three{grid-template-columns:1fr 1fr}.three .fto{grid-column:1/-1}}
 .fdays{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:18px;scroll-snap-type:x proximity}
 .fdays button{flex:0 0 auto;scroll-snap-align:start;display:grid;gap:2px;justify-items:center;min-width:72px;min-height:0;padding:10px 8px;border-radius:14px;background:var(--card2);color:var(--ink);border:1px solid var(--line);font:600 13px var(--fb)}
 .fdays button b{font:800 22px/1 var(--fh)}
@@ -443,18 +463,34 @@ textarea[readonly]{background:#f3f7f2}
       <p class="hint" id="fNote" hidden></p>
       <div class="msg err" id="fClosedMsg" hidden></div>
       <div id="fCal">
-        <div class="fdays" id="fDays" role="tablist"></div>
-        <div class="flegend"><span class="lg-free" data-t="fLegFree"></span><span class="lg-pend" data-t="fLegPend"></span><span class="lg-book" data-t="fLegBook"></span><span class="lg-block" data-t="fLegBlock"></span></div>
-        <div class="fslots" id="fSlots"></div>
-        <div class="fform" id="fForm" hidden>
-          <h3 id="fSel" style="margin:0"></h3>
-          <div style="display:grid;gap:8px"><span class="lbl" data-t="fHours"></span><div class="chips" id="fDur"></div></div>
-          <p class="hint" id="fReq" hidden style="margin:0"></p>
-          <div class="two"><label><span data-t="bName"></span><input id="bName" maxlength="80" autocomplete="name"></label><label><span data-t="bPhone"></span><input id="bPhone" type="tel" maxlength="20" autocomplete="tel" style="direction:ltr"></label></div>
-          <div class="two"><label><span data-t="bTeam"></span><input id="bTeam" maxlength="80"></label><label><span data-t="bNotes"></span><input id="bNotes" maxlength="300"></label></div>
-          <div class="ftotal" id="fTotal"></div>
-          <div class="btns"><button type="button" id="bSend" data-t="bSend"></button><button type="button" class="ghost" id="bCancel" data-t="bCancel"></button></div>
-          <div class="msg" id="bMsg" role="status"></div>
+        <div class="fwrap">
+          <div class="fcal">
+            <div class="fcalh"><button type="button" class="ghost" id="fMPrev" aria-label="‹"></button><h3 id="fMonth"></h3><button type="button" class="ghost" id="fMNext" aria-label="›"></button></div>
+            <div class="fwk" id="fWk"></div>
+            <div class="fgrid" id="fGrid"></div>
+            <div class="flegend"><span class="lg-free" data-t="fLegFree"></span><span class="lg-dot" data-t="fLegBook"></span><span class="lg-block" data-t="fLegBlock"></span></div>
+          </div>
+          <div class="fside">
+            <p class="hint" id="fPickHint" data-t="fPickDay"></p>
+            <div class="fform" id="fPick" hidden>
+              <h3 id="fSel" style="margin:0"></h3>
+              <div class="fbusy" id="fBusy"></div>
+              <div class="three">
+                <label><span data-t="fDurL"></span><select id="fDurS"></select></label>
+                <label><span data-t="fFromL"></span><select id="fFrom"></select></label>
+                <div class="fto"><span class="lbl" data-t="fToL"></span><output id="fTo"></output></div>
+              </div>
+              <div class="msg err" id="fNoTimes" hidden></div>
+              <div id="fBook" style="display:grid;gap:14px">
+                <p class="hint" id="fReq" hidden style="margin:0"></p>
+                <div class="two"><label><span data-t="bName"></span><input id="bName" maxlength="80" autocomplete="name"></label><label><span data-t="bPhone"></span><input id="bPhone" type="tel" maxlength="20" autocomplete="tel" style="direction:ltr"></label></div>
+                <div class="two"><label><span data-t="bTeam"></span><input id="bTeam" maxlength="80"></label><label><span data-t="bNotes"></span><input id="bNotes" maxlength="300"></label></div>
+                <div class="ftotal" id="fTotal"></div>
+                <div class="btns"><button type="button" id="bSend" data-t="bSend"></button><button type="button" class="ghost" id="bCancel" data-t="bCancel"></button></div>
+                <div class="msg" id="bMsg" role="status"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="finish" id="fDone" hidden>
@@ -594,7 +630,7 @@ textarea[readonly]{background:#f3f7f2}
           <div class="panel pane">
             <h3 data-t="faAddT" style="margin:0"></h3>
             <div class="two"><label><span data-t="faDay"></span><input type="date" id="aDay"></label><label><span data-t="faFrom"></span><select id="aStart"></select></label></div>
-            <div class="two"><label><span data-t="fHours"></span><select id="aHours"></select></label><label><span data-t="bName"></span><input id="aName" maxlength="80"></label></div>
+            <div class="two"><label><span data-t="fDurL"></span><select id="aHours"></select></label><label><span data-t="bName"></span><input id="aName" maxlength="80"></label></div>
             <div class="two"><label><span data-t="bPhone"></span><input id="aPhone" type="tel" maxlength="20" style="direction:ltr"></label><label><span data-t="bTeam"></span><input id="aTeam" maxlength="80"></label></div>
             <div class="btns"><button type="button" id="aAdd" data-t="faAdd"></button></div>
             <div class="msg" id="aAddMsg" role="status"></div>
@@ -608,12 +644,19 @@ textarea[readonly]{background:#f3f7f2}
             <div class="msg" id="kMsg" role="status"></div>
             <div class="bkl" id="kRows"></div>
           </div>
-          <div class="panel pane">
+          <div class="panel pane" id="faStaffP" hidden>
+            <div><h3 data-t="fsT" style="margin:0"></h3><p class="hint" data-t="fsSub"></p></div>
+            <div class="two"><label><span data-t="fsUser"></span><input id="fsUser" autocapitalize="off" spellcheck="false" style="direction:ltr"></label><label><span data-t="name"></span><input id="fsName" maxlength="80"></label></div>
+            <div class="btns"><button type="button" id="fsAdd" data-t="fsAdd"></button></div>
+            <div class="msg" id="fsMsg" role="status"></div>
+            <div class="bkl" id="fsRows"></div>
+          </div>
+          <div class="panel pane" id="faSetP">
             <h3 data-t="faSet" style="margin:0"></h3>
             <div class="two"><label><span data-t="faOpen"></span><select id="sOpen"></select></label><label><span data-t="faClose"></span><select id="sClose"></select></label></div>
             <div class="two"><label><span data-t="faDayPrice"></span><input id="sDayP" type="number" min="0" step="0.5" inputmode="decimal" style="direction:ltr"></label><label><span data-t="faNightPrice"></span><input id="sNightP" type="number" min="0" step="0.5" inputmode="decimal" style="direction:ltr"></label></div>
             <div class="two"><label><span data-t="faNight"></span><select id="sNight"></select></label><label><span data-t="faCur"></span><input id="sCur" maxlength="8" style="direction:ltr"></label></div>
-            <div class="two"><label><span data-t="faMax"></span><select id="sMax"></select></label><label><span data-t="faAhead"></span><input id="sAhead" type="number" min="1" max="120" inputmode="numeric" style="direction:ltr"></label></div>
+            <div class="two"><label><span data-t="faAhead"></span><input id="sAhead" type="number" min="1" max="120" inputmode="numeric" style="direction:ltr"></label></div>
             <label><span data-t="faNote"></span><input id="sNote" maxlength="300"></label>
             <label class="chk"><input type="checkbox" id="sIsOpen"> <span data-t="faIsOpen"></span></label>
             <div class="btns"><button type="button" id="sSave" data-t="faSave"></button></div>
@@ -645,8 +688,8 @@ textarea[readonly]{background:#f3f7f2}
 </div>
 <footer><div class="wrap" data-t="footer"></div></footer>
 
-<script src="config.js?v=20261209d"></script>
+<script src="config.js?v=20261209e"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="app.js?v=20261209d"></script>
+<script src="app.js?v=20261209e"></script>
 </body>
 </html>
